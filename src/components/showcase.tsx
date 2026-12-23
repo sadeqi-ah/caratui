@@ -4,8 +4,10 @@ import * as React from "react"
 
 import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
 import { ButtonShowcase } from "@/components/button-showcase"
+import { CardShowcase } from "@/components/card-showcase"
 import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
+import { ItemShowcase } from "@/components/item-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
 import { Button } from "@/registry/carat/ui/button"
@@ -39,6 +41,8 @@ export function Showcase() {
         <InputShowcase />
         <SwitchShowcase />
         <TabsShowcase />
+        <CardShowcase />
+        <ItemShowcase />
       </main>
     </IconLibraryProvider>
   )

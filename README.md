@@ -38,3 +38,22 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
 ## Tabs
 
 The active pill stretches toward the new tab, then settles. It jumps instead when the visitor prefers reduced motion. The default list is a filled bar that adapts to pages and cards the same way inputs do. Use `variant="line"` for tabs without the bar, and `className="w-full"` for equal tabs across the full width.
+
+## Lists
+
+Put `Item` rows in an `ItemGroup`. Lines between rows are drawn for you and start where the text starts. To make a whole row respond, give it a link, a button or a label:
+
+```tsx
+<ItemGroup>
+  <Item asChild>
+    <a href="/language">
+      <ItemContent>
+        <ItemTitle>Language</ItemTitle>
+      </ItemContent>
+      <ItemActions>English</ItemActions>
+    </a>
+  </Item>
+</ItemGroup>
+```
+
+A second `ItemContent` becomes the trailing amount. Inside a `Card`, place the group next to `CardHeader` and it goes edge to edge.
