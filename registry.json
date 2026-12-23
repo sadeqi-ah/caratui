@@ -1,0 +1,142 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "carat",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Carat theme",
+      "description": "Carat colors for light and dark.",
+      "cssVars": {
+        "light": {
+          "background": "#F3F4F5",
+          "foreground": "#2C333E",
+          "surface": "#F3F4F5",
+          "card": "#FFFFFF",
+          "card-foreground": "#2C333E",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#2C333E",
+          "primary": "#1D95E7",
+          "primary-foreground": "#FFFFFF",
+          "primary-hover": "#1484D2",
+          "primary-soft": "#E6F4FD",
+          "primary-soft-foreground": "#0A68AC",
+          "primary-soft-hover": "#D1EAFB",
+          "link": "#0A68AC",
+          "secondary": "#E2E3E5",
+          "secondary-foreground": "#3F4650",
+          "secondary-hover": "#D8DADC",
+          "muted": "#F3F4F5",
+          "muted-foreground": "#646A73",
+          "accent": "#E9EAEC",
+          "accent-foreground": "#2C333E",
+          "destructive": "#CF3F3F",
+          "destructive-foreground": "#FFFFFF",
+          "destructive-hover": "#C23434",
+          "border": "rgb(44 51 62 / 12%)",
+          "input": "#8B8F96",
+          "ring": "#0A68AC",
+          "success": "#0B7A3B",
+          "success-soft": "#EBF7F1",
+          "danger": "#C23434",
+          "danger-soft": "#F9EFF0",
+          "warning": "#7A5D00",
+          "warning-soft": "#F2EDD8",
+          "info": "#00669A",
+          "info-soft": "#E7F2F7",
+          "overlay": "rgb(0 0 0 / 32%)"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#F6F7F8",
+          "surface": "#0E0E0F",
+          "card": "#1C1C1E",
+          "card-foreground": "#F6F7F8",
+          "popover": "#222224",
+          "popover-foreground": "#F6F7F8",
+          "primary": "#1D95E7",
+          "primary-foreground": "#FFFFFF",
+          "primary-hover": "#1484D2",
+          "primary-soft": "#132A3D",
+          "primary-soft-foreground": "#5CB8F7",
+          "primary-soft-hover": "#1A3850",
+          "link": "#5CB8F7",
+          "secondary": "#2E2F30",
+          "secondary-foreground": "#D8DADC",
+          "secondary-hover": "#3A3B3D",
+          "muted": "#222224",
+          "muted-foreground": "#9A9A9E",
+          "accent": "#2E2F30",
+          "accent-foreground": "#F6F7F8",
+          "destructive": "#CF3F3F",
+          "destructive-foreground": "#FFFFFF",
+          "destructive-hover": "#C23434",
+          "border": "rgb(246 247 248 / 12%)",
+          "input": "#747478",
+          "ring": "#5CB8F7",
+          "success": "#2CD36F",
+          "success-soft": "#163623",
+          "danger": "#FF7A7A",
+          "danger-soft": "#3C2020",
+          "warning": "#D4B74F",
+          "warning-soft": "#2F2E2A",
+          "info": "#58AFFF",
+          "info-soft": "#1B2D3B",
+          "overlay": "rgb(0 0 0 / 64%)"
+        }
+      }
+    },
+    {
+      "name": "font-nunito-sans",
+      "type": "registry:font",
+      "title": "Nunito Sans",
+      "description": "The default Carat text font.",
+      "font": {
+        "family": "'Nunito Sans Variable', sans-serif",
+        "provider": "google",
+        "import": "Nunito_Sans",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/nunito-sans"
+      }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator drawn with your icon library.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button with seven variants, eight sizes and a loading state.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@carat/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

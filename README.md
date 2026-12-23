@@ -1,0 +1,26 @@
+# Carat
+
+Soft, precise components for wallets, mini apps and beyond. Carat is a shadcn registry: components are copied into your project and are yours to edit.
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev
+```
+
+- `registry.json` lists every item and holds the theme colors. `src/app/theme.css` is generated from it.
+- `src/registry/carat` holds the component source.
+- `pnpm registry:build` writes the installable files to `public/r`.
+
+## Icons
+
+Carat has no icons of its own. Components use `IconPlaceholder`, and the shadcn CLI replaces it with the library named by `iconLibrary` in your `components.json`: `hugeicons` (recommended), `lucide`, `tabler`, `phosphor` or `remixicon`. The CLI does not install the icon package, so add it yourself:
+
+```bash
+pnpm add @hugeicons/react @hugeicons/core-free-icons
+```
+
+Other values, such as the older `radix`, are not supported and leave the placeholder in your code.
+
+New icons need a name for all five libraries, and an entry in `src/lib/icon-libraries.ts` so this site can show them.
