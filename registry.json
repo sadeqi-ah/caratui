@@ -23,6 +23,8 @@
           "primary-soft": "#E6F4FD",
           "primary-soft-foreground": "#0A68AC",
           "primary-soft-hover": "#D1EAFB",
+          "primary-tint": "color-mix(in srgb, var(--primary) 20%, transparent)",
+          "primary-tint-foreground": "#085E9C",
           "link": "#0A68AC",
           "secondary": "#E2E3E5",
           "secondary-foreground": "#3F4650",
@@ -63,6 +65,8 @@
           "primary-soft": "#132A3D",
           "primary-soft-foreground": "#5CB8F7",
           "primary-soft-hover": "#1A3850",
+          "primary-tint": "color-mix(in srgb, var(--primary) 24%, transparent)",
+          "primary-tint-foreground": "#6CC0F9",
           "link": "#5CB8F7",
           "secondary": "#2E2F30",
           "secondary-foreground": "#D8DADC",
@@ -184,6 +188,44 @@
       "files": [
         {
           "path": "src/registry/carat/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on and off control in two sizes.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with a pill that slides between them like a blob.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@carat/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]

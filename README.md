@@ -34,3 +34,7 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
   <Input />
 </div>
 ```
+
+## Tabs
+
+The active pill stretches toward the new tab, then settles. It jumps instead when the visitor prefers reduced motion. The default list is a filled bar that adapts to pages and cards the same way inputs do. Use `variant="line"` for tabs without the bar, and `className="w-full"` for equal tabs across the full width.
