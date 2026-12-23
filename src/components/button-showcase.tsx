@@ -2,11 +2,7 @@
 
 import * as React from "react"
 
-import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
-import {
-  IconLibraryProvider,
-  IconPlaceholder,
-} from "@/components/icon-placeholder"
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import { Button } from "@/registry/carat/ui/button"
 
 const variants = [
@@ -61,34 +57,12 @@ const Copy = () => (
 )
 
 export function ButtonShowcase() {
-  const [library, setLibrary] = React.useState<IconLibraryName>("hugeicons")
-
   return (
-    <IconLibraryProvider value={library}>
-      <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-8 sm:py-20">
-        <header className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="text-[30px]/[38px] font-extrabold">Button</h1>
-          <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="mb-2 text-[13px]/[18px] font-bold text-muted-foreground">
-              Icons
-            </legend>
-            {Object.entries(iconLibraries).map(([name, title]) => (
-              <Button
-                key={name}
-                size="sm"
-                variant={name === library ? "soft" : "ghost"}
-                aria-pressed={name === library}
-                onClick={() => setLibrary(name as IconLibraryName)}
-              >
-                {title}
-              </Button>
-            ))}
-          </fieldset>
-        </header>
-        <Panel title="Light" className="light" />
-        <Panel title="Dark" className="dark" />
-      </main>
-    </IconLibraryProvider>
+    <section aria-label="Button" className="flex flex-col gap-8">
+      <h2 className="text-2xl font-extrabold">Button</h2>
+      <Panel title="Light" className="light" />
+      <Panel title="Dark" className="dark" />
+    </section>
   )
 }
 
@@ -98,7 +72,7 @@ function Panel({ title, className }: { title: string; className: string }) {
       aria-label={title}
       className={`${className} flex flex-col gap-10 rounded-3xl bg-card p-5 text-card-foreground sm:p-10`}
     >
-      <h2 className="text-[17px]/5 font-bold">{title}</h2>
+      <h3 className="text-[17px]/5 font-bold">{title}</h3>
       <div className="-m-2 overflow-x-auto p-2">
         <table className="border-separate border-spacing-y-2.5 text-start">
           <thead className="text-[13px]/[18px] text-muted-foreground">
@@ -141,7 +115,7 @@ function Panel({ title, className }: { title: string; className: string }) {
       <div className="flex flex-col gap-5">
         {sizes.map(([label, size, iconSize]) => (
           <div key={size} className="flex flex-wrap items-center gap-3">
-            <h3 className="w-24 text-[15px]/5 font-medium">{label}</h3>
+            <h4 className="w-24 text-[15px]/5 font-medium">{label}</h4>
             <Button size={size}>Continue</Button>
             <Button size={size} variant="secondary">
               <ArrowUp />
@@ -227,9 +201,9 @@ function Example({
 }) {
   return (
     <div className="flex flex-col gap-4">
-      <h3 className="text-[13px]/[18px] font-bold text-muted-foreground">
+      <h4 className="text-[13px]/[18px] font-bold text-muted-foreground">
         {title}
-      </h3>
+      </h4>
       <div className="flex flex-wrap items-center gap-3">{children}</div>
     </div>
   )

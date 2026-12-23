@@ -1,0 +1,41 @@
+"use client"
+
+import * as React from "react"
+
+import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
+import { ButtonShowcase } from "@/components/button-showcase"
+import { IconLibraryProvider } from "@/components/icon-placeholder"
+import { InputShowcase } from "@/components/input-showcase"
+import { Button } from "@/registry/carat/ui/button"
+
+export function Showcase() {
+  const [library, setLibrary] = React.useState<IconLibraryName>("hugeicons")
+
+  return (
+    <IconLibraryProvider value={library}>
+      <main className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12 sm:px-8 sm:py-20">
+        <header className="flex flex-wrap items-end justify-between gap-6">
+          <h1 className="text-[30px]/[38px] font-extrabold">Carat</h1>
+          <fieldset className="flex flex-wrap items-center gap-2">
+            <legend className="mb-2 text-[13px]/[18px] font-bold text-muted-foreground">
+              Icons
+            </legend>
+            {Object.entries(iconLibraries).map(([name, title]) => (
+              <Button
+                key={name}
+                size="sm"
+                variant={name === library ? "soft" : "ghost"}
+                aria-pressed={name === library}
+                onClick={() => setLibrary(name as IconLibraryName)}
+              >
+                {title}
+              </Button>
+            ))}
+          </fieldset>
+        </header>
+        <ButtonShowcase />
+        <InputShowcase />
+      </main>
+    </IconLibraryProvider>
+  )
+}

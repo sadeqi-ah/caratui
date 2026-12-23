@@ -31,6 +31,8 @@
           "muted-foreground": "#646A73",
           "accent": "#E9EAEC",
           "accent-foreground": "#2C333E",
+          "field-page": "#FFFFFF",
+          "field": "#E9EAEC",
           "destructive": "#CF3F3F",
           "destructive-foreground": "#FFFFFF",
           "destructive-hover": "#C23434",
@@ -69,6 +71,8 @@
           "muted-foreground": "#9A9A9E",
           "accent": "#2E2F30",
           "accent-foreground": "#F6F7F8",
+          "field-page": "#1C1C1E",
+          "field": "#2E2F30",
           "destructive": "#CF3F3F",
           "destructive-foreground": "#FFFFFF",
           "destructive-hover": "#C23434",
@@ -134,6 +138,52 @@
       "files": [
         {
           "path": "src/registry/carat/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field that adapts its fill to pages and cards.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "An input with icons, text or buttons inside.",
+      "registryDependencies": [
+        "utils",
+        "@carat/input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label, a control and a hint or error message.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/field.tsx",
           "type": "registry:ui"
         }
       ]

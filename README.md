@@ -24,3 +24,13 @@ pnpm add @hugeicons/react @hugeicons/core-free-icons
 Other values, such as the older `radix`, are not supported and leave the placeholder in your code.
 
 New icons need a name for all five libraries, and an entry in `src/lib/icon-libraries.ts` so this site can show them.
+
+## Fields
+
+Inputs have no outline at rest, so their fill changes with the surface behind them. Inside a shadcn card, dialog, sheet, drawer or popover this happens on its own. Mark any other raised surface yourself:
+
+```tsx
+<div data-surface="card">
+  <Input />
+</div>
+```
