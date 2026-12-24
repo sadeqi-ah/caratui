@@ -76,10 +76,10 @@ export function CodeBlock({
       <CodeText label={label} className="rounded-[20px] py-5 ps-5 pe-14">
         {children}
       </CodeText>
-      {/* Keeps long lines from showing around the button. */}
+      {/* Long lines all end beside the button. The scrollbar stays free. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute end-0 top-3 h-10 w-14 bg-card"
+        className="pointer-events-none absolute end-0 top-3 bottom-4 w-14 bg-card"
       />
       <CopyButton
         value={children}
