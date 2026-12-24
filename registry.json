@@ -232,6 +232,16 @@
       ]
     },
     {
+      "name": "passcode",
+      "type": "registry:ui",
+      "title": "Passcode",
+      "description": "A passcode of any length, with dots, a keypad and Face ID.",
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/passcode.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",

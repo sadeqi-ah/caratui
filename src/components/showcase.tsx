@@ -14,6 +14,7 @@ import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
 import { MenuShowcase } from "@/components/menu-showcase"
+import { PasscodeShowcase } from "@/components/passcode-showcase"
 import { SelectShowcase } from "@/components/select-showcase"
 import { SkeletonShowcase } from "@/components/skeleton-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
@@ -51,6 +52,7 @@ export function Showcase() {
         <InputShowcase />
         <AmountShowcase />
         <TokenListShowcase />
+        <PasscodeShowcase />
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />

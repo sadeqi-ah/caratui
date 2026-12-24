@@ -110,6 +110,48 @@ When there are no options, put `TokenListLoading` or `TokenListMessage` in the p
 
 Anyone can make a token with the name of another one. Use the token's address as the `value`, not its symbol, mark tokens you have not checked with a `Badge`, and explain it with `TokenListWarning`. Clear the search when the dialog closes.
 
+## Passcodes
+
+`Passcode` collects the digits and shows the result. Checking them, counting the tries and locking belong on your server or in the secure storage of the device, since anything in the page can be changed by whoever holds the phone.
+
+```tsx
+<Passcode
+  aria-label="Passcode"
+  value={passcode}
+  onValueChange={setPasscode}
+  onComplete={async (passcode) => {
+    setWrong(false)
+    setChecking(true)
+    setWrong(!(await unlock(passcode)))
+    setChecking(false)
+  }}
+  checking={checking}
+  invalid={wrong}
+  autoFocus
+>
+  <PasscodeHeader>
+    <PasscodeTitle>Enter your passcode</PasscodeTitle>
+    <PasscodeDescription>To open your wallet</PasscodeDescription>
+  </PasscodeHeader>
+  <PasscodeDots />
+  <PasscodeMessage variant={wrong ? "error" : "default"}>
+    {wrong ? "Wrong passcode. Try again." : checking && "Checking…"}
+  </PasscodeMessage>
+  <PasscodeKeypad>
+    <PasscodeBiometrics onClick={unlockWithFaceId} />
+  </PasscodeKeypad>
+  <PasscodeFooter>
+    <Button variant="link" size="sm">Forgot passcode?</Button>
+  </PasscodeFooter>
+</Passcode>
+```
+
+After a wrong passcode the dots shake and empty by themselves. Keep the message until the next try is complete. Set `length` for another number of digits, and `disabled` while it is locked. If the message counts down, put the ticking time in an `aria-hidden` element, or screen readers read every second.
+
+For a fingerprint, give `PasscodeBiometrics` another icon as its child and its own `aria-label`. `autoFocus` lets a physical keyboard type at once. It never opens the keyboard of a phone.
+
+Hugeicons has no backspace icon, so there the delete key is an arrow.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.
