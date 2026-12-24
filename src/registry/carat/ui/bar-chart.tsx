@@ -3,132 +3,174 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import {
+  ChartGhost,
+  ChartLegend,
+  ChartPlot,
+  ChartTooltip,
+  ChartValues,
+  getColor,
+  getNumber,
+  useHighlight,
+  withColor,
+  type ChartItem,
+  type ChartSeries,
+} from "@/registry/carat/ui/chart-parts"
 
-type BarChartItem = { label: string; value: number }
+type BarChartItem = ChartItem & {
+  /** Its time is not over yet, so the bar can still grow. It gets stripes. */
+  partial?: boolean
+}
 
 /**
- * One value over time, such as money for each day. The pointer, a finger or the
- * arrow keys show the value of a bar. Values below zero are not supported.
+ * Amounts side by side, such as money for each day. The pointer, a finger or
+ * the arrow keys show the numbers of a bar. Values below zero are not supported.
  */
 function BarChart({
   className,
   label,
   data,
+  series = [{ key: "value", label }],
   formatValue = String,
+  loading = false,
+  empty,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
   /** What the bars are, for screen readers. */
   label: string
   data: BarChartItem[]
+  /** Parts of each bar, from the bottom. Without it, a bar is one `value`. */
+  series?: ChartSeries[]
   formatValue?: (value: number) => string
+  loading?: boolean
+  /** Said while there is no data. */
+  empty?: React.ReactNode
 }) {
   const [index, setIndex] = React.useState<number | null>(null)
-  const top = Math.max(0, ...data.map((item) => item.value))
-  const getHeight = (value: number) =>
-    top > 0 ? Math.max(0, value / top) * 100 : 0
-  const active = index === null ? null : data[index]
+  const highlight = useHighlight()
+  const { highlighted } = highlight
 
-  const onPoint = (event: React.PointerEvent<HTMLDivElement>) => {
-    const box = event.currentTarget.getBoundingClientRect()
-    const isRtl = getComputedStyle(event.currentTarget).direction === "rtl"
-    const x = isRtl ? box.right - event.clientX : event.clientX - box.left
-    const next = Math.floor((x / box.width) * data.length)
-    setIndex(Math.min(data.length - 1, Math.max(0, next)))
+  if (loading || data.length === 0) {
+    if (!loading && empty === undefined) return null
+    return (
+      <ChartGhost
+        className={className}
+        label={label}
+        shape="bars"
+        loading={loading}
+        {...props}
+      >
+        {empty}
+      </ChartGhost>
+    )
   }
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const isRtl = getComputedStyle(event.currentTarget).direction === "rtl"
-    const forward = isRtl ? "ArrowLeft" : "ArrowRight"
-    const back = isRtl ? "ArrowRight" : "ArrowLeft"
-    const last = data.length - 1
-    const next = {
-      [forward]: index === null ? 0 : Math.min(last, index + 1),
-      [back]: index === null ? last : Math.max(0, index - 1),
-      Home: 0,
-      End: last,
-      Escape: null,
-    }[event.key]
-    if (next === undefined) return
-    event.preventDefault()
-    setIndex(next)
-  }
+  const isStacked = series.length > 1
+  const bars = data.map((item) => {
+    const parts = series.flatMap((part, order) => {
+      const value = getNumber(item, part.key)
+      return value === null || value <= 0
+        ? []
+        : [{ ...part, value, color: getColor(part, order) }]
+    })
+    return { parts, total: parts.reduce((sum, { value }) => sum + value, 0) }
+  })
+  const top = Math.max(0, ...bars.map((bar) => bar.total))
+  const getHeight = (value: number) => (top > 0 ? (value / top) * 100 : 0)
 
-  if (data.length === 0) return null
-
-  const center = index === null ? 50 : ((index + 0.5) / data.length) * 100
+  const active = index === null ? undefined : data[index]
+  // Short names fit under every bar. Of longer ones there is only room for two.
+  const hasAllLabels =
+    data.length <= 12 && data.every((item) => item.label.length <= 3)
 
   return (
     <div
       data-slot="bar-chart"
       className={cn(
-        "flex min-w-0 flex-col gap-4 text-xs/4 font-medium text-muted-foreground",
+        "rtl:[--chart-side:-1] [&[dir=ltr]]:[--chart-side:1]",
+        "flex min-w-0 flex-col gap-3 text-xs/4 font-medium text-muted-foreground",
         className
       )}
       {...props}
     >
-      <div
-        role="group"
+      <ChartPlot
         aria-label={label}
-        tabIndex={0}
-        className="relative flex h-33 touch-pan-y items-end rounded-sm outline-offset-4 outline-ring focus-visible:outline-2"
-        onPointerDown={onPoint}
-        onPointerMove={onPoint}
-        onPointerLeave={() => setIndex(null)}
-        onPointerCancel={() => setIndex(null)}
-        onKeyDown={onKeyDown}
-        onBlur={() => setIndex(null)}
+        snap="band"
+        count={data.length}
+        index={index}
+        onIndexChange={setIndex}
       >
-        {data.map((item, i) => (
-          <span
-            key={i}
-            aria-hidden
-            className="flex h-full min-w-0 flex-1 items-end justify-center"
-          >
+        <div aria-hidden className="flex size-full items-end">
+          {bars.map(({ parts, total }, i) => (
             <span
-              data-slot="bar"
-              style={{ height: `${getHeight(item.value)}%` }}
-              className={cn(
-                "w-7/10 max-w-10 rounded-t-sm bg-primary transition-[opacity,height] duration-200 ease-out motion-reduce:transition-none",
-                index !== null && index !== i && "opacity-35"
-              )}
-            />
-          </span>
-        ))}
-        <span
-          data-slot="bar-chart-tooltip"
-          role="status"
-          style={{
-            // Stays inside the chart next to the first and the last bar.
-            insetInlineStart: `clamp(2.75rem, ${center}%, 100% - 2.75rem)`,
-            bottom: `min(calc(${getHeight(active?.value ?? 0)}% + 8px), 100% - 2rem)`,
-          }}
-          className={cn(
-            "pointer-events-none absolute flex -translate-x-1/2 flex-col rounded-xl bg-popover px-2.5 py-1.5 whitespace-nowrap shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] rtl:translate-x-1/2",
-            "transition-[inset-inline-start,bottom,opacity] duration-150 ease-out motion-reduce:transition-none",
-            !active && "opacity-0"
-          )}
-        >
-          {active && (
-            <>
-              <span>{active.label}</span>
-              <span className="text-[15px]/5 font-semibold text-foreground tabular-nums">
-                {formatValue(active.value)}
+              key={i}
+              className="flex h-full min-w-0 flex-1 items-end justify-center"
+            >
+              <span
+                data-slot="bar"
+                style={{
+                  height: `${getHeight(total)}%`,
+                  animationDelay: `${Math.min(i * 40, 400)}ms`,
+                }}
+                className={cn(
+                  "flex w-7/10 max-w-10 origin-bottom animate-[chart-grow_0.6s_cubic-bezier(0.22,1,0.36,1)_backwards] flex-col-reverse gap-[3px] transition-[opacity,height] duration-200 ease-out motion-reduce:animate-none motion-reduce:transition-none",
+                  index !== null && index !== i && "opacity-40"
+                )}
+              >
+                {parts.map((part) => (
+                  <span
+                    key={part.key}
+                    style={{ ...withColor(part.color), flexGrow: part.value }}
+                    className={cn(
+                      "min-h-[3px] basis-0 transition-opacity duration-200 motion-reduce:transition-none",
+                      isStacked ? "rounded-[7px]" : "rounded-[10px]",
+                      data[i].partial
+                        ? "bg-[repeating-linear-gradient(-45deg,color-mix(in_oklab,var(--chart-color)_55%,transparent)_0_2px,color-mix(in_oklab,var(--chart-color)_16%,transparent)_2.5px_5.5px,color-mix(in_oklab,var(--chart-color)_55%,transparent)_6px)]"
+                        : isStacked
+                          ? "bg-(--chart-color)"
+                          : "bg-linear-to-t from-(--chart-color)/60 to-(--chart-color)",
+                      highlighted && highlighted !== part.key && "opacity-25"
+                    )}
+                  />
+                ))}
               </span>
-            </>
-          )}
-        </span>
+            </span>
+          ))}
+        </div>
+        <ChartTooltip
+          label={active?.label}
+          x={index === null ? 50 : ((index + 0.5) / data.length) * 100}
+          y={index === null ? 0 : getHeight(bars[index].total)}
+          highlighted={highlighted}
+          rows={series.map((part, order) => ({
+            key: part.key,
+            label: part.label,
+            color: getColor(part, order),
+            value: formatValue(getNumber(active, part.key) ?? 0),
+          }))}
+        />
+      </ChartPlot>
+      <div aria-hidden className="flex justify-between">
+        {hasAllLabels
+          ? data.map((item, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "min-w-0 flex-1 text-center transition-colors duration-150",
+                  index === i && "text-foreground"
+                )}
+              >
+                {item.label}
+              </span>
+            ))
+          : [data[0], ...data.slice(1).slice(-1)].map((item, i) => (
+              <span key={i}>{item.label}</span>
+            ))}
       </div>
-      <div aria-hidden className="flex justify-between gap-4">
-        <span>{data[0].label}</span>
-        {data.length > 1 && <span>{data[data.length - 1].label}</span>}
-      </div>
-      <ul className="sr-only">
-        {data.map((item, i) => (
-          <li key={i}>{`${item.label}: ${formatValue(item.value)}`}</li>
-        ))}
-      </ul>
+      {isStacked && <ChartLegend series={series} highlight={highlight} />}
+      <ChartValues data={data} series={series} formatValue={formatValue} />
     </div>
   )
 }
 
-export { BarChart, type BarChartItem }
+export { BarChart, type BarChartItem, type ChartSeries }

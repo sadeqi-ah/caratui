@@ -52,6 +52,11 @@
           "warning-soft": "#F0E4B8",
           "info": "#00669A",
           "info-soft": "#CFE5F1",
+          "chart-1": "var(--primary)",
+          "chart-2": "#6C4FE0",
+          "chart-3": "#E0609A",
+          "chart-4": "#C9780A",
+          "chart-5": "#12A07C",
           "skeleton": "rgb(44 51 62 / 12%)",
           "overlay": "rgb(0 0 0 / 32%)"
         },
@@ -98,6 +103,11 @@
           "warning-soft": "#2F2E2A",
           "info": "#58AFFF",
           "info-soft": "#1B2D3B",
+          "chart-1": "var(--primary)",
+          "chart-2": "#6C4FE0",
+          "chart-3": "#E0609A",
+          "chart-4": "#C9780A",
+          "chart-5": "#12A07C",
           "skeleton": "rgb(246 247 248 / 12%)",
           "overlay": "rgb(0 0 0 / 64%)"
         }
@@ -1018,13 +1028,109 @@
       ]
     },
     {
+      "name": "chart-parts",
+      "type": "registry:ui",
+      "title": "Chart parts",
+      "description": "What the charts share: the plot, the tooltip, the legend and the loading shape.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/chart-parts.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "curve",
+      "type": "registry:lib",
+      "title": "Curve",
+      "description": "A soft line through points, for charts.",
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/carat/lib/curve.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "How something changes over time, as a soft line with color under it.",
+      "registryDependencies": ["utils", "@carat/chart-parts", "@carat/curve"],
+      "css": {
+        "@keyframes chart-reveal": {
+          "from": { "clip-path": "inset(-2rem 100% -2rem -2rem)" },
+          "to": { "clip-path": "inset(-2rem)" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/line-chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "Bar chart",
-      "description": "One value over time, without a chart library.",
-      "registryDependencies": ["utils"],
+      "description": "Amounts side by side, in one color or in parts.",
+      "registryDependencies": ["utils", "@carat/chart-parts"],
+      "css": {
+        "@keyframes chart-grow": {
+          "from": { "transform": "scaleY(0)" }
+        }
+      },
       "files": [
         { "path": "src/registry/carat/ui/bar-chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "The parts of a whole, with a list of what each one is.",
+      "registryDependencies": ["utils", "@carat/chart-parts"],
+      "css": {
+        "@keyframes chart-turn": {
+          "from": { "rotate": "-60deg", "opacity": "0" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/donut-chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "ring-chart",
+      "type": "registry:ui",
+      "title": "Ring chart",
+      "description": "How much of a limit or a goal is reached.",
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes chart-sweep": {
+          "from": { "stroke-dashoffset": "100" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/ring-chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar list",
+      "description": "Names with a number each, to see which one is the largest.",
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes chart-stretch": {
+          "from": { "transform": "scaleX(0)" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/bar-list.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The way a number went, small enough for a row.",
+      "registryDependencies": ["utils", "@carat/curve"],
+      "files": [
+        { "path": "src/registry/carat/ui/sparkline.tsx", "type": "registry:ui" }
       ]
     },
     {

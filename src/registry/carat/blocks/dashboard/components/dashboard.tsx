@@ -265,12 +265,17 @@ function Overview({ onSeePayments }: { onSeePayments: () => void }) {
         <ChartCard title="Received" value="$6,204.00">
           <BarChart
             label="Received each day"
+            className="[--chart-height:8.5rem]"
             data={received}
             formatValue={formatMoney}
           />
         </ChartCard>
         <ChartCard title="Payments" value="48">
-          <BarChart label="Payments each day" data={count} />
+          <BarChart
+            label="Payments each day"
+            className="[--chart-height:8.5rem]"
+            data={count}
+          />
         </ChartCard>
       </div>
       <div className="flex items-center justify-between px-1 pt-2">

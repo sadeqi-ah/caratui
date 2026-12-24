@@ -104,6 +104,29 @@ export function hiddenIn(hex: string) {
   )
 }
 
+// The colors of the charts after the main one, as in the theme.
+const chartColors = {
+  "--chart-2": "#6C4FE0",
+  "--chart-3": "#E0609A",
+  "--chart-4": "#C9780A",
+  "--chart-5": "#12A07C",
+}
+
+/** The color of a chart that looks like this one becomes the blue of Carat. */
+function chartVariables(hex: string) {
+  const color = toOklab(toLinear(hex))
+  const [nearest] = Object.entries(chartColors)
+    .map(([name, other]) => {
+      const parts = toOklab(toLinear(other))
+      return {
+        name,
+        distance: Math.hypot(...color.map((part, i) => part - parts[i])),
+      }
+    })
+    .sort((a, b) => a.distance - b.distance)
+  return nearest.distance < 0.13 ? { [nearest.name]: "#1D95E7" } : {}
+}
+
 /** The variables that follow from one color. The same ones do light and dark. */
 export function colorVariables(hex: string): Record<string, string> {
   const text = `color-mix(in oklab, var(--primary) ${textShare(hex)}%, var(--foreground))`
@@ -118,10 +141,16 @@ export function colorVariables(hex: string): Record<string, string> {
     "--primary-tint-foreground": text,
     "--link": text,
     "--ring": text,
+    ...chartVariables(hex),
   }
 }
 
-const names = Object.keys(colorVariables("#000000"))
+const names = [
+  ...new Set([
+    ...Object.keys(colorVariables("#000000")),
+    ...Object.keys(chartColors),
+  ]),
+]
 
 let current: { color: string | null; font: string | null } = {
   color: null,

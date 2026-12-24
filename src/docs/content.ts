@@ -22,7 +22,7 @@ export type Content = {
 }
 
 /** Parts that only work inside other items, so they have no page. */
-export const helpers = ["row-highlight", "hover-highlight", "blob-indicator"]
+export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts"]
 
 export const content: Record<string, Content> = {
   button: {
@@ -283,9 +283,72 @@ export const content: Record<string, Content> = {
     ],
   },
   stat: { onPage: true, height: 260 },
-  "bar-chart": {
+  "line-chart": {
+    lead: "How something changes over time. Point at it, drag a finger over it or use the arrow keys to see the number of a moment.",
+    height: 340,
+    examples: [
+      {
+        file: "line-chart-price",
+        title: "From edge to edge",
+        text: "On a phone, a price can take the whole width. The highest and the lowest number are on the line.",
+      },
+      {
+        file: "line-chart-compare",
+        title: "Compared with before",
+        text: "A muted series is gray, so the new one stands out. A month that is not over yet just stops.",
+      },
+      {
+        file: "line-chart-series",
+        title: "Several lines",
+        text: "Point at a name below, or press it, and the others step back.",
+      },
+      {
+        file: "line-chart-states",
+        title: "Loading and empty",
+      },
+    ],
     notes: [
-      "It shows one value over time. For more than that, use a chart library.",
+      'In a right-to-left page time goes to the left. Many people read prices from left to right in Persian too: `dir="ltr"` keeps it so.',
+      "It does not start at zero, so small changes can be seen. Set `min={0}` where the size of the number matters more.",
+      "Set the height with `[--chart-height:8rem]` in `className`.",
+      "Up to five series get a color of their own. With more, show the most important ones.",
+    ],
+  },
+  "bar-chart": {
+    height: 340,
+    examples: [
+      {
+        file: "bar-chart-stacked",
+        title: "In parts",
+        text: "Each series is a part of the bar. Point at a name below, or press it, to follow one of them.",
+      },
+      {
+        file: "bar-chart-states",
+        title: "Loading and empty",
+      },
+    ],
+    notes: [
+      "Set `partial` on an item whose time is not over yet, such as today. Its bar gets stripes.",
+      "Labels of up to three letters are under every bar. Of longer ones, the first and the last are shown.",
+      "Set the height with `[--chart-height:8rem]` in `className`.",
+    ],
+  },
+  "donut-chart": {
+    height: 440,
+    notes: [
+      "It shows what most of the whole is. To compare parts that are nearly the same, use a `BarList`.",
+      "The numbers are in the list below it, so nothing depends on the colors alone.",
+    ],
+  },
+  "ring-chart": {
+    notes: [
+      "For work that is going on, use a `Progress`. This is for something that is measured, such as a limit.",
+    ],
+  },
+  sparkline: {
+    height: 340,
+    notes: [
+      "Green and red say up and down. Write the change beside it too, since not everyone can tell them apart.",
     ],
   },
   "side-cards": {

@@ -500,7 +500,31 @@ Use `numeric` on the cells too. Mark a row with `selected`.
 </SideCardsLayout>
 ```
 
-The summary card folds to its picker while the menu or the page scrolls. Use `folded` on pages with a long list. `BarChart` shows one value over time. For more than that, use a chart library.
+The summary card folds to its picker while the menu or the page scrolls. Use `folded` on pages with a long list.
+
+## Charts
+
+`LineChart`, `BarChart`, `DonutChart`, `RingChart`, `BarList` and `Sparkline` are drawn without a chart library. They take the size of their place, and are complete in the HTML of the server.
+
+```tsx
+<LineChart
+  area
+  label="Balance in December"
+  data={[{ label: "1 Dec", value: 1188 }, { label: "2 Dec", value: 1170 }]}
+  formatValue={formatMoney}
+/>
+
+<BarChart
+  label="Paid each month"
+  data={[{ label: "Nov", gram: 70, tether: 46 }, { label: "Dec", gram: 78, tether: 52 }]}
+  series={[{ key: "gram", label: "Gram" }, { key: "tether", label: "Tether" }]}
+/>
+```
+
+- Colors come from `--chart-1` to `--chart-5`. The first one is your main color. Neighbors in this order can also be told apart by people who are color-blind, so keep the order if you change them.
+- Give a series `muted` if it is only there to compare with, and an item of a `BarChart` `partial` if its time is not over yet.
+- `loading` shows a gray shape. `empty` is what to say while there is no data.
+- In a right-to-left page time goes to the left. `dir="ltr"` on a chart keeps it going to the right.
 
 ## Carousels
 
