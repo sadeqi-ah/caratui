@@ -124,12 +124,14 @@ function TabsIndicator() {
           `top ${down ? trailing : leading}`,
           `bottom ${down ? leading : trailing}`,
         ].join()
-        // A stretched blob gets thinner, then springs back.
-        const thin = next.y === from.y ? "1 0.84" : "0.96 1"
-        pill.animate(
-          { scale: ["1 1", thin, "1 1"], offset: [0, 0.4, 1] },
-          { duration: 420, easing: "ease-out" }
-        )
+        // A stretched blob gets thinner, then springs back. In a column the
+        // width stays, since narrowing a wide pill only looks unsteady.
+        if (next.y === from.y) {
+          pill.animate(
+            { scale: ["1 1", "1 0.84", "1 1"], offset: [0, 0.4, 1] },
+            { duration: 420, easing: "ease-out" }
+          )
+        }
       } else {
         pill.style.transition = "none"
       }

@@ -6,6 +6,7 @@ import { useComposedRefs } from "radix-ui/internal"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import { RowHighlight } from "@/registry/carat/ui/row-highlight"
 
 // The floating window of a menu, also used by the select. It grows out of the
 // side it opens from, and only fades when reduced motion is on.
@@ -16,12 +17,12 @@ const menuWindowClasses = [
 
 const menuItemClasses = [
   "relative flex min-h-11 w-full cursor-default items-center gap-3 rounded-[18px] px-3 py-2.5 text-start text-base/5 font-semibold outline-hidden select-none",
-  "data-highlighted:bg-[var(--surface-accent,var(--accent))] data-highlighted:not-data-[variant=destructive]:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-40",
+  "data-highlighted:not-data-[variant=destructive]:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-40",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg]:not-[[class*='size-']]:size-5 [&>svg]:not-[[class*='text-']]:text-muted-foreground",
 ]
 
 const menuLabelClasses =
-  "px-3 pt-2 pb-1 text-[13px]/[18px] font-bold text-muted-foreground"
+  "relative px-3 pt-2 pb-1 text-[13px]/[18px] font-bold text-muted-foreground"
 
 // A band in the color of the page behind, from edge to edge.
 const menuSeparatorClasses =
@@ -33,6 +34,12 @@ const menuDetailClasses =
 // Always takes its place, so what is before it lines up between rows.
 const menuCheckClasses =
   "ms-auto flex size-5 shrink-0 items-center justify-center text-[color:var(--link,var(--primary))] [[data-slot$=-detail]~&]:ms-0"
+
+function MenuHighlight() {
+  return (
+    <RowHighlight className="bg-[var(--surface-accent,var(--accent))]" />
+  )
+}
 
 function MenuCheck() {
   return (
@@ -68,6 +75,7 @@ function DropdownMenuContent({
   sideOffset = 8,
   collisionPadding = 8,
   container,
+  children,
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.Content> & {
   /** Where to render. The end of the body by default. */
@@ -82,11 +90,14 @@ function DropdownMenuContent({
         collisionPadding={collisionPadding}
         className={cn(
           menuWindowClasses,
-          "max-h-(--radix-dropdown-menu-content-available-height) max-w-(--radix-dropdown-menu-content-available-width) min-w-55 origin-(--radix-dropdown-menu-content-transform-origin) scroll-p-1.5 overflow-x-hidden overflow-y-auto p-1.5",
+          "relative max-h-(--radix-dropdown-menu-content-available-height) max-w-(--radix-dropdown-menu-content-available-width) min-w-55 origin-(--radix-dropdown-menu-content-transform-origin) scroll-p-1.5 overflow-x-hidden overflow-y-auto p-1.5",
           className
         )}
         {...props}
-      />
+      >
+        <MenuHighlight />
+        {children}
+      </MenuPrimitive.Content>
     </MenuPrimitive.Portal>
   )
 }
@@ -237,11 +248,7 @@ function DropdownMenuSubTrigger({
   return (
     <MenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
-      className={cn(
-        menuItemClasses,
-        "data-[state=open]:bg-[var(--surface-accent,var(--accent))]",
-        className
-      )}
+      className={cn(menuItemClasses, className)}
       {...props}
     >
       {children}
@@ -285,6 +292,7 @@ function DropdownMenuSubContent({
   alignOffset = -6,
   collisionPadding = 8,
   container,
+  children,
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.SubContent> & {
   /** Where to render. The end of the body by default. */
@@ -313,11 +321,14 @@ function DropdownMenuSubContent({
         collisionPadding={collisionPadding}
         className={cn(
           menuWindowClasses,
-          "max-h-(--radix-dropdown-menu-content-available-height) max-w-[calc(100vw-1rem)] min-w-45 origin-(--radix-dropdown-menu-content-transform-origin) scroll-p-1.5 overflow-x-hidden overflow-y-auto p-1.5",
+          "relative max-h-(--radix-dropdown-menu-content-available-height) max-w-[calc(100vw-1rem)] min-w-45 origin-(--radix-dropdown-menu-content-transform-origin) scroll-p-1.5 overflow-x-hidden overflow-y-auto p-1.5",
           className
         )}
         {...props}
-      />
+      >
+        <MenuHighlight />
+        {children}
+      </MenuPrimitive.SubContent>
     </MenuPrimitive.Portal>
   )
 }
@@ -339,6 +350,7 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   MenuCheck,
+  MenuHighlight,
   menuCheckClasses,
   menuDetailClasses,
   menuItemClasses,

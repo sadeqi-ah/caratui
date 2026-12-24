@@ -19,6 +19,7 @@ import { SkeletonShowcase } from "@/components/skeleton-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
 import { ToastShowcase } from "@/components/toast-showcase"
+import { TokenListShowcase } from "@/components/token-list-showcase"
 import { Button } from "@/registry/carat/ui/button"
 
 export function Showcase() {
@@ -49,6 +50,7 @@ export function Showcase() {
         <ButtonShowcase />
         <InputShowcase />
         <AmountShowcase />
+        <TokenListShowcase />
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />

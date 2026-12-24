@@ -56,6 +56,60 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
 
 Commas are added while typing, and long amounts shrink to fit. Both `.` and `,` start the decimals, since many keyboards have only one of them. Pasted text works when it holds a single amount, such as `1 204,50 ₽`. In a pasted amount, a single comma before three digits groups them: `1,204` is one thousand two hundred and four.
 
+## Token lists
+
+`TokenList` picks one token. You decide which tokens match the search, so results can come from your server too. Render only those, as `TokenOption` rows:
+
+```tsx
+<Dialog open={open} onOpenChange={setOpen}>
+  <DialogTrigger asChild>
+    <TokenPicker>GRAM</TokenPicker>
+  </DialogTrigger>
+  <TokenListDialogContent>
+    <DialogHeader>
+      <DialogTitle>Choose a token</DialogTitle>
+    </DialogHeader>
+    <TokenList
+      value={token}
+      onValueChange={(token) => {
+        setToken(token)
+        setOpen(false)
+      }}
+    >
+      <TokenListSearch
+        aria-label="Search tokens"
+        placeholder="Name or address"
+        value={query}
+        onValueChange={setQuery}
+      />
+      <TokenListContent>
+        <TokenListOptions aria-label="Tokens">
+          <TokenListGroup label="Your tokens">
+            <TokenOption value="GRAM">
+              <Avatar aria-hidden>
+                <AvatarFallback>G</AvatarFallback>
+              </Avatar>
+              <TokenOptionContent>
+                <TokenOptionTitle>Gram</TokenOptionTitle>
+                <TokenOptionDescription>GRAM</TokenOptionDescription>
+              </TokenOptionContent>
+              <TokenOptionContent align="end">
+                <TokenOptionTitle>1,204.50</TokenOptionTitle>
+                <TokenOptionDescription>$602.25</TokenOptionDescription>
+              </TokenOptionContent>
+            </TokenOption>
+          </TokenListGroup>
+        </TokenListOptions>
+      </TokenListContent>
+    </TokenList>
+  </TokenListDialogContent>
+</Dialog>
+```
+
+When there are no options, put `TokenListLoading` or `TokenListMessage` in the place of `TokenListOptions`. Enter picks the highlighted token. Nothing is highlighted until the pointer or an arrow key moves to it, so Enter never picks a token by surprise.
+
+Anyone can make a token with the name of another one. Use the token's address as the `value`, not its symbol, mark tokens you have not checked with a `Badge`, and explain it with `TokenListWarning`. Clear the search when the dialog closes.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.

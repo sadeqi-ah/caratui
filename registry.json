@@ -222,6 +222,16 @@
       ]
     },
     {
+      "name": "token-list",
+      "type": "registry:ui",
+      "title": "Token list",
+      "description": "Picks a token from a list with search, in a dialog or on a page.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/dialog", "@carat/input-group", "@carat/row-highlight", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/ui/token-list.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -390,12 +400,22 @@
       ]
     },
     {
+      "name": "row-highlight",
+      "type": "registry:ui",
+      "title": "Row highlight",
+      "description": "The fill that slides between the rows of menus and lists like a blob.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/row-highlight.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Menu",
       "description": "A menu of actions or choices that opens from a button.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["utils", "@carat/row-highlight"],
       "files": [
         {
           "path": "src/registry/carat/ui/dropdown-menu.tsx",

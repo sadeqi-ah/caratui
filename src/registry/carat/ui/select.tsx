@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 import {
   MenuCheck,
+  MenuHighlight,
   menuCheckClasses,
   menuDetailClasses,
   menuItemClasses,
@@ -125,6 +126,7 @@ function SelectContent({
           />
         </SelectPrimitive.ScrollUpButton>
         <SelectPrimitive.Viewport className="scroll-p-1.5 p-1.5">
+          <MenuHighlight />
           {children}
         </SelectPrimitive.Viewport>
         <SelectPrimitive.ScrollDownButton className="flex h-6 shrink-0 items-center justify-center text-muted-foreground">
