@@ -851,12 +851,27 @@
       ]
     },
     {
+      "name": "hover-highlight",
+      "type": "registry:ui",
+      "title": "Hover highlight",
+      "description": "The fill that slides under the pointer from link to link like a blob.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/hover-highlight.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "top-nav",
       "type": "registry:ui",
       "title": "Top nav",
       "description": "The top of a website, with panels of links and a menu for phones.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "@carat/accordion", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/scroll-fade"],
+      "registryDependencies": ["utils", "@carat/accordion", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/hover-highlight", "@carat/scroll-fade"],
+      "css": {
+        "@keyframes panel-in": {
+          "from": { "opacity": "0", "translate": "var(--panel-shift) 0" }
+        }
+      },
       "files": [
         { "path": "src/registry/carat/ui/top-nav.tsx", "type": "registry:ui" }
       ]
@@ -867,7 +882,7 @@
       "title": "Sidebar",
       "description": "The main places of an app, as icons, in full, or as a drawer on phones.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils", "@carat/badge", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/tooltip"],
+      "registryDependencies": ["utils", "@carat/badge", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/hover-highlight", "@carat/tooltip"],
       "files": [
         { "path": "src/registry/carat/ui/sidebar.tsx", "type": "registry:ui" }
       ]

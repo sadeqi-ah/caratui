@@ -13,6 +13,7 @@ import { IconPlaceholder } from "@/components/icon-placeholder"
 import { BlobIndicator } from "@/registry/carat/ui/blob-indicator"
 import { Button } from "@/registry/carat/ui/button"
 import { menuWindowClasses } from "@/registry/carat/ui/dropdown-menu"
+import { HoverHighlight } from "@/registry/carat/ui/hover-highlight"
 import { ScrollFade } from "@/registry/carat/ui/scroll-fade"
 
 const BrandContext = React.createContext<React.ReactNode>(null)
@@ -64,9 +65,12 @@ function TopNavLinks({
   menuLabel = "Menu",
   closeLabel = "Close",
   container,
+  dir,
   children,
 }: {
   className?: string
+  /** Follows the DirectionProvider of Radix by default. */
+  dir?: "ltr" | "rtl"
   /** At the bottom of the phone's menu, such as a wide button. */
   footer?: React.ReactNode
   menuLabel?: string
@@ -78,13 +82,68 @@ function TopNavLinks({
   const brand = React.useContext(BrandContext)
   const [open, setOpen] = React.useState(false)
   const pageMenu = React.useMemo(() => ({ close: () => setOpen(false) }), [])
+  const [menu, setMenu] = React.useState("")
+  const barRef = React.useRef<HTMLElement>(null)
+  const leavingRef = React.useRef<HTMLDivElement>(null)
+
+  // Radix takes the old links away at once, so a copy of them that nobody can
+  // reach slides out while the new ones come in.
+  const slideOut = (toRight: boolean) => {
+    const links = barRef.current?.querySelector("[data-slot=top-nav-panel-links]")
+    if (!links || !leavingRef.current) return
+    const { opacity } = getComputedStyle(links)
+    const copy = links.cloneNode(true) as HTMLElement
+    for (const element of [copy, ...copy.querySelectorAll("[id]")])
+      element.removeAttribute("id")
+    delete copy.dataset.slot
+    delete copy.dataset.motion
+    leavingRef.current.replaceChildren(copy)
+    const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches
+    copy.animate(
+      [
+        { opacity, translate: "0" },
+        { opacity: 0, translate: isCalm ? "0" : toRight ? "3rem" : "-3rem" },
+      ],
+      { duration: 180, easing: "ease-out", fill: "forwards" }
+    ).onfinish = () => copy.remove()
+  }
+
+  // All menus share one panel. It goes to the word that opens it, as far as it
+  // fits in the bar.
+  const movePanel = (value: string) => {
+    const bar = barRef.current
+    const header = bar?.closest("header")
+    const trigger = bar?.querySelector(`[data-menu="${CSS.escape(value)}"]`)
+    if (!bar || !header || !trigger) return
+    const last = bar.querySelector("[data-slot=top-nav-menu][data-state=open]")
+    if (last && last !== trigger)
+      slideOut(
+        trigger.getBoundingClientRect().x < last.getBoundingClientRect().x
+      )
+    const [outer, inner, page] = [bar, trigger, header].map((element) =>
+      element.getBoundingClientRect()
+    )
+    const isRtl = getComputedStyle(bar).direction === "rtl"
+    const start = isRtl ? outer.right - inner.right : inner.left - outer.left
+    const room = isRtl ? outer.right - page.left : page.right - outer.left
+    bar.style.setProperty("--panel-start", `${start}px`)
+    bar.style.setProperty("--panel-room", `${room - 16}px`)
+  }
 
   return (
     <>
       <NavPrimitive.Root
+        ref={barRef}
         data-slot="top-nav-links"
+        dir={dir}
         delayDuration={100}
-        className={cn("hidden min-w-0 @3xl/top-nav:block", className)}
+        // Controlled, since Radix only tells after the change otherwise.
+        value={menu}
+        onValueChange={(next) => {
+          movePanel(next)
+          setMenu(next)
+        }}
+        className={cn("relative hidden min-w-0 @3xl/top-nav:block", className)}
       >
         <NavPrimitive.List className="group/top-nav-list relative flex gap-1">
           <BlobIndicator
@@ -92,8 +151,28 @@ function TopNavLinks({
             active="[data-slot=top-nav-link][aria-current=page]"
             items="[data-slot=top-nav-link]"
           />
+          <HoverHighlight
+            as="li"
+            items="[data-slot=top-nav-link]:not([aria-current=page]), [data-slot=top-nav-menu]"
+            rest="[data-slot=top-nav-menu][data-state=open]"
+          />
           {children}
         </NavPrimitive.List>
+        <NavPrimitive.Viewport
+          data-slot="top-nav-panel"
+          className={cn(
+            menuWindowClasses,
+            "absolute start-[max(0px,min(var(--panel-start),calc(var(--panel-room)-var(--radix-navigation-menu-viewport-width))))] top-[calc(100%+0.75rem)] h-(--radix-navigation-menu-viewport-height) w-(--radix-navigation-menu-viewport-width) origin-top overflow-hidden",
+            "transition-[width,height,inset-inline-start] duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none"
+          )}
+        >
+          <div
+            ref={leavingRef}
+            aria-hidden
+            inert
+            className="pointer-events-none"
+          />
+        </NavPrimitive.Viewport>
       </NavPrimitive.Root>
 
       <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
@@ -221,7 +300,7 @@ function TopNavLink({
           data-slot="top-nav-link"
           className={cn(
             barLinkClasses,
-            "not-aria-[current=page]:hover:bg-accent aria-[current=page]:text-[color:var(--primary-tint-foreground,var(--primary))]",
+            "aria-[current=page]:text-[color:var(--primary-tint-foreground,var(--primary))]",
             "group-not-data-indicator/top-nav-list:aria-[current=page]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
             className
           )}
@@ -232,14 +311,20 @@ function TopNavLink({
   )
 }
 
-/** A word in the bar that opens a panel of links. Holds TopNavMenuItem. */
+/**
+ * A word in the bar that opens a panel of links. Holds TopNavMenuItem. With
+ * several, the panel moves from one to the next instead of closing.
+ */
 function TopNavMenu({
   className,
   label,
+  columns = 2,
   children,
 }: {
   className?: string
   label: React.ReactNode
+  /** Of the panel. The menu on phones always has one. */
+  columns?: 1 | 2
   children: React.ReactNode
 }) {
   const id = React.useId()
@@ -277,27 +362,39 @@ function TopNavMenu({
     )
 
   return (
-    <NavPrimitive.Item className="relative">
+    <NavPrimitive.Item value={id}>
       <NavPrimitive.Trigger
         data-slot="top-nav-menu"
+        data-menu={id}
         className={cn(
           barLinkClasses,
-          "group/trigger hover:bg-accent data-[state=open]:bg-accent data-[state=open]:text-foreground"
+          "group/trigger data-[state=open]:text-foreground",
+          // Reaches down to the panel, so the pointer can cross the gap.
+          "data-[state=open]:after:absolute data-[state=open]:after:inset-x-0 data-[state=open]:after:top-full data-[state=open]:after:h-4"
         )}
       >
         {label}
         {chevron}
       </NavPrimitive.Trigger>
       <NavPrimitive.Content
-        data-slot="top-nav-panel"
+        data-slot="top-nav-panel-links"
         className={cn(
-          menuWindowClasses,
-          // Reaches up to the bar, so the pointer can cross the gap.
-          "absolute start-0 top-[calc(100%+0.75rem)] w-144 max-w-[calc(100vw-2rem)] origin-top p-2 before:absolute before:inset-x-0 before:-top-3 before:h-3",
+          "absolute start-0 top-0 max-w-[calc(100cqw-2rem)] p-2",
+          columns === 1 ? "w-76" : "w-144",
+          // The new links come in from the side they are on.
+          "[--panel-shift:3rem] data-[motion$=-start]:[--panel-shift:-3rem] motion-reduce:[--panel-shift:0px]!",
+          "data-[motion^=from-]:animate-[panel-in_350ms_cubic-bezier(0.25,1,0.5,1)]",
           className
         )}
       >
-        <ul className="grid grid-cols-2 gap-x-1">{children}</ul>
+        <ul className={cn("relative grid gap-x-1", columns === 2 && "grid-cols-2")}>
+          <HoverHighlight
+            as="li"
+            items="[data-slot=top-nav-menu-item]"
+            className="rounded-[18px] bg-[var(--surface-accent,var(--accent))]"
+          />
+          {children}
+        </ul>
       </NavPrimitive.Content>
     </NavPrimitive.Item>
   )
@@ -359,7 +456,7 @@ function TopNavMenuItem({
         <Slot.Root
           data-slot="top-nav-menu-item"
           className={cn(
-            "flex min-h-16 cursor-pointer items-center gap-3 rounded-[18px] px-3 py-2 inset-ring-ring outline-hidden transition-colors duration-150 hover:bg-[var(--surface-accent,var(--accent))] focus-visible:inset-ring-2",
+            "relative flex min-h-16 items-center gap-3 rounded-[18px] px-3 py-2 inset-ring-ring outline-hidden focus-visible:inset-ring-2",
             className
           )}
           {...props}

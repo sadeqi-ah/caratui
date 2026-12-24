@@ -326,6 +326,8 @@ Use `BottomBar` for the three to five main places of an app on a phone. Give the
 </TopNav>
 ```
 
+With several `TopNavMenu`s, one panel moves and changes its size from one to the next instead of closing. Give a short one `columns={1}`. From right to left, pass `dir="rtl"` to `TopNavLinks` if you have no `DirectionProvider`.
+
 `Sidebar` shows icons from 768px, the whole of it from 1024px, and slides in from the side on phones. For phones, put a second `SidebarTrigger` in the page, with `className="md:hidden"`:
 
 ```tsx

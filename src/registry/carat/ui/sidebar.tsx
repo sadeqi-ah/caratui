@@ -9,6 +9,7 @@ import { BadgeCount, BadgeDot } from "@/registry/carat/ui/badge"
 import { BlobIndicator } from "@/registry/carat/ui/blob-indicator"
 import { Button } from "@/registry/carat/ui/button"
 import { overlayClasses } from "@/registry/carat/ui/dialog"
+import { HoverHighlight } from "@/registry/carat/ui/hover-highlight"
 import {
   Tooltip,
   TooltipContent,
@@ -247,6 +248,10 @@ function SidebarContent({
           items="[data-slot=sidebar-item]"
           className="rounded-[18px]"
         />
+        <HoverHighlight
+          items="[data-slot=sidebar-item]:not([aria-current=page])"
+          className="rounded-[18px]"
+        />
         {children}
       </div>
     </nav>
@@ -329,7 +334,7 @@ function SidebarItem({
             }}
             className={cn(
               "relative flex h-11 cursor-pointer items-center gap-3 rounded-[18px] px-3 text-[15px]/5 font-bold whitespace-nowrap text-muted-foreground inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2",
-              "not-aria-[current=page]:hover:bg-accent not-aria-[current=page]:hover:text-foreground",
+              "not-aria-[current=page]:hover:text-foreground",
               "aria-[current=page]:text-[color:var(--primary-tint-foreground,var(--primary))]",
               "group-not-data-indicator/sidebar-list:aria-[current=page]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
               className

@@ -7,6 +7,7 @@ import {
   Globe,
   Lock,
   More,
+  Pencil,
   Search,
   Settings,
   Swap,
@@ -148,9 +149,25 @@ const products = [
   { name: "Alerts", fa: "هشدارها", text: "Know when money arrives", icon: <Bell /> },
 ]
 
+const developers = [
+  { name: "Docs", fa: "مستندات", text: "Start in five minutes", icon: <Pencil /> },
+  { name: "Status", fa: "وضعیت", text: "Is everything up", icon: <Globe /> },
+  { name: "Security", fa: "امنیت", text: "Audits and rewards", icon: <Lock /> },
+]
+
+const company = [
+  { name: "About", fa: "دربارهٔ ما", text: "Who makes Carat", icon: <Wallet /> },
+  { name: "News", fa: "خبرها", text: "What changed lately", icon: <Bell /> },
+]
+
+const menus = [
+  { name: "Products", fa: "محصولات", items: products },
+  { name: "Developers", fa: "توسعه‌دهندگان", items: developers, columns: 1 },
+  { name: "Company", fa: "شرکت", items: company, columns: 1 },
+] as const
+
 const links = [
   { name: "Explore", fa: "کاوش" },
-  { name: "Developers", fa: "توسعه‌دهندگان" },
   { name: "Help", fa: "راهنما" },
 ]
 
@@ -165,22 +182,25 @@ function Website({ className, fa = false }: { className: string; fa?: boolean })
         <TopNav brand={<Brand />}>
           <TopNavLinks
             container={screen}
+            dir={fa ? "rtl" : undefined}
             menuLabel={text("Menu", "منو")}
             closeLabel={text("Close", "بستن")}
             footer={<Button>{text("Connect wallet", "اتصال کیف پول")}</Button>}
           >
-            <TopNavMenu label={text("Products", "محصولات")}>
-              {products.map((product) => (
-                <TopNavMenuItem
-                  key={product.name}
-                  href="#product"
-                  icon={product.icon}
-                  description={product.text}
-                >
-                  {text(product.name, product.fa)}
-                </TopNavMenuItem>
-              ))}
-            </TopNavMenu>
+            {menus.map(({ name, fa: persian, items, ...menu }) => (
+              <TopNavMenu key={name} label={text(name, persian)} {...menu}>
+                {items.map((item) => (
+                  <TopNavMenuItem
+                    key={item.name}
+                    href="#product"
+                    icon={item.icon}
+                    description={item.text}
+                  >
+                    {text(item.name, item.fa)}
+                  </TopNavMenuItem>
+                ))}
+              </TopNavMenu>
+            ))}
             {links.map((link) => (
               <TopNavLink
                 key={link.name}
