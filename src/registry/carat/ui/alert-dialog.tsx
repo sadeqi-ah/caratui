@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/registry/carat/ui/button"
 import {
   overlayClasses,
+  useReturnFocus,
   windowClasses,
   windowFooterClasses,
   windowTitleClasses,
@@ -56,6 +57,8 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   className,
   container,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   /** Where to render. The end of the body by default. */
@@ -63,6 +66,8 @@ function AlertDialogContent({
     typeof AlertDialogPrimitive.Portal
   >["container"]
 }) {
+  const returnFocus = useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus })
+
   return (
     <AlertDialogPortal container={container}>
       <AlertDialogOverlay>
@@ -73,6 +78,7 @@ function AlertDialogContent({
             "max-w-80 gap-6 rounded-[24px] px-4 pt-6 pb-4 shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
             className
           )}
+          {...returnFocus}
           {...props}
         />
       </AlertDialogOverlay>

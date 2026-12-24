@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { transferLink } from "@/registry/carat/lib/transfer-link"
+import { Address } from "@/registry/carat/ui/address"
 import {
   AmountField,
   AmountInput,
@@ -21,7 +22,6 @@ import {
 } from "@/registry/carat/ui/dialog"
 import { QRCode } from "@/registry/carat/ui/qr-code"
 import {
-  Address,
   CopyField,
   Receive,
   ReceiveActions,

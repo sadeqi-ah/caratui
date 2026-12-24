@@ -263,11 +263,42 @@
       ]
     },
     {
+      "name": "address",
+      "type": "registry:ui",
+      "title": "Address",
+      "description": "A whole address in groups of four, for comparing it.",
+      "registryDependencies": ["utils", "@carat/input", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/ui/address.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "amount-text",
+      "type": "registry:ui",
+      "title": "Amount text",
+      "description": "A large amount that shrinks to fit and never breaks.",
+      "registryDependencies": ["utils", "@carat/amount-input"],
+      "files": [
+        { "path": "src/registry/carat/ui/amount-text.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "transactions",
+      "type": "registry:ui",
+      "title": "Transactions",
+      "description": "The history by day, and the details of one transaction.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/address", "@carat/amount-text", "@carat/badge", "@carat/copy-button", "@carat/row-highlight", "@carat/skeleton", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/transactions.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "receive",
       "type": "registry:ui",
       "title": "Receive",
-      "description": "The parts of a receive screen: the address, an amount to ask for and a comment.",
-      "registryDependencies": ["utils", "@carat/amount-input", "@carat/button", "@carat/copy-button", "@carat/input", "@carat/qr-code", "@carat/skeleton"],
+      "description": "The parts of a receive screen: an amount to ask for, a comment and a note.",
+      "registryDependencies": ["utils", "@carat/address", "@carat/amount-text", "@carat/button", "@carat/copy-button", "@carat/input", "@carat/qr-code"],
       "files": [
         { "path": "src/registry/carat/ui/receive.tsx", "type": "registry:ui" },
         { "path": "src/registry/carat/lib/transfer-link.ts", "type": "registry:lib" }

@@ -182,6 +182,34 @@ The amount is a string such as `"12.5"`, as in `AmountInput`. For a token other 
 
 `CopyButton` says “Copied” for a moment. `onCopied` gets `false` when the browser refused to copy.
 
+## Transactions
+
+One `TransactionGroup` for each day, and a `Transaction` for each row. A row is a button that opens the details, or a link with `asChild`:
+
+```tsx
+<TransactionList>
+  <TransactionGroup label="Today">
+    <Transaction type="received" onClick={openDetails}>
+      <TransactionContent>
+        <TransactionTitle>maria.ton</TransactionTitle>
+        <TransactionDescription>Received, 14:32</TransactionDescription>
+        <TransactionComment>Thanks for lunch!</TransactionComment>
+      </TransactionContent>
+      <TransactionAmounts>
+        <TransactionAmount>+25 GRAM</TransactionAmount>
+        <TransactionValue>$12.50</TransactionValue>
+      </TransactionAmounts>
+    </Transaction>
+  </TransactionGroup>
+</TransactionList>
+```
+
+`type` is `received`, `sent` or `swapped`, and `status` is `pending`, `failed` or `suspicious` when it is not simply done. They set the icon and the color of the amount, so say the same in the description, for people who cannot see either.
+
+Scammers send tiny amounts from an address that looks like one you know, and hope that you copy it from the history. Finding those is up to your app. Mark them as `suspicious` with a warning `Badge`. Their comment is hidden, since it is often a link to a scam.
+
+Put the details in a dialog: `TransactionSummary`, a `TransactionReason` if it failed, the whole `Address`, and `TransactionDetails`. Give a `TransactionDetail` the full ID in `copy`, and show a short one.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.

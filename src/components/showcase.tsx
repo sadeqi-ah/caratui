@@ -22,6 +22,7 @@ import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
 import { ToastShowcase } from "@/components/toast-showcase"
 import { TokenListShowcase } from "@/components/token-list-showcase"
+import { TransactionsShowcase } from "@/components/transactions-showcase"
 import { Button } from "@/registry/carat/ui/button"
 
 export function Showcase() {
@@ -55,6 +56,7 @@ export function Showcase() {
         <TokenListShowcase />
         <PasscodeShowcase />
         <ReceiveShowcase />
+        <TransactionsShowcase />
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />

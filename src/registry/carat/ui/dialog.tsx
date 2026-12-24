@@ -77,6 +77,43 @@ function DialogOverlay({
   )
 }
 
+type AutoFocusProps = Pick<
+  React.ComponentProps<typeof DialogPrimitive.Content>,
+  "onOpenAutoFocus" | "onCloseAutoFocus"
+>
+
+/**
+ * Gives the focus back to what had it before the window opened. Without this
+ * only a trigger gets it back, and a window opened from code, such as from a
+ * row in a list, would leave the keyboard at the top of the page.
+ */
+function useReturnFocus({
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+}: AutoFocusProps): AutoFocusProps {
+  const openerRef = React.useRef<Element | null>(null)
+
+  return {
+    onOpenAutoFocus: (event) => {
+      openerRef.current = document.activeElement
+      onOpenAutoFocus?.(event)
+    },
+    onCloseAutoFocus: (event) => {
+      onCloseAutoFocus?.(event)
+      const opener = openerRef.current
+      if (
+        event.defaultPrevented ||
+        !(opener instanceof HTMLElement) ||
+        !opener.isConnected ||
+        opener === document.body
+      )
+        return
+      event.preventDefault()
+      opener.focus()
+    },
+  }
+}
+
 type DialogContentProps = React.ComponentProps<
   typeof DialogPrimitive.Content
 > & {
@@ -96,8 +133,12 @@ function DialogContent({
   closeLabel = "Close",
   container,
   onInteractOutside,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: DialogContentProps) {
+  const returnFocus = useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus })
+
   return (
     <DialogPortal container={container}>
       <DialogOverlay>
@@ -117,6 +158,7 @@ function DialogContent({
             if (target.closest("[data-sonner-toaster]")) event.preventDefault()
             onInteractOutside?.(event)
           }}
+          {...returnFocus}
           {...props}
         >
           {children}
@@ -374,6 +416,7 @@ export {
   DialogTitle,
   DialogTrigger,
   overlayClasses,
+  useReturnFocus,
   windowClasses,
   windowFooterClasses,
   windowTitleClasses,
