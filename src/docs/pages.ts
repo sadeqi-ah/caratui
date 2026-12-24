@@ -1,0 +1,79 @@
+import registry from "../../registry.json"
+
+import { content, helpers, type Content } from "@/docs/content"
+
+export type Group = "Base" | "Wallet" | "Blocks"
+
+/** What the menus and the search need to know about a page. */
+export type PageLink = {
+  name: string
+  title: string
+  description: string
+  group: Group
+  href: string
+}
+
+export type DocsPage = PageLink & {
+  content: Content
+  /** The files it adds to a project, from the folder of the components. */
+  files: string[]
+  dependencies: string[]
+}
+
+const groups: Record<string, Group> = {
+  "registry:ui": "Base",
+  "registry:component": "Wallet",
+  "registry:block": "Blocks",
+}
+
+type Item = {
+  name: string
+  type: string
+  title: string
+  description: string
+  files?: { path: string }[]
+  registryDependencies?: string[]
+}
+
+export const pages: DocsPage[] = (registry.items as Item[])
+  .filter((item) => item.type in groups && !helpers.includes(item.name))
+  .map((item) => {
+    const group = groups[item.type]
+    return {
+      name: item.name,
+      title: item.title,
+      description: item.description,
+      group,
+      href: `/${group === "Blocks" ? "blocks" : "components"}/${item.name}`,
+      content: content[item.name] ?? {},
+      files: (item.files ?? []).map((file) =>
+        file.path
+          .replace("src/registry/carat/", "")
+          .replace(/^blocks\/[^/]+\//, "")
+          .replace(/^ui\//, "components/ui/")
+      ),
+      dependencies: (item.registryDependencies ?? [])
+        .filter((name) => name.startsWith("@carat/"))
+        .map((name) => name.replace("@carat/", "")),
+    }
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, "en"))
+
+export const components = [
+  ...pages.filter((page) => page.group === "Base"),
+  ...pages.filter((page) => page.group === "Wallet"),
+]
+export const blocks = pages.filter((page) => page.group === "Blocks")
+
+export const links: PageLink[] = [...components, ...blocks].map(
+  ({ name, title, description, group, href }) => ({
+    name,
+    title,
+    description,
+    group,
+    href,
+  })
+)
+
+/** Where the registry is served. The placeholder tells readers to fill it in. */
+export const registryUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-domain"}/r/{name}.json`

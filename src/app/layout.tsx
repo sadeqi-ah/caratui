@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
-import { Nunito_Sans, Vazirmatn } from "next/font/google"
+import { JetBrains_Mono, Nunito_Sans, Vazirmatn } from "next/font/google"
+
+import { themeScript } from "@/lib/theme-script"
 
 import "./globals.css"
 
@@ -16,9 +18,15 @@ const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
 })
 
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+})
+
 export const metadata: Metadata = {
-  title: "Carat",
-  description: "Soft, precise components for wallets, mini apps and beyond.",
+  title: { default: "Carat", template: "%s · Carat" },
+  description:
+    "Soft, precise components for wallets, mini apps and websites. A shadcn registry.",
 }
 
 export default function RootLayout({
@@ -29,8 +37,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nunitoSans.variable} ${vazirmatn.variable} antialiased`}
+      className={`${nunitoSans.variable} ${vazirmatn.variable} ${jetBrainsMono.variable} antialiased`}
+      // The script below adds the dark class before React starts.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   )

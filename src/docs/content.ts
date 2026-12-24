@@ -1,0 +1,360 @@
+/** What the registry does not say about its items: more examples and advice. */
+export type Content = {
+  /** Under the title of the page. The description of the item by default. */
+  lead?: string
+  /**
+   * Shown on the color of a page instead of a card, for parts that bring a card
+   * of their own.
+   */
+  onPage?: boolean
+  /** Without space around it, for what belongs at the edge of the screen. */
+  bare?: boolean
+  /** Changes its form on a computer, so its preview has the size of a screen. */
+  screen?: boolean
+  /** Shown in the list of components as a small page of this size. */
+  picture?: { width: number; height: number }
+  /** Of the preview, in pixels. */
+  height?: number
+  /** Files in src/examples, after the first one, which has the item's name. */
+  examples?: { file: string; title: string; text?: string }[]
+  /** Good to know. Text between backticks is shown as code. */
+  notes?: string[]
+}
+
+/** Parts that only work inside other items, so they have no page. */
+export const helpers = ["row-highlight", "hover-highlight", "blob-indicator"]
+
+export const content: Record<string, Content> = {
+  button: {
+    lead: "Starts an action: sending, swapping, connecting. One primary button on a screen is enough.",
+    examples: [
+      {
+        file: "button-variants",
+        title: "Variants",
+        text: "Default for the main action, soft and secondary beside it, destructive for what cannot be undone.",
+      },
+      {
+        file: "button-sizes",
+        title: "Sizes",
+        text: "On touch screens the small sizes keep a touch area of 44 pixels.",
+      },
+      {
+        file: "button-loading",
+        title: "Loading and disabled",
+        text: "While loading, presses are blocked and a spinner takes the place of the icons.",
+      },
+    ],
+    notes: [
+      "A button with only an icon needs an `aria-label`.",
+      "For a link that looks like a button, use `asChild` with your own link inside.",
+    ],
+  },
+  input: {
+    notes: [
+      'It has no outline at rest, so its fill changes with the surface behind it. Mark raised surfaces of your own with `data-surface="card"`.',
+      "The text is 16 pixels, so iOS does not zoom in on focus.",
+    ],
+  },
+  "input-group": {
+    notes: [
+      "Set `aria-invalid` and `disabled` on the input. The group follows.",
+    ],
+  },
+  field: {
+    examples: [
+      {
+        file: "field-error",
+        title: "Error",
+        text: "Connect the message to the input with aria-describedby, so it is read out too.",
+      },
+    ],
+    notes: [
+      'Put a checkbox or a switch beside its text with `orientation="horizontal"`.',
+      "`FieldCount` only shows the number, so set `aria-invalid` yourself when the text is too long.",
+    ],
+  },
+  "amount-input": {
+    notes: [
+      'The amount is a string such as `"1204.5"`, because a JavaScript number changes long decimals. Pass that string to your token library.',
+      "Both `.` and `,` start the decimals, since many keyboards have only one of them.",
+    ],
+  },
+  "token-amount": { onPage: true, height: 400 },
+  "token-list": {
+    onPage: true,
+    height: 460,
+    notes: [
+      "You decide which tokens match the search, so results can come from your server too.",
+      "Anyone can make a token with the name of another one. Use the address as the `value`, and mark tokens you have not checked with a `Badge`.",
+      "Nothing is highlighted until the pointer or an arrow key moves to it, so Enter never picks a token by surprise.",
+    ],
+  },
+  passcode: {
+    onPage: true,
+    height: 640,
+    notes: [
+      "Check the digits, count the tries and lock on your server or in the secure storage of the device. The page can be changed by whoever holds the phone.",
+      "After a wrong passcode the dots shake and empty by themselves. Keep the message until the next try.",
+    ],
+  },
+  "qr-code": {
+    notes: [
+      "The code stays dark on white in the dark theme, since many scanners cannot read a light one.",
+      "What you put in the middle should be no larger than an `Avatar` in size `lg`.",
+    ],
+  },
+  "copy-button": {
+    notes: ["`onCopied` gets `false` when the browser refused to copy."],
+  },
+  address: {
+    notes: [
+      "Show the whole address before anything is sent. A short one can be faked.",
+    ],
+  },
+  transactions: {
+    onPage: true,
+    height: 400,
+    notes: [
+      "`type` and `status` set the icon and the color. Say the same in the description, for people who cannot see either.",
+      "Scammers send tiny amounts from an address that looks like one you know. Mark those as `suspicious`.",
+    ],
+  },
+  "amount-visibility": {
+    notes: [
+      "Hidden amounts are not in the page at all, so nothing leaks to a screen reader or a screenshot.",
+    ],
+  },
+  "wallet-actions": { onPage: true, height: 240 },
+  assets: { onPage: true, height: 360 },
+  recipient: { onPage: true, height: 360 },
+  quote: { onPage: true, height: 340 },
+  "wallet-options": { onPage: true, height: 360 },
+  "app-request": {
+    height: 400,
+    notes: [
+      "`site` is where the request came from. Take it from the connection, never from the name in the manifest, which anyone can copy.",
+    ],
+  },
+  receive: { height: 620 },
+  "radio-group": { height: 260 },
+  tabs: {
+    notes: [
+      "The active pill stretches toward the new tab, then settles. It jumps when the visitor prefers reduced motion.",
+      'Use `variant="line"` for tabs without the bar.',
+    ],
+  },
+  card: { onPage: true, height: 360 },
+  item: {
+    onPage: true,
+    notes: [
+      "To make a whole row respond, give it a link, a button or a label with `asChild`.",
+      "A second `ItemContent` becomes the trailing amount.",
+    ],
+  },
+  dialog: {
+    height: 480,
+    notes: [
+      "Below 640 pixels it is a sheet at the bottom, which closes when it is dragged down.",
+      "Put long content in `DialogBody`, which scrolls between the header and the footer.",
+      "In a Telegram mini app, call `Telegram.WebApp.disableVerticalSwipes()`, or Telegram minimizes the app on the same gesture.",
+    ],
+  },
+  "alert-dialog": {
+    height: 480,
+    notes: [
+      "For a question that has to be answered. Tapping outside does not close it.",
+    ],
+  },
+  "dropdown-menu": {
+    height: 400,
+    notes: [
+      "`DropdownMenuShortcut` holds a value or a shortcut at the end of a row.",
+    ],
+  },
+  select: {
+    height: 400,
+    notes: [
+      "Put what only belongs in the list in `detail`. The trigger does not repeat it.",
+    ],
+  },
+  avatar: {
+    notes: [
+      "In a row the name is already there, so hide the avatar from screen readers with `aria-hidden`.",
+    ],
+  },
+  skeleton: {
+    notes: [
+      'With `variant="text"` it takes its height from the text around it, so nothing moves when that arrives.',
+    ],
+  },
+  sonner: {
+    notes: [
+      "Put `Toaster` once in your layout, inside the element that has your `.dark` class.",
+      "A toast leaves after 4 seconds, and a loading toast stays until the work ends.",
+    ],
+  },
+  toggle: { notes: ["For one view out of a few, use `Tabs`."] },
+  combobox: {
+    height: 420,
+    notes: [
+      "For results from a server, set `filter={false}`, search in `onSearchChange`, and set `loading` while you wait.",
+    ],
+  },
+  command: {
+    height: 420,
+    notes: [
+      'In a `CommandDialog`, `shortcut="k"` opens it with ⌘K or Ctrl K, and on phones it fills the page.',
+    ],
+  },
+  tooltip: {
+    notes: [
+      "It never shows on touch screens, so never use it for something people have to know.",
+    ],
+  },
+  popover: { height: 400 },
+  "context-menu": {
+    height: 400,
+    notes: [
+      "Nothing on the screen tells people that it is there, so offer the same actions in another place too.",
+    ],
+  },
+  alert: {
+    examples: [{ file: "alert-variants", title: "Variants" }],
+    notes: [
+      'Screen readers read a `destructive` one at once. Give it `role="status"` if it was there from the start.',
+    ],
+  },
+  progress: {
+    notes: ["Set `value={null}` while nobody can tell how much is done."],
+  },
+  accordion: { onPage: true, height: 340 },
+  empty: { height: 360 },
+  "scroll-fade": { onPage: true, height: 360 },
+  "bottom-bar": {
+    onPage: true,
+    bare: true,
+    picture: { width: 340, height: 244 },
+    height: 360,
+    notes: [
+      "Give the page about `pb-28`, so its end is not under the bar.",
+      "On wide screens, use `TopNav` for a website and `Sidebar` for an app.",
+    ],
+  },
+  "page-header": {
+    onPage: true,
+    bare: true,
+    height: 240,
+    notes: [
+      "Telegram has a back button of its own, so leave out `PageHeaderBack` in a mini app.",
+    ],
+  },
+  carousel: {
+    height: 340,
+    notes: [
+      'It never moves by itself. Give the slides `className="basis-5/6"` to let the next one peek.',
+    ],
+  },
+  calendar: {
+    height: 460,
+    notes: [
+      "The calendar is Gregorian in every language, so `fa-IR` has Persian names and digits but not the Persian calendar.",
+    ],
+  },
+  "date-picker": {
+    height: 520,
+    notes: [
+      "A form gets `2026-12-24`, or `2026-12-18/2026-12-24` for a range.",
+    ],
+  },
+  table: {
+    onPage: true,
+    height: 340,
+    notes: [
+      "On phones, show the same data as `Item` rows, or use the data table, which does that for you.",
+    ],
+  },
+  "data-table": {
+    onPage: true,
+    screen: true,
+    height: 640,
+    notes: [
+      "It turns into a list when it has less than 672 pixels, wherever you put it.",
+      "When your server does the work, pass `rowCount` and load what `onQueryChange` asks for.",
+    ],
+  },
+  stat: { onPage: true, height: 260 },
+  "bar-chart": {
+    notes: [
+      "It shows one value over time. For more than that, use a chart library.",
+    ],
+  },
+  "side-cards": {
+    onPage: true,
+    screen: true,
+    bare: true,
+    picture: { width: 1024, height: 740 },
+    height: 640,
+  },
+  "top-nav": {
+    onPage: true,
+    screen: true,
+    bare: true,
+    height: 440,
+    notes: [
+      "It looks at its own width. Where the links do not fit, they move into a menu that fills the page, so write them once.",
+      "Links take `asChild` for the link of your router.",
+    ],
+  },
+  sidebar: {
+    onPage: true,
+    screen: true,
+    bare: true,
+    picture: { width: 1024, height: 740 },
+    height: 480,
+    notes: [
+      "It shows icons from 768 pixels, the whole of it from 1024, and slides in from the side on phones.",
+    ],
+  },
+  breadcrumb: {
+    notes: ["On phones only the way back to the page above is left."],
+  },
+  pagination: {
+    notes: [
+      "With `getHref` its pages are links that search engines can follow.",
+    ],
+  },
+  dashboard: { onPage: true, bare: true },
+  send: {
+    onPage: true,
+    bare: true,
+    notes: [
+      "`SendPage` is a page of its own for phones, and `SendDialog` shows the same steps in a window, for websites.",
+    ],
+  },
+  swap: {
+    onPage: true,
+    bare: true,
+    lead: "Changes one token for another, with a live rate, slippage and a warning for bad prices.",
+    notes: [
+      "`wide` is for a website with a top nav. Leave it out in a mini app.",
+      "A rate that costs more than 5% opens the costs, says what is lost in dollars, and turns the button red.",
+    ],
+  },
+  "wallet-home": { onPage: true, bare: true },
+  "transaction-history": { onPage: true },
+  "connect-wallet": {
+    onPage: true,
+    bare: true,
+    notes: [
+      "It does not talk to the network itself. `connect` is where the TON Connect SDK goes.",
+    ],
+  },
+  "wallet-requests": {
+    onPage: true,
+    bare: true,
+    notes: [
+      "Confirm stays off until `preview`, a test run of the transaction, is there.",
+      "The focus starts on the title, so pressing Enter by habit signs nothing.",
+    ],
+  },
+}

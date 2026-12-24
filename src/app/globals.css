@@ -5,9 +5,18 @@
 
 @theme inline {
   --font-sans: var(--font-nunito-sans), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background font-sans text-foreground;
   }

@@ -39,7 +39,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-header"
-      className={cn("flex max-w-80 min-w-0 flex-col gap-1", className)}
+      className={cn("flex max-w-80 min-w-0 flex-col items-center gap-1", className)}
       {...props}
     />
   )

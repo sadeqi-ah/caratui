@@ -489,6 +489,14 @@ function TopNavMenuItem({
   )
 }
 
+/**
+ * More links for the menu that fills the page on phones, such as all the pages
+ * of a section. The bar leaves them out. Put it in TopNavLinks.
+ */
+function TopNavMore({ children }: { children: React.ReactNode }) {
+  return React.useContext(PageMenuContext) ? children : null
+}
+
 /** At the end of the bar. Keep it to one small button on phones. */
 function TopNavActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -507,4 +515,5 @@ export {
   TopNavLinks,
   TopNavMenu,
   TopNavMenuItem,
+  TopNavMore,
 }

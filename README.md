@@ -14,6 +14,12 @@ pnpm dev
   - `ui` has the base components, for any app. They install to `components/ui`.
   - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
   - `blocks` has whole pages with sample data, such as `transaction-history` and `dashboard`. Install one, then make it yours.
+- The site around it documents every item. Its pages are made from three places, so a new item needs an example, and words of its own only where they help:
+  - `src/examples` has one example for each item, with the same name. It is the preview, the picture in the list and the code to copy.
+  - `src/docs/content.ts` has the notes and the size of each preview.
+  - `src/docs/props.json` has the props. `pnpm run docs` writes it from the source, and `dev` and `build` do so on their own.
+- `/showcase` shows every state of every component on one page, to check them while you work.
+- `NEXT_PUBLIC_SITE_URL` is the address in the install instructions, such as `https://example.com`. Set it when you publish the site.
 - `pnpm registry:build` writes the installable files to `public/r`.
 
 ## Icons
@@ -369,6 +375,8 @@ Use `BottomBar` for the three to five main places of an app on a phone. Give the
   </TopNavActions>
 </TopNav>
 ```
+
+Put a long list of pages, such as those of your docs, in a `TopNavMore` after the links. It only shows in the menu that fills the page.
 
 With several `TopNavMenu`s, one panel moves and changes its size from one to the next instead of closing. Give a short one `columns={1}`. From right to left, pass `dir="rtl"` to `TopNavLinks` if you have no `DirectionProvider`.
 
