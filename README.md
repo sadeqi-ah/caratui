@@ -35,6 +35,31 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
 </div>
 ```
 
+## Checkboxes and radios
+
+Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.
+
+```tsx
+<Field orientation="horizontal">
+  <Checkbox id="saved" aria-describedby="saved-hint" />
+  <FieldContent>
+    <FieldLabel htmlFor="saved">I wrote down my secret phrase</FieldLabel>
+    <FieldDescription id="saved-hint">Nobody can restore it.</FieldDescription>
+  </FieldContent>
+</Field>
+```
+
+In a list, give `Item` a label so the whole row responds. For a few choices that need explaining, use cards:
+
+```tsx
+<RadioGroup defaultValue="fast" aria-label="Network fee">
+  <RadioGroupCard value="fast">
+    <RadioGroupCardTitle>Fast</RadioGroupCardTitle>
+    <RadioGroupCardDescription>About 5 seconds</RadioGroupCardDescription>
+  </RadioGroupCard>
+</RadioGroup>
+```
+
 ## Tabs
 
 The active pill stretches toward the new tab, then settles. It jumps instead when the visitor prefers reduced motion. The default list is a filled bar that adapts to pages and cards the same way inputs do. Use `variant="line"` for tabs without the bar, and `className="w-full"` for equal tabs across the full width.

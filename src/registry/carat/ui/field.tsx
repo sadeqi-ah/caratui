@@ -2,8 +2,14 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// Radix adds hidden inputs inside forms. They are left out, so that one disabled
+// choice does not dim the label of the whole group.
 const dimmed =
-  "group-has-[input:disabled,textarea:disabled,select:disabled,[data-slot=select-trigger]:disabled]/field:opacity-40"
+  "group-has-[input:not([aria-hidden]):disabled,textarea:disabled,select:not([aria-hidden]):disabled,[data-slot=select-trigger]:disabled]/field:opacity-40"
+
+// Under a label that is beside its control.
+const beside =
+  "group-data-[orientation=horizontal]/field:px-0 group-data-[orientation=horizontal]/field:text-[13px]/4 group-data-[orientation=horizontal]/field:font-medium"
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -17,14 +23,39 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * A label, a control and a hint or error. Connect them with htmlFor and
- * aria-describedby so screen readers announce them together.
+ * aria-describedby so screen readers announce them together. Use the horizontal
+ * orientation for a checkbox or radio with its text beside it.
  */
-function Field({ className, ...props }: React.ComponentProps<"div">) {
+function Field({
+  className,
+  orientation = "vertical",
+  ...props
+}: React.ComponentProps<"div"> & {
+  orientation?: "vertical" | "horizontal"
+}) {
   return (
     <div
       data-slot="field"
+      data-orientation={orientation}
       role="group"
-      className={cn("group/field flex w-full flex-col gap-2", className)}
+      className={cn(
+        "group/field flex w-full",
+        orientation === "vertical"
+          ? "flex-col gap-2"
+          : "items-start gap-3 has-[>[data-size=sm]]:gap-2 has-[>button:disabled]:[&>:not(button)]:opacity-40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** The label and the hint of a horizontal field. */
+function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-content"
+      className={cn("flex min-w-0 flex-1 flex-col gap-0.5", className)}
       {...props}
     />
   )
@@ -47,6 +78,8 @@ function FieldLabel({ className, ...props }: React.ComponentProps<"label">) {
       data-slot="field-label"
       className={cn(
         "px-4 text-[13px]/[18px] font-bold text-foreground in-data-[slot=field-header]:min-w-0 in-data-[slot=field-header]:px-0",
+        "group-data-[orientation=horizontal]/field:px-0 group-data-[orientation=horizontal]/field:pt-px group-data-[orientation=horizontal]/field:text-base/5 group-data-[orientation=horizontal]/field:font-semibold",
+        "group-data-[orientation=horizontal]/field:group-has-[>[data-size=sm]]/field:pt-0 group-data-[orientation=horizontal]/field:group-has-[>[data-size=sm]]/field:text-[15px]/[18px] group-data-[orientation=horizontal]/field:group-has-[>[data-size=sm]]/field:font-medium",
         dimmed,
         className
       )}
@@ -82,6 +115,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
       data-slot="field-description"
       className={cn(
         "px-4 text-xs/4 font-semibold text-muted-foreground",
+        beside,
         dimmed,
         className
       )}
@@ -100,6 +134,7 @@ function FieldError({ className, children, ...props }: React.ComponentProps<"p">
       role="alert"
       className={cn(
         "px-4 text-xs/4 font-semibold text-[color:var(--danger,var(--destructive))]",
+        beside,
         className
       )}
       {...props}
@@ -112,6 +147,7 @@ function FieldError({ className, children, ...props }: React.ComponentProps<"p">
 export {
   Field,
   FieldAction,
+  FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,

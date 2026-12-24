@@ -7,6 +7,7 @@ import { AvatarShowcase } from "@/components/avatar-showcase"
 import { BadgeShowcase } from "@/components/badge-showcase"
 import { ButtonShowcase } from "@/components/button-showcase"
 import { CardShowcase } from "@/components/card-showcase"
+import { ChoiceShowcase } from "@/components/choice-showcase"
 import { DialogShowcase } from "@/components/dialog-showcase"
 import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
@@ -47,6 +48,7 @@ export function Showcase() {
         <ButtonShowcase />
         <InputShowcase />
         <SelectShowcase />
+        <ChoiceShowcase />
         <SwitchShowcase />
         <TabsShowcase />
         <CardShowcase />

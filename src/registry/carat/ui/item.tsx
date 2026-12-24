@@ -75,6 +75,8 @@ function Item({
         // The ring sits inside, because the group clips its corners.
         "outline-hidden focus-visible:before:pointer-events-none focus-visible:before:absolute focus-visible:before:inset-1 focus-visible:before:rounded-[20px] focus-visible:before:border-2 focus-visible:before:border-ring",
         "disabled:pointer-events-none aria-disabled:pointer-events-none [&:is(:disabled,[aria-disabled=true])>:not([data-slot=item-content])]:opacity-40 [&:is(:disabled,[aria-disabled=true])>[data-slot=item-content]>*]:opacity-40",
+        // A disabled checkbox or radio in the row turns the row off, and dims itself.
+        "has-[>:is([role=checkbox],[role=radio]):disabled]:pointer-events-none has-[>:is([role=checkbox],[role=radio]):disabled]:[&>[data-slot=item-content]>*]:opacity-40",
         // The line to the next row starts wherever the text starts, whatever the
         // media is: it has no inline position, and the row clips its far end.
         "[&:has(+[data-slot=item])>[data-slot=item-content]:not([data-slot=item-content]+*)]:after:absolute [&:has(+[data-slot=item])>[data-slot=item-content]:not([data-slot=item-content]+*)]:after:bottom-0 [&:has(+[data-slot=item])>[data-slot=item-content]:not([data-slot=item-content]+*)]:after:h-px [&:has(+[data-slot=item])>[data-slot=item-content]:not([data-slot=item-content]+*)]:after:w-screen [&:has(+[data-slot=item])>[data-slot=item-content]:not([data-slot=item-content]+*)]:after:bg-border",

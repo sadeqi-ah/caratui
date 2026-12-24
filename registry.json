@@ -201,6 +201,34 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Picks any number of choices, in two sizes and with a mixed state.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Picks one of a few choices, as rows or as whole cards.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
