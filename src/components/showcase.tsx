@@ -9,6 +9,7 @@ import { BadgeShowcase } from "@/components/badge-showcase"
 import { ButtonShowcase } from "@/components/button-showcase"
 import { CardShowcase } from "@/components/card-showcase"
 import { ChoiceShowcase } from "@/components/choice-showcase"
+import { DashboardShowcase } from "@/components/dashboard-showcase"
 import { DataShowcase } from "@/components/data-showcase"
 import { DialogShowcase } from "@/components/dialog-showcase"
 import { FormShowcase } from "@/components/form-showcase"
@@ -81,6 +82,7 @@ export function Showcase() {
         <DataShowcase />
         <NavigationShowcase />
         <SiteShowcase />
+        <DashboardShowcase />
       </main>
     </IconLibraryProvider>
   )

@@ -26,6 +26,7 @@ function Pagination({
   count,
   onPageChange,
   getHref,
+  compact = false,
   locale = "en-US",
   previousLabel = "Previous page",
   nextLabel = "Next page",
@@ -39,6 +40,8 @@ function Pagination({
   count: number
   onPageChange?: (page: number) => void
   getHref?: (page: number) => string
+  /** The short form for phones, on any screen. For narrow columns. */
+  compact?: boolean
   /** The language of the numbers. */
   locale?: string
   previousLabel?: string
@@ -90,6 +93,7 @@ function Pagination({
       aria-label="Pagination"
       className={cn(
         "flex items-center gap-1 text-[15px]/5 font-bold tabular-nums max-sm:w-full max-sm:justify-between",
+        compact && "w-full justify-between",
         className
       )}
       {...props}
@@ -107,8 +111,13 @@ function Pagination({
           className="rtl:-scale-x-100"
         />
       )}
-      <span className="sm:hidden">{formatStatus(page, count)}</span>
-      <ul className="group/pagination relative flex gap-0.5 max-sm:hidden">
+      <span className={cn(!compact && "sm:hidden")}>{formatStatus(page, count)}</span>
+      <ul
+        className={cn(
+          "group/pagination relative flex gap-0.5 max-sm:hidden",
+          compact && "hidden"
+        )}
+      >
         <BlobIndicator as="li" active="[aria-current=page]" items="li" />
         {getPlaces(page, count).map((place, index) => {
           if (place === null)

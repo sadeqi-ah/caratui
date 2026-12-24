@@ -222,3 +222,14 @@ export const Swap = () => (
     aria-hidden
   />
 )
+
+export const Package = () => (
+  <IconPlaceholder
+    hugeicons="PackageIcon"
+    lucide="PackageIcon"
+    tabler="IconPackage"
+    phosphor="PackageIcon"
+    remixicon="RiBox3Line"
+    aria-hidden
+  />
+)

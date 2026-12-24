@@ -851,6 +851,60 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Rows to search, filter, sort, pick and export, as a table or as a list on phones.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/card", "@carat/checkbox", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/input-group", "@carat/pagination", "@carat/popover", "@carat/skeleton", "@carat/table", "@carat/toggle-group"],
+      "files": [
+        { "path": "src/registry/carat/ui/data-table.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/csv.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number, and how it changed.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/stat.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "One value over time, without a chart library.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/bar-chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "side-cards",
+      "type": "registry:ui",
+      "title": "Side cards",
+      "description": "The frame of an app: floating cards beside the page, and tabs above it on phones.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/avatar", "@carat/blob-indicator", "@carat/hover-highlight"],
+      "files": [
+        { "path": "src/registry/carat/ui/side-cards.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "description": "A shop with an overview, a table of payments, and menus for the shop and the account.",
+      "categories": ["dashboard"],
+      "registryDependencies": ["utils", "@carat/avatar", "@carat/badge", "@carat/bar-chart", "@carat/button", "@carat/card", "@carat/data-table", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/hover-highlight", "@carat/popover", "@carat/side-cards", "@carat/skeleton", "@carat/stat", "@carat/tabs"],
+      "files": [
+        { "path": "src/registry/carat/blocks/dashboard/components/dashboard.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/dashboard/components/payments-table.tsx", "type": "registry:component" }
+      ]
+    },
+    {
       "name": "hover-highlight",
       "type": "registry:ui",
       "title": "Hover highlight",

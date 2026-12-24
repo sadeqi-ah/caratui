@@ -13,7 +13,7 @@ pnpm dev
 - `src/registry/carat` holds the source, in three layers. Each one only uses the layers above it:
   - `ui` has the base components, for any app. They install to `components/ui`.
   - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
-  - `blocks` has whole pages with sample data, such as `transaction-history`. Install one, then make it yours.
+  - `blocks` has whole pages with sample data, such as `transaction-history` and `dashboard`. Install one, then make it yours.
 - `pnpm registry:build` writes the installable files to `public/r`.
 
 ## Icons
@@ -401,6 +401,53 @@ A second `ItemContent` becomes the trailing amount. Inside a `Card`, place the g
 ```
 
 Use `numeric` on the cells too. Mark a row with `selected`.
+
+### Data table
+
+`DataTable` adds search, filters, sorting, picking rows, export to CSV and pages. It turns into a list when it has less than 672px, wherever you put it:
+
+```tsx
+<DataTable
+  label="Payments"
+  data={payments}
+  columns={columns}
+  getRowId={(payment) => payment.id}
+  getSearchText={(payment) => payment.name}
+  renderItem={(payment) => ({ title: payment.name, value: payment.amount })}
+  bulkActions={(rows, clear) => <Button size="sm">Refund</Button>}
+  exportName="payments"
+/>
+```
+
+- A column with a `value` can be sorted and exported. Keep `columns` and `filters` outside your component, or in `useMemo`.
+- In the list, a tap on a row opens its `rowActions`. A tap on its picture, or a long press, picks it.
+- A new search or filter clears the picked rows, so nobody changes rows they no longer see.
+- When your server does the work, pass `rowCount` and load what `onQueryChange` asks for. It is called for each letter of a search, so wait a moment before you load. Export then needs `onExport`, or it only has the rows of this page.
+- Hide a button of `bulkActions` on phones with `className="@max-2xl/data-table:hidden"`.
+
+## Dashboards
+
+`SideCardsLayout` puts floating cards beside the page. With less than 960px, the first card goes on top, and the menu becomes a bar of tabs with the account at its end. The `dashboard` block is a whole example.
+
+```tsx
+<SideCardsLayout>
+  <SideCards footer={<AccountCard name="Sara Lind" description="Owner" />}>
+    <SummaryCard>
+      <SummaryCardValue>$12,480.50</SummaryCardValue>
+      <SummaryCardCaption>Received this month</SummaryCardCaption>
+      <SummaryCardPicker media="N" value="$12,480.50">Nova Shop</SummaryCardPicker>
+    </SummaryCard>
+    <SideMenu>
+      <SideMenuItem href="/payments" icon={<Wallet />} value="248" active>
+        Payments
+      </SideMenuItem>
+    </SideMenu>
+  </SideCards>
+  <SideCardsMain>…</SideCardsMain>
+</SideCardsLayout>
+```
+
+The summary card folds to its picker while the menu or the page scrolls. Use `folded` on pages with a long list. `BarChart` shows one value over time. For more than that, use a chart library.
 
 ## Carousels
 

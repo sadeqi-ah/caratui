@@ -31,6 +31,14 @@ import {
   SquareLock02Icon,
   Tick02Icon,
   Wallet01Icon,
+  DashboardSquare01Icon,
+  Download04Icon,
+  FilterHorizontalIcon,
+  LayoutThreeColumnIcon,
+  Logout03Icon,
+  PackageIcon,
+  UnfoldMoreIcon,
+  UserMultiple02Icon,
 } from "@hugeicons/core-free-icons"
 import {
   ArrowDownIcon as PhosphorArrowDown,
@@ -65,6 +73,14 @@ import {
   WarningCircleIcon,
   WarningIcon,
   XIcon as PhosphorX,
+  CaretUpDownIcon,
+  ColumnsIcon,
+  DownloadSimpleIcon,
+  FunnelSimpleIcon,
+  PackageIcon as PhosphorPackage,
+  SignOutIcon,
+  SquaresFourIcon,
+  UsersIcon as PhosphorUsers,
 } from "@phosphor-icons/react"
 import {
   RiAddLine,
@@ -99,6 +115,14 @@ import {
   RiShareLine,
   RiSideBarLine,
   RiWalletLine,
+  RiBox3Line,
+  RiDashboardLine,
+  RiDownloadLine,
+  RiExpandUpDownLine,
+  RiFilter3Line,
+  RiLayoutColumnLine,
+  RiLogoutBoxRLine,
+  RiTeamLine,
 } from "@remixicon/react"
 import {
   IconAlertCircle,
@@ -133,6 +157,14 @@ import {
   IconWallet,
   IconWorld,
   IconX,
+  IconColumns3,
+  IconDownload,
+  IconFilter2,
+  IconLayoutGrid,
+  IconLogout,
+  IconPackage,
+  IconSelector,
+  IconUsers,
 } from "@tabler/icons-react"
 import {
   ArrowDownIcon,
@@ -167,6 +199,14 @@ import {
   TriangleAlertIcon,
   WalletIcon,
   XIcon,
+  ChevronsUpDownIcon,
+  Columns3Icon,
+  DownloadIcon,
+  LayoutGridIcon,
+  ListFilterIcon,
+  LogOutIcon,
+  PackageIcon as LucidePackage,
+  UsersIcon,
 } from "lucide-react"
 
 /** Shown in this order. The first one is the recommended default. */
@@ -182,6 +222,14 @@ export type IconLibraryName = keyof typeof iconLibraries
 
 /** Every icon this site renders, by library. Add new ones to all five. */
 export const hugeicons = {
+  DashboardSquare01Icon,
+  Download04Icon,
+  FilterHorizontalIcon,
+  LayoutThreeColumnIcon,
+  Logout03Icon,
+  PackageIcon,
+  UnfoldMoreIcon,
+  UserMultiple02Icon,
   Alert02Icon,
   AlertCircleIcon,
   ArrowDataTransferVerticalIcon,
@@ -218,6 +266,14 @@ export const hugeicons = {
 
 export const componentIcons = {
   lucide: {
+    ChevronsUpDownIcon,
+    Columns3Icon,
+    DownloadIcon,
+    LayoutGridIcon,
+    ListFilterIcon,
+    LogOutIcon,
+    PackageIcon: LucidePackage,
+    UsersIcon,
     ArrowDownIcon,
     ArrowDownUpIcon,
     ArrowUpIcon,
@@ -252,6 +308,14 @@ export const componentIcons = {
     XIcon,
   },
   tabler: {
+    IconColumns3,
+    IconDownload,
+    IconFilter2,
+    IconLayoutGrid,
+    IconLogout,
+    IconPackage,
+    IconSelector,
+    IconUsers,
     IconAlertCircle,
     IconAlertTriangle,
     IconArrowDown,
@@ -286,6 +350,14 @@ export const componentIcons = {
     IconX,
   },
   phosphor: {
+    CaretUpDownIcon,
+    ColumnsIcon,
+    DownloadSimpleIcon,
+    FunnelSimpleIcon,
+    PackageIcon: PhosphorPackage,
+    SignOutIcon,
+    SquaresFourIcon,
+    UsersIcon: PhosphorUsers,
     ArrowDownIcon: PhosphorArrowDown,
     ArrowUpIcon: PhosphorArrowUp,
     ArrowsDownUpIcon,
@@ -320,6 +392,14 @@ export const componentIcons = {
     XIcon: PhosphorX,
   },
   remixicon: {
+    RiBox3Line,
+    RiDashboardLine,
+    RiDownloadLine,
+    RiExpandUpDownLine,
+    RiFilter3Line,
+    RiLayoutColumnLine,
+    RiLogoutBoxRLine,
+    RiTeamLine,
     RiAddLine,
     RiAlertLine,
     RiArrowDownLine,
