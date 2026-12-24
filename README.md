@@ -91,3 +91,37 @@ Use `AlertDialog` for a question that has to be answered. Tapping outside does n
 ```
 
 In the dark, windows use their own `surface-card` and `surface-accent` colors for the cards and fields inside them.
+
+## Badges
+
+`Badge` is a short status or label. Next to a title, use `size="sm"` and let the name shorten first:
+
+```tsx
+<ItemTitle>
+  <span className="truncate">Tether</span>
+  <Badge size="sm" variant="success">Verified</Badge>
+</ItemTitle>
+```
+
+`BadgeCount` and `BadgeDot` mark new things. Say the same in the label of the button they sit on, since a dot is not read out.
+
+## Toasts
+
+Put `Toaster` once in your layout, inside the element that has your `.dark` class. Then call `toast` from Sonner anywhere:
+
+```tsx
+import { toast } from "sonner"
+
+toast("Address copied")
+toast.success("Sent 12.50 GRAM", { description: "To bob.ton" })
+toast("Contact removed", { action: { label: "Undo", onClick: undo } })
+toast.promise(send(), {
+  loading: "Sending…",
+  success: "Sent",
+  error: "Could not send",
+})
+```
+
+A toast leaves after 4 seconds, and a loading toast stays until the work ends. Up to three stack, and spread out on hover or touch. Set `visibleToasts` to change that.
+
+Toasts sit above dialogs, and pressing one keeps the dialog open. For that, no parent of `Toaster` may have its own layer, such as `fixed`, `isolate` or a `z-index`.

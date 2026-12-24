@@ -79,3 +79,47 @@ export const Chevron = () => (
     className="rtl:-scale-x-100"
   />
 )
+
+export const Check = () => (
+  <IconPlaceholder
+    hugeicons="CheckmarkCircle02Icon"
+    lucide="CircleCheckIcon"
+    tabler="IconCircleCheck"
+    phosphor="CheckCircleIcon"
+    remixicon="RiCheckboxCircleLine"
+    aria-hidden
+  />
+)
+
+export const ErrorIcon = () => (
+  <IconPlaceholder
+    hugeicons="AlertCircleIcon"
+    lucide="CircleAlertIcon"
+    tabler="IconAlertCircle"
+    phosphor="WarningCircleIcon"
+    remixicon="RiErrorWarningLine"
+    aria-hidden
+  />
+)
+
+export const Alert = () => (
+  <IconPlaceholder
+    hugeicons="Alert02Icon"
+    lucide="TriangleAlertIcon"
+    tabler="IconAlertTriangle"
+    phosphor="WarningIcon"
+    remixicon="RiAlertLine"
+    aria-hidden
+  />
+)
+
+export const Info = () => (
+  <IconPlaceholder
+    hugeicons="InformationCircleIcon"
+    lucide="InfoIcon"
+    tabler="IconInfoCircle"
+    phosphor="InfoIcon"
+    remixicon="RiInformationLine"
+    aria-hidden
+  />
+)

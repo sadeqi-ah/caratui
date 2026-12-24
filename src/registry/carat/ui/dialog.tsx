@@ -95,6 +95,7 @@ function DialogContent({
   showGrabber = true,
   closeLabel = "Close",
   container,
+  onInteractOutside,
   ...props
 }: DialogContentProps) {
   return (
@@ -110,6 +111,12 @@ function DialogContent({
             "sm:max-w-[416px] sm:rounded-[24px] sm:pb-0 sm:shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
             className
           )}
+          // Pressing a toast is not leaving the dialog.
+          onInteractOutside={(event) => {
+            const target = event.target as Element
+            if (target.closest("[data-sonner-toaster]")) event.preventDefault()
+            onInteractOutside?.(event)
+          }}
           {...props}
         >
           {children}

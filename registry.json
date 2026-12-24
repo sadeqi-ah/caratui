@@ -19,6 +19,7 @@
           "card-foreground": "#2C333E",
           "popover": "#FFFFFF",
           "popover-foreground": "#2C333E",
+          "popover-shadow": "rgb(0 0 0 / 12%)",
           "primary": "#1D95E7",
           "primary-foreground": "#FFFFFF",
           "primary-hover": "#1484D2",
@@ -43,14 +44,14 @@
           "border": "rgb(44 51 62 / 12%)",
           "input": "#8B8F96",
           "ring": "#0A68AC",
-          "success": "#0B7A3B",
-          "success-soft": "#EBF7F1",
-          "danger": "#C23434",
-          "danger-soft": "#F9EFF0",
+          "success": "#0A6E35",
+          "success-soft": "#CDEBD9",
+          "danger": "#B32D2D",
+          "danger-soft": "#F6DADA",
           "warning": "#7A5D00",
-          "warning-soft": "#F2EDD8",
+          "warning-soft": "#F0E4B8",
           "info": "#00669A",
-          "info-soft": "#E7F2F7",
+          "info-soft": "#CFE5F1",
           "overlay": "rgb(0 0 0 / 32%)"
         },
         "dark": {
@@ -61,8 +62,9 @@
           "surface-accent": "#3A3B3D",
           "card": "#1C1C1E",
           "card-foreground": "#F6F7F8",
-          "popover": "#222224",
+          "popover": "#2C2C2E",
           "popover-foreground": "#F6F7F8",
+          "popover-shadow": "rgb(0 0 0 / 48%)",
           "primary": "#1D95E7",
           "primary-foreground": "#FFFFFF",
           "primary-hover": "#1484D2",
@@ -332,6 +334,45 @@
       "files": [
         {
           "path": "src/registry/carat/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or label, a count and a dot for new things.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages that slide in from the top, built on Sonner.",
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/sonner.tsx",
           "type": "registry:ui"
         }
       ]

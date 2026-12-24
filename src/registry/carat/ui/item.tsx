@@ -133,7 +133,10 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="item-title"
-      className={cn("block truncate text-base/5 font-semibold", className)}
+      className={cn(
+        "block truncate text-base/5 font-semibold has-data-[slot=badge]:flex has-data-[slot=badge]:items-center has-data-[slot=badge]:gap-1.5",
+        className
+      )}
       {...props}
     />
   )

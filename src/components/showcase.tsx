@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
+import { BadgeShowcase } from "@/components/badge-showcase"
 import { ButtonShowcase } from "@/components/button-showcase"
 import { CardShowcase } from "@/components/card-showcase"
 import { DialogShowcase } from "@/components/dialog-showcase"
@@ -11,6 +12,7 @@ import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
+import { ToastShowcase } from "@/components/toast-showcase"
 import { Button } from "@/registry/carat/ui/button"
 
 export function Showcase() {
@@ -45,6 +47,8 @@ export function Showcase() {
         <CardShowcase />
         <ItemShowcase />
         <DialogShowcase />
+        <BadgeShowcase />
+        <ToastShowcase />
       </main>
     </IconLibraryProvider>
   )
