@@ -279,7 +279,7 @@ Put the details in a dialog: `TransactionSummary`, a `TransactionReason` if it f
 
 Three blocks make the main pages of a wallet: `wallet-home`, `send` and `swap`. Each has sample data at the top of its file, under “Your data goes here”. Replace it, together with the timers that stand for the network.
 
-`SendPage` is a page of its own for phones, and `SendDialog` shows the same steps in a window, for websites. Both take a `defaultValue`, so a link or a scanned code can fill them in. `Swap` is one page. Set `wide` on a website, where the costs are always open.
+`SendPage` is a page of its own for phones, and `SendDialog` shows the same steps in a window, for websites. Both take a `defaultValue`, so a link or a scanned code can fill them in. `Swap` is one page. Set `wide` on a website, where the costs are always open. With `onConnect` and `onSwap` it works with a connected wallet.
 
 `AmountVisibility` hides all amounts inside it at once. A `Balance` has the button for it. Put `PrivateAmount` around amounts of your own. While hidden they are not in the page at all, so nothing leaks to a screen reader or a screenshot. Prices stay, since they say nothing about the person.
 
@@ -290,6 +290,34 @@ Three things in these pages keep people from losing money, so think twice before
 - A rate that costs more than 5% opens the costs, says what is lost in dollars, and turns the button red.
 
 The examples count with JavaScript numbers, to stay short. Use a decimal library for real amounts.
+
+## TON Connect
+
+Two blocks cover both ends of it. Neither talks to the network: they show what the SDK you use tells them.
+
+`connect-wallet` is for an app. `ConnectWallet` is the button in the corner, with the list of wallets, the QR code and the menu of the connected one. `ConfirmInWallet` waits while someone looks at a transaction in their wallet:
+
+```tsx
+<ConnectWallet
+  appName="Example Swap"
+  account={account}
+  onAccountChange={setAccount}
+  connect={async (wallet, signal) => {
+    const address = await openWithTonConnect(wallet, signal)
+    return { address, wallet: wallet ?? walletThatAnswered }
+  }}
+/>
+```
+
+Closing `ConfirmInWallet` does not take the request back, since TON Connect cannot do that. Keep waiting for the answer, and show it in a toast. A signed transaction cannot be undone, so do not offer that in the toast.
+
+`wallet-requests` is for a wallet: `ConnectRequest`, `TransactionRequest`, `MessageRequest` and the page `ConnectedApps`. Five things in there protect people, so think twice before you change them:
+
+- `site` is where the request came from. Take it from the connection, never from the name in the manifest, which anyone can copy.
+- `preview` comes from a test run of the transaction. Confirm stays off until it is there.
+- When nothing comes back or the site is a fake, the main button is the safe one.
+- When the effect is not clear, the window says so instead of guessing.
+- The focus starts on the title, so pressing Enter by habit signs nothing.
 
 ## Checkboxes and radios
 

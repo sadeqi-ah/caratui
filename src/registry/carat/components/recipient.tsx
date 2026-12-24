@@ -284,7 +284,7 @@ function RecipientName({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="recipient-name"
       dir="auto"
-      className={cn("block truncate text-base/5 font-semibold", className)}
+      className={cn("block truncate text-left rtl:text-right text-base/5 font-semibold", className)}
       {...props}
     />
   )

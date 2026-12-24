@@ -357,6 +357,57 @@
       ]
     },
     {
+      "name": "app-icon",
+      "type": "registry:component",
+      "title": "App icon",
+      "description": "The square picture of an app or a wallet.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/components/app-icon.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "connect-button",
+      "type": "registry:component",
+      "title": "Connect button",
+      "description": "Connects a wallet, and shows whose it is afterwards.",
+      "registryDependencies": ["utils", "@carat/avatar", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/components/connect-button.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "wallet-options",
+      "type": "registry:component",
+      "title": "Wallet options",
+      "description": "The wallets someone can connect with.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/app-icon", "@carat/row-highlight", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/components/wallet-options.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "time-left",
+      "type": "registry:component",
+      "title": "Time left",
+      "description": "Counts down until a request ends.",
+      "files": [
+        { "path": "src/registry/carat/components/time-left.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "app-request",
+      "type": "registry:component",
+      "title": "App request",
+      "description": "What an app asks a wallet for: to connect, to sign, and what that changes.",
+      "registryDependencies": ["utils", "@carat/app-icon", "@carat/avatar", "@carat/dialog", "@carat/skeleton", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/components/app-request.tsx", "type": "registry:component" }
+      ]
+    },
+    {
       "name": "transaction-history",
       "type": "registry:block",
       "title": "Transaction history",
@@ -1056,6 +1107,29 @@
       "registryDependencies": ["@carat/amount-visibility", "@carat/assets", "@carat/avatar", "@carat/balance", "@carat/bottom-bar", "@carat/button", "@carat/card", "@carat/empty", "@carat/page-header", "@carat/send", "@carat/sidebar", "@carat/transactions", "@carat/wallet-actions"],
       "files": [
         { "path": "src/registry/carat/blocks/wallet-home/components/wallet-home.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "connect-wallet",
+      "type": "registry:block",
+      "title": "Connect wallet",
+      "description": "For an app: connects a wallet with TON Connect, and waits while someone confirms in it.",
+      "categories": ["wallet"],
+      "registryDependencies": ["utils", "@carat/app-icon", "@carat/app-request", "@carat/button", "@carat/connect-button", "@carat/dialog", "@carat/dropdown-menu", "@carat/qr-code", "@carat/time-left", "@carat/wallet-options"],
+      "files": [
+        { "path": "src/registry/carat/blocks/connect-wallet/components/connect-wallet.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/connect-wallet/components/confirm-in-wallet.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "wallet-requests",
+      "type": "registry:block",
+      "title": "Wallet requests",
+      "description": "For a wallet: what apps ask for with TON Connect, with warnings for the dangerous ones.",
+      "categories": ["wallet"],
+      "registryDependencies": ["utils", "@carat/alert", "@carat/app-icon", "@carat/app-request", "@carat/avatar", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/page-header", "@carat/recipient", "@carat/spinner", "@carat/time-left", "@carat/transactions"],
+      "files": [
+        { "path": "src/registry/carat/blocks/wallet-requests/components/wallet-requests.tsx", "type": "registry:component" }
       ]
     }
   ]

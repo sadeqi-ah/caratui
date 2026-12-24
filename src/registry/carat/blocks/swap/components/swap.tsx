@@ -88,8 +88,23 @@ function getQuote(pay: Symbol, get: Symbol, amount: number) {
   return { receives, impact, lost: value * impact }
 }
 
+export type SwapOrder = {
+  pay: string
+  amount: string
+  get: string
+  /** Less than this, and nothing is swapped. */
+  atLeast: string
+}
+
 type SwapProps = {
   className?: string
+  /** For a website without a wallet yet: the main button connects one. */
+  onConnect?: () => void
+  /**
+   * Asks the wallet to sign. The button waits for the promise, and your app says
+   * how it went. Without this, the swap is only acted out.
+   */
+  onSwap?: (order: SwapOrder) => Promise<void>
   /**
    * For a website with a TopNav, where there is more room: a large title, and
    * the costs always open.
@@ -104,6 +119,8 @@ type SwapProps = {
 
 export function Swap({
   className,
+  onConnect,
+  onSwap,
   wide = false,
   defaultAmount = "",
   onBack,
@@ -128,11 +145,11 @@ export function Swap({
   }, [question])
 
   React.useEffect(() => {
-    if (status !== "swapping") return
+    if (status !== "swapping" || onSwap) return
     // Ask the wallet to sign, then follow the transaction here.
     const timer = setTimeout(() => setStatus("done"), 2000)
     return () => clearTimeout(timer)
-  }, [status])
+  }, [status, onSwap])
 
   const { balance } = tokens[pay]
   const max = pay === "GRAM" ? balance - fee : balance
@@ -142,11 +159,22 @@ export function Swap({
   const isBad = !isEmpty && !isLoading && !isTooMuch && impact > 0.05
   const percent = slippage === "auto" ? autoSlippage : Number(slippage) || 0
   const received = isEmpty ? "" : round(receives, 2)
+  const atLeast = number(Number(round(receives * (1 - percent / 100), 2)))
 
   const change = (next: { pair?: [Symbol, Symbol]; amount?: string }) => {
     if (next.pair) setPair(next.pair)
     if (next.amount !== undefined) setAmount(next.amount)
     setStatus("idle")
+  }
+
+  const swap = async () => {
+    setStatus("swapping")
+    if (!onSwap) return
+    try {
+      await onSwap({ pay, amount, get, atLeast })
+    } finally {
+      setStatus("idle")
+    }
   }
 
   const picker = (side: 0 | 1) => (
@@ -296,7 +324,7 @@ export function Swap({
           {!isEmpty && (
             <>
               <QuoteDetail label="You get at least" loading={isLoading}>
-                {number(Number(round(receives * (1 - percent / 100), 2)))} {get}
+                {atLeast} {get}
               </QuoteDetail>
               <QuoteDetail
                 label="Price impact"
@@ -328,21 +356,27 @@ export function Swap({
             </AlertTitle>
           </Alert>
         )}
-        <Button
-          size="lg"
-          variant={isBad ? "destructive" : "default"}
-          loading={status === "swapping"}
-          disabled={isEmpty || isTooMuch || isLoading || status === "done"}
-          onClick={() => setStatus("swapping")}
-        >
-          {isEmpty
-            ? "Enter an amount"
-            : isTooMuch
-              ? `Not enough ${pay}`
-              : isBad
-                ? "Swap anyway"
-                : "Swap"}
-        </Button>
+        {onConnect ? (
+          <Button size="lg" onClick={onConnect}>
+            Connect wallet
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            variant={isBad ? "destructive" : "default"}
+            loading={status === "swapping"}
+            disabled={isEmpty || isTooMuch || isLoading || status === "done"}
+            onClick={swap}
+          >
+            {isEmpty
+              ? "Enter an amount"
+              : isTooMuch
+                ? `Not enough ${pay}`
+                : isBad
+                  ? "Swap anyway"
+                  : "Swap"}
+          </Button>
+        )}
       </div>
     </div>
   )
