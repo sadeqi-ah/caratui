@@ -1,0 +1,45 @@
+/** A day of the calendar on the wall. The time in a Date is left out. */
+export const toDay = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate())
+
+export const addDays = (date: Date, days: number) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
+
+/** Keeps the day, or takes the last one of a shorter month. */
+export function addMonths(date: Date, months: number) {
+  const first = new Date(date.getFullYear(), date.getMonth() + months, 1)
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0)
+  first.setDate(Math.min(date.getDate(), last.getDate()))
+  return first
+}
+
+export const startOfMonth = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), 1)
+
+/** A number that only depends on the day, such as 20261224. */
+export const dayKey = (date: Date) =>
+  date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate()
+
+export const fromDayKey = (key: number) =>
+  new Date(Math.floor(key / 10000), (Math.floor(key / 100) % 100) - 1, key % 100)
+
+/** Such as 2026-12-24, for forms and servers. */
+export const toIsoDay = (date: Date) =>
+  [
+    String(date.getFullYear()).padStart(4, "0"),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-")
+
+// Browsers do not all know where a week starts, and the server and the browser
+// have to agree, so the places that do not start on Monday are listed here.
+const sunday =
+  "AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW"
+const saturday = "AE AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY"
+
+/** From 0 for Sunday to 6 for Saturday. */
+export function getWeekStart(locale: string) {
+  const region = new Intl.Locale(locale).maximize().region ?? ""
+  if (sunday.split(" ").includes(region)) return 0
+  return saturday.split(" ").includes(region) ? 6 : 1
+}

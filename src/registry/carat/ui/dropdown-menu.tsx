@@ -349,6 +349,7 @@ export {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  getStackedOffsets,
   MenuCheck,
   MenuHighlight,
   menuCheckClasses,

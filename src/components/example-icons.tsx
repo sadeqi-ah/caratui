@@ -189,3 +189,36 @@ export const Moon = () => (
     aria-hidden
   />
 )
+
+export const Settings = () => (
+  <IconPlaceholder
+    hugeicons="Settings02Icon"
+    lucide="SettingsIcon"
+    tabler="IconSettings"
+    phosphor="GearIcon"
+    remixicon="RiSettings3Line"
+    aria-hidden
+  />
+)
+
+export const Search = () => (
+  <IconPlaceholder
+    hugeicons="Search01Icon"
+    lucide="SearchIcon"
+    tabler="IconSearch"
+    phosphor="MagnifyingGlassIcon"
+    remixicon="RiSearchLine"
+    aria-hidden
+  />
+)
+
+export const Swap = () => (
+  <IconPlaceholder
+    hugeicons="ArrowDataTransferVerticalIcon"
+    lucide="ArrowDownUpIcon"
+    tabler="IconArrowsDownUp"
+    phosphor="ArrowsDownUpIcon"
+    remixicon="RiArrowUpDownLine"
+    aria-hidden
+  />
+)

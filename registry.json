@@ -372,6 +372,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "@carat/blob-indicator",
         "@carat/input"
       ],
       "files": [
@@ -584,6 +585,312 @@
           "path": "src/registry/carat/ui/sonner.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field that grows with its text, up to eight lines.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/textarea.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number or a range.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/slider.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays on, in four sizes.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/toggle.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Toggles to pick one or many of.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": ["utils", "@carat/toggle"],
+      "files": [
+        { "path": "src/registry/carat/ui/toggle-group.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A select to type in, for long lists and results from a server.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/command", "@carat/dropdown-menu", "@carat/input-group", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/combobox.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/search.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Searches the actions and places of an app, with a keyboard shortcut.",
+      "registryDependencies": ["utils", "@carat/dialog", "@carat/dropdown-menu", "@carat/row-highlight"],
+      "files": [
+        { "path": "src/registry/carat/ui/command.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/search.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A few words about a control, for a pointer or a keyboard.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/tooltip.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small window for a few controls.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu"],
+      "files": [
+        { "path": "src/registry/carat/ui/popover.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The menu of a right click, or of holding on a touch screen.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu"],
+      "files": [
+        { "path": "src/registry/carat/ui/context-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page, in five colors.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/alert.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar and a circle, also for work of unknown length.",
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes progress-move": {
+          "from": {
+            "inset-inline-start": "-40%"
+          },
+          "to": {
+            "inset-inline-start": "100%"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/progress.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open to their answers.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes accordion-open": {
+          "from": {
+            "height": "0"
+          },
+          "to": {
+            "height": "var(--radix-accordion-content-height)"
+          }
+        },
+        "@keyframes accordion-close": {
+          "from": {
+            "height": "var(--radix-accordion-content-height)"
+          },
+          "to": {
+            "height": "0"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/accordion.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Fills a place that has nothing to show yet.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/empty.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "blob-indicator",
+      "type": "registry:ui",
+      "title": "Blob indicator",
+      "description": "A pill that slides between the items of a list like a blob.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/blob-indicator.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "scroll-fade",
+      "type": "registry:ui",
+      "title": "Scroll fade",
+      "description": "Lets a page fade out under a bar at its top.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/scroll-fade.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "bottom-bar",
+      "type": "registry:ui",
+      "title": "Bottom bar",
+      "description": "The main places of an app, floating above the page of a phone.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/badge", "@carat/blob-indicator"],
+      "files": [
+        { "path": "src/registry/carat/ui/bottom-bar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "The name of a page with a way back and actions, small or large.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/scroll-fade"],
+      "files": [
+        { "path": "src/registry/carat/ui/page-header.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "How far a flow of pages is, and the parts of something that takes a while.",
+      "registryDependencies": ["utils", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/steps.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides to swipe through, with dots and buttons.",
+      "registryDependencies": ["utils", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/ui/carousel.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Picks a day or a range, with the keyboard too.",
+      "registryDependencies": ["utils", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/ui/calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A field that opens a calendar, in a sheet on phones.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/dialog", "@carat/input", "@carat/popover"],
+      "files": [
+        { "path": "src/registry/carat/ui/date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Numbers to compare and sort, on wide screens.",
+      "registryDependencies": ["utils", "@carat/row-highlight"],
+      "files": [
+        { "path": "src/registry/carat/ui/table.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "top-nav",
+      "type": "registry:ui",
+      "title": "Top nav",
+      "description": "The top of a website, with panels of links and a menu for phones.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/accordion", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/scroll-fade"],
+      "files": [
+        { "path": "src/registry/carat/ui/top-nav.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The main places of an app, as icons, in full, or as a drawer on phones.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/badge", "@carat/blob-indicator", "@carat/button", "@carat/dialog", "@carat/tooltip"],
+      "files": [
+        { "path": "src/registry/carat/ui/sidebar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where a page is, or the way back on phones.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu"],
+      "files": [
+        { "path": "src/registry/carat/ui/breadcrumb.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Goes through pages without moving its buttons.",
+      "registryDependencies": ["utils", "@carat/blob-indicator", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/ui/pagination.tsx", "type": "registry:ui" }
       ]
     }
   ]

@@ -38,6 +38,68 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
 </div>
 ```
 
+`Textarea` grows with its text from three lines to eight, then scrolls. Put a `FieldCount` next to the description in a `FieldFooter`. It only shows the number, so set `aria-invalid` yourself when the text is too long.
+
+`Slider` takes an array, so two values make a range. Name a range with `thumbLabels`, one for each end, and use `formatValue` for what screen readers say, such as `50%`.
+
+`Toggle` turns one thing on. `ToggleGroup` holds filters, where `type="multiple"` lets people pick several. For one view out of a few, use `Tabs`.
+
+## Long lists
+
+`Combobox` is a `Select` to type in. It also finds words in `keywords`, and ignores accents:
+
+```tsx
+<Combobox
+  aria-label="Country"
+  placeholder="Country"
+  name="country"
+  options={[
+    { value: "tr", label: "Türkiye", keywords: ["Turkey"], detail: "+90" },
+  ]}
+/>
+```
+
+For results from a server, set `filter={false}`, search in `onSearchChange`, and set `loading` while you wait.
+
+`Command` searches the actions and places of an app. In a `CommandDialog`, `shortcut="k"` opens it with ⌘K or Ctrl K, and on phones it fills the page:
+
+```tsx
+<CommandDialog shortcut="k" open={open} onOpenChange={setOpen}>
+  <Command>
+    <CommandInput aria-label="Search" placeholder="Search or type a command" />
+    <CommandList>
+      <CommandGroup heading="Actions">
+        <CommandItem value="Send" keywords={["transfer"]} onSelect={send}>
+          Send
+          <CommandShortcut>⌘S</CommandShortcut>
+        </CommandItem>
+      </CommandGroup>
+    </CommandList>
+    <CommandEmpty>Nothing found</CommandEmpty>
+  </Command>
+</CommandDialog>
+```
+
+`CommandShortcut` only shows the keys. Listening for them is up to your app. In both, Enter takes the best match once something is typed, although no row is highlighted before an arrow key or the pointer reaches it.
+
+## Dates
+
+`DatePicker` is a field that opens a `Calendar`: in a small window on computers, and in a sheet on phones. `locale` sets the names, the digits and the first day of the week:
+
+```tsx
+<DatePicker aria-label="Day" name="day" locale="en-GB" min={new Date()} />
+
+<DatePicker
+  mode="range"
+  aria-label="Dates"
+  value={range}
+  onValueChange={setRange}
+  presets={[{ label: "This year", value: { from: firstDay, to: today } }]}
+/>
+```
+
+A form gets `2026-12-24`, or `2026-12-18/2026-12-24` for a range. While only the first day is picked, `to` is missing from the range. The calendar is Gregorian in every language, so `fa-IR` has Persian names and digits but not the Persian calendar.
+
 ## Amounts
 
 `AmountInput` is for the one amount a screen is about, and `TokenAmount` for each side of a swap. Both keep the amount as a string such as `"1204.5"`, because a JavaScript number changes long decimals. Pass that string to your token library, not to `Number`.
@@ -242,6 +304,71 @@ In a list, give `Item` a label so the whole row responds. For a few choices that
 
 The active pill stretches toward the new tab, then settles. It jumps instead when the visitor prefers reduced motion. The default list is a filled bar that adapts to pages and cards the same way inputs do. Use `variant="line"` for tabs without the bar, and `className="w-full"` for equal tabs across the full width.
 
+## Getting around
+
+Use `BottomBar` for the three to five main places of an app on a phone. Give the page about `pb-28`, so its end is not under the bar. On wide screens, use `TopNav` for a website and `Sidebar` for an app.
+
+`TopNav` looks at its own width. Where the links do not fit, they move into a menu that fills the page, so write them once:
+
+```tsx
+<TopNav brand={<a href="/">Carat</a>}>
+  <TopNavLinks footer={<Button>Connect wallet</Button>}>
+    <TopNavMenu label="Products">
+      <TopNavMenuItem href="/swap" icon={<Swap />} description="Change one token for another">
+        Swap
+      </TopNavMenuItem>
+    </TopNavMenu>
+    <TopNavLink href="/explore" active>Explore</TopNavLink>
+  </TopNavLinks>
+  <TopNavActions>
+    <Button size="sm">Connect</Button>
+  </TopNavActions>
+</TopNav>
+```
+
+`Sidebar` shows icons from 768px, the whole of it from 1024px, and slides in from the side on phones. For phones, put a second `SidebarTrigger` in the page, with `className="md:hidden"`:
+
+```tsx
+<SidebarLayout defaultOpen={saved} onOpenChange={save}>
+  <Sidebar>
+    <SidebarHeader>
+      <SidebarExpanded>Carat</SidebarExpanded>
+      <SidebarTrigger />
+    </SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup label="Account">
+        <SidebarItem href="/activity" icon={<Bell />} badge={3} active>
+          Activity
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+  <main>…</main>
+</SidebarLayout>
+```
+
+What is in `SidebarExpanded` goes away when only the icons are left. To remember the choice, save it in a cookie and pass it as `defaultOpen`, or the sidebar jumps when the page loads.
+
+All links take `asChild` for the link of your router.
+
+`PageHeader` names a page. With `size="lg"` it scrolls away with the page, and its actions are next to the title on wide screens. Telegram has a back button of its own, so leave out `PageHeaderBack` in a mini app.
+
+`Breadcrumb` draws its own arrows, and on phones only the way back to the page above is left. `BreadcrumbMenu` holds the pages in the middle of a long path. `Pagination` counts from 1. With `getHref` its pages are links that search engines can follow. On phones it says “Page 8 of 24”, so translate `formatStatus` along with the other labels.
+
+## Steps
+
+`StepsBar` says how far someone is in a form. `Steps` lists what happens to something, such as a transfer:
+
+```tsx
+<Steps>
+  <Step status="done"><StepTitle>Signed</StepTitle></Step>
+  <Step status="working"><StepTitle>Confirming</StepTitle></Step>
+  <Step status="upcoming"><StepTitle>Received</StepTitle></Step>
+</Steps>
+```
+
+A step can also be `current`, when it waits for the person, or `failed`.
+
 ## Lists
 
 Put `Item` rows in an `ItemGroup`. Lines between rows are drawn for you and start where the text starts. To make a whole row respond, give it a link, a button or a label:
@@ -260,6 +387,39 @@ Put `Item` rows in an `ItemGroup`. Lines between rows are drawn for you and star
 ```
 
 A second `ItemContent` becomes the trailing amount. Inside a `Card`, place the group next to `CardHeader` and it goes edge to edge.
+
+## Tables
+
+`Table` is for numbers to compare on a wide screen. On phones, show the same data as `Item` rows. You sort the data, and the table shows how:
+
+```tsx
+<TableHead numeric sort={key === "price" && direction} onSort={sortByPrice}>
+  Price
+</TableHead>
+```
+
+Use `numeric` on the cells too. Mark a row with `selected`.
+
+## Carousels
+
+A `Carousel` never moves by itself. Slides are as wide as the carousel. Give them `className="basis-5/6"` to let the next one peek. The buttons are hidden on touch screens, and the dots are only a sign of where you are.
+
+```tsx
+<Carousel aria-label="Offers">
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselControls>
+    <CarouselDots />
+    <CarouselPrevious />
+    <CarouselNext />
+  </CarouselControls>
+</Carousel>
+```
+
+## Accordions
+
+`Accordion` is a card on a page, and part of the card inside one. Use `type="single" collapsible` for one open answer at a time, or `type="multiple"`.
 
 ## Dialogs
 
@@ -321,6 +481,23 @@ A submenu opens beside its row. Where there is no room, as on a phone, it opens 
 </SelectItem>
 ```
 
+`ContextMenu` opens with a right click, or by holding on a touch screen, where the rest of the page dims. Nothing on the screen tells people that it is there, so offer the same actions in another place too.
+
+## Tooltips and popovers
+
+Put one `TooltipProvider` around the app. A `Tooltip` never shows on touch screens, so use it for the name of an icon button, which also needs an `aria-label`, and never for something people have to know:
+
+```tsx
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button size="icon" variant="secondary" aria-label="Copy"><Copy /></Button>
+  </TooltipTrigger>
+  <TooltipContent>Copy <TooltipShortcut>⌘C</TooltipShortcut></TooltipContent>
+</Tooltip>
+```
+
+`Popover` opens on a press and works everywhere. Use it for explanations and small settings.
+
 ## Badges
 
 `Badge` is a short status or label. Next to a title, use `size="sm"` and let the name shorten first:
@@ -362,6 +539,14 @@ An empty `AvatarBadge` is a dot. If it says something the page does not, name it
 
 It is hidden from screen readers. Set `aria-busy` on the part of the page that is loading.
 
+`Progress` and `ProgressCircle` show how much is done. Set `value={null}` while nobody can tell.
+
+## Messages in the page
+
+`Alert` stays in the page, and a toast leaves by itself. Its `variant` is `default`, `info`, `success`, `warning` or `destructive`. Screen readers read a `destructive` one at once, so give it `role="status"` if it was there from the start.
+
+`Empty` stands where a list has nothing yet. Say what will be there, and give a button for the first one.
+
 ## Toasts
 
 Put `Toaster` once in your layout, inside the element that has your `.dark` class. Then call `toast` from Sonner anywhere:
@@ -382,3 +567,7 @@ toast.promise(send(), {
 A toast leaves after 4 seconds, and a loading toast stays until the work ends. Up to three stack, and spread out on hover or touch. Set `visibleToasts` to change that.
 
 Toasts sit above dialogs, and pressing one keeps the dialog open. For that, no parent of `Toaster` may have its own layer, such as `fixed`, `isolate` or a `z-index`.
+
+## Right to left
+
+Set `dir="rtl"` on the `html` element, and wrap the app in `DirectionProvider` from Radix, so arrow keys and menus follow it. Windows render at the end of the body. If only a part of the page is right to left, give their content its own `dir`. `DatePicker` and `Combobox` take it from the field.

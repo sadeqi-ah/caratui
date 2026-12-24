@@ -124,6 +124,48 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** Puts the hint and a FieldCount on one line below the control. */
+function FieldFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-footer"
+      className={cn(
+        "flex items-start justify-between gap-3 px-4 [&>p]:min-w-0 [&>p]:px-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** How much of a limit is used, such as 24/120. */
+function FieldCount({
+  className,
+  value,
+  max,
+  ...props
+}: Omit<React.ComponentProps<"span">, "children"> & {
+  value: number
+  max: number
+}) {
+  return (
+    <span
+      data-slot="field-count"
+      className={cn(
+        "ms-auto shrink-0 text-xs/4 font-semibold tabular-nums",
+        value > max
+          ? "text-[color:var(--danger,var(--destructive))]"
+          : "text-muted-foreground",
+        dimmed,
+        className
+      )}
+      {...props}
+    >
+      {value}/{max}
+    </span>
+  )
+}
+
 /** Shown in place of the description. Renders nothing without a message. */
 function FieldError({ className, children, ...props }: React.ComponentProps<"p">) {
   if (!children) return null
@@ -148,8 +190,10 @@ export {
   Field,
   FieldAction,
   FieldContent,
+  FieldCount,
   FieldDescription,
   FieldError,
+  FieldFooter,
   FieldGroup,
   FieldHeader,
   FieldLabel,

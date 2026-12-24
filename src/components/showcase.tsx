@@ -9,15 +9,21 @@ import { BadgeShowcase } from "@/components/badge-showcase"
 import { ButtonShowcase } from "@/components/button-showcase"
 import { CardShowcase } from "@/components/card-showcase"
 import { ChoiceShowcase } from "@/components/choice-showcase"
+import { DataShowcase } from "@/components/data-showcase"
 import { DialogShowcase } from "@/components/dialog-showcase"
+import { FormShowcase } from "@/components/form-showcase"
 import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
 import { MenuShowcase } from "@/components/menu-showcase"
+import { NavigationShowcase } from "@/components/navigation-showcase"
 import { PasscodeShowcase } from "@/components/passcode-showcase"
+import { PopoverShowcase } from "@/components/popover-showcase"
 import { ReceiveShowcase } from "@/components/receive-showcase"
 import { SelectShowcase } from "@/components/select-showcase"
+import { SiteShowcase } from "@/components/site-showcase"
 import { SkeletonShowcase } from "@/components/skeleton-showcase"
+import { StatusShowcase } from "@/components/status-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
 import { ToastShowcase } from "@/components/toast-showcase"
@@ -60,15 +66,21 @@ export function Showcase() {
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />
+        <FormShowcase />
         <TabsShowcase />
         <CardShowcase />
         <ItemShowcase />
         <DialogShowcase />
         <MenuShowcase />
+        <PopoverShowcase />
         <BadgeShowcase />
         <AvatarShowcase />
         <SkeletonShowcase />
         <ToastShowcase />
+        <StatusShowcase />
+        <DataShowcase />
+        <NavigationShowcase />
+        <SiteShowcase />
       </main>
     </IconLibraryProvider>
   )
