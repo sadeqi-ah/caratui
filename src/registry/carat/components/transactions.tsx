@@ -4,7 +4,7 @@ import * as React from "react"
 import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { AmountText } from "@/registry/carat/ui/amount-text"
+import { AmountText } from "@/registry/carat/components/amount-text"
 import { CopyButton } from "@/registry/carat/ui/copy-button"
 import { RowHighlight } from "@/registry/carat/ui/row-highlight"
 import { Skeleton } from "@/registry/carat/ui/skeleton"

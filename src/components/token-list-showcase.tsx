@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/carat/ui/dialog"
-import { TokenPicker } from "@/registry/carat/ui/token-amount"
+import { TokenPicker } from "@/registry/carat/components/token-amount"
 import {
   TokenList,
   TokenListContent,
@@ -27,7 +27,7 @@ import {
   TokenOptionContent,
   TokenOptionDescription,
   TokenOptionTitle,
-} from "@/registry/carat/ui/token-list"
+} from "@/registry/carat/components/token-list"
 
 type Token = {
   name: string

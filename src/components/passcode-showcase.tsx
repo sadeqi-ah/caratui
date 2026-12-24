@@ -22,7 +22,7 @@ import {
   PasscodeKeypad,
   PasscodeMessage,
   PasscodeTitle,
-} from "@/registry/carat/ui/passcode"
+} from "@/registry/carat/components/passcode"
 
 export function PasscodeShowcase() {
   return (

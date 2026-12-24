@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { AmountInput } from "@/registry/carat/ui/amount-input"
+import { AmountInput } from "@/registry/carat/components/amount-input"
 import { Button } from "@/registry/carat/ui/button"
 import { FieldAction } from "@/registry/carat/ui/field"
 import { inputFill } from "@/registry/carat/ui/input"

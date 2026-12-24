@@ -3,11 +3,11 @@
 import * as React from "react"
 
 import { transferLink } from "@/registry/carat/lib/transfer-link"
-import { Address } from "@/registry/carat/ui/address"
+import { Address } from "@/registry/carat/components/address"
 import {
   AmountField,
   AmountInput,
-} from "@/registry/carat/ui/amount-input"
+} from "@/registry/carat/components/amount-input"
 import { Avatar, AvatarFallback } from "@/registry/carat/ui/avatar"
 import { Button } from "@/registry/carat/ui/button"
 import { CopyButton } from "@/registry/carat/ui/copy-button"
@@ -30,7 +30,7 @@ import {
   ReceiveAmountNote,
   ReceiveAmountValue,
   ReceiveNote,
-} from "@/registry/carat/ui/receive"
+} from "@/registry/carat/components/receive"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 
 // Not a real address, so nothing can be sent to it.

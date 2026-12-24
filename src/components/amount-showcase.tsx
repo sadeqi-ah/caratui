@@ -7,7 +7,7 @@ import {
   AmountField,
   AmountInput,
   AmountToggle,
-} from "@/registry/carat/ui/amount-input"
+} from "@/registry/carat/components/amount-input"
 import { Avatar, AvatarFallback } from "@/registry/carat/ui/avatar"
 import { Button } from "@/registry/carat/ui/button"
 import { Card, CardContent } from "@/registry/carat/ui/card"
@@ -40,7 +40,7 @@ import {
   TokenPicker,
   TokenSwap,
   TokenSwapButton,
-} from "@/registry/carat/ui/token-amount"
+} from "@/registry/carat/components/token-amount"
 
 const balance = "1204.5"
 const rate = 0.5

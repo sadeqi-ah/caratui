@@ -10,7 +10,10 @@ pnpm dev
 ```
 
 - `registry.json` lists every item and holds the theme colors. `src/app/theme.css` is generated from it.
-- `src/registry/carat` holds the component source.
+- `src/registry/carat` holds the source, in three layers. Each one only uses the layers above it:
+  - `ui` has the base components, for any app. They install to `components/ui`.
+  - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
+  - `blocks` has whole pages with sample data, such as `transaction-history`. Install one, then make it yours.
 - `pnpm registry:build` writes the installable files to `public/r`.
 
 ## Icons

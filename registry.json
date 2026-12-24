@@ -202,43 +202,43 @@
     },
     {
       "name": "amount-input",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Amount input",
       "description": "A large amount to type, with a symbol, another currency and an error.",
       "registryDependencies": ["utils", "@carat/button"],
       "files": [
-        { "path": "src/registry/carat/ui/amount-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/components/amount-input.tsx", "type": "registry:component" },
         { "path": "src/registry/carat/lib/amount.ts", "type": "registry:lib" }
       ]
     },
     {
       "name": "token-amount",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Token amount",
       "description": "The two sides of a swap, each with an amount and a token to pick.",
       "registryDependencies": ["utils", "@carat/amount-input", "@carat/button", "@carat/field", "@carat/input", "@carat/skeleton"],
       "files": [
-        { "path": "src/registry/carat/ui/token-amount.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/token-amount.tsx", "type": "registry:component" }
       ]
     },
     {
       "name": "token-list",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Token list",
       "description": "Picks a token from a list with search, in a dialog or on a page.",
       "registryDependencies": ["utils", "@carat/button", "@carat/dialog", "@carat/input-group", "@carat/row-highlight", "@carat/skeleton"],
       "files": [
-        { "path": "src/registry/carat/ui/token-list.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/token-list.tsx", "type": "registry:component" }
       ]
     },
     {
       "name": "passcode",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Passcode",
       "description": "A passcode of any length, with dots, a keypad and Face ID.",
       "registryDependencies": ["utils", "@carat/input"],
       "files": [
-        { "path": "src/registry/carat/ui/passcode.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/passcode.tsx", "type": "registry:component" }
       ]
     },
     {
@@ -264,43 +264,54 @@
     },
     {
       "name": "address",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Address",
       "description": "A whole address in groups of four, for comparing it.",
       "registryDependencies": ["utils", "@carat/input", "@carat/skeleton"],
       "files": [
-        { "path": "src/registry/carat/ui/address.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/address.tsx", "type": "registry:component" }
       ]
     },
     {
       "name": "amount-text",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Amount text",
       "description": "A large amount that shrinks to fit and never breaks.",
       "registryDependencies": ["utils", "@carat/amount-input"],
       "files": [
-        { "path": "src/registry/carat/ui/amount-text.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/amount-text.tsx", "type": "registry:component" }
       ]
     },
     {
       "name": "transactions",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Transactions",
       "description": "The history by day, and the details of one transaction.",
       "dependencies": ["radix-ui"],
       "registryDependencies": ["utils", "@carat/address", "@carat/amount-text", "@carat/badge", "@carat/copy-button", "@carat/row-highlight", "@carat/skeleton", "@carat/spinner"],
       "files": [
-        { "path": "src/registry/carat/ui/transactions.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/components/transactions.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "transaction-history",
+      "type": "registry:block",
+      "title": "Transaction history",
+      "description": "A page with the history, filters, and the details in a dialog.",
+      "categories": ["wallet"],
+      "registryDependencies": ["utils", "@carat/address", "@carat/badge", "@carat/button", "@carat/dialog", "@carat/tabs", "@carat/transactions"],
+      "files": [
+        { "path": "src/registry/carat/blocks/transaction-history/components/transaction-history.tsx", "type": "registry:component" }
       ]
     },
     {
       "name": "receive",
-      "type": "registry:ui",
+      "type": "registry:component",
       "title": "Receive",
       "description": "The parts of a receive screen: an amount to ask for, a comment and a note.",
       "registryDependencies": ["utils", "@carat/address", "@carat/amount-text", "@carat/button", "@carat/copy-button", "@carat/input", "@carat/qr-code"],
       "files": [
-        { "path": "src/registry/carat/ui/receive.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/components/receive.tsx", "type": "registry:component" },
         { "path": "src/registry/carat/lib/transfer-link.ts", "type": "registry:lib" }
       ]
     },

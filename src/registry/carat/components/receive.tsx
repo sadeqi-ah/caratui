@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { AmountText } from "@/registry/carat/ui/amount-text"
+import { AmountText } from "@/registry/carat/components/amount-text"
 import { CopyButton } from "@/registry/carat/ui/copy-button"
 import { inputFill } from "@/registry/carat/ui/input"
 import { IconPlaceholder } from "@/components/icon-placeholder"
