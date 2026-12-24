@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { CodeBlock, Prose } from "@/components/site/code-block"
+import { Prose } from "@/components/site/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { BlockPreview } from "@/components/site/preview"
 import { PropsTable } from "@/components/site/props-table"
@@ -48,9 +48,6 @@ export default async function BlockPage({
         <div className="flex min-w-0 flex-col gap-14">
           <Section title="Install">
             <InstallCommand name={name} />
-          </Section>
-          <Section title="Use">
-            <CodeBlock className="[&_pre]:max-h-140">{source}</CodeBlock>
           </Section>
           <Section title="Props">
             <PropsTable parts={parts[name] ?? []} />

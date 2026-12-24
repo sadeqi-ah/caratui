@@ -3,10 +3,11 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { Chevron } from "@/components/example-icons"
-import { CodeBlock, Prose } from "@/components/site/code-block"
+import { Prose } from "@/components/site/code-block"
 import { Contents, ContentsMenu } from "@/components/site/contents"
 import { DocsSection, PageCard } from "@/components/site/docs-section"
 import { Example } from "@/components/site/example"
+import { ExampleCard } from "@/components/site/example-card"
 import { InstallCommand } from "@/components/site/install-command"
 import { BlockPreview, Preview } from "@/components/site/preview"
 import { PropsTable } from "@/components/site/props-table"
@@ -51,7 +52,6 @@ export default async function ComponentPage({
 
   const sections = [
     { id: "install", title: "Install" },
-    { id: "use", title: "Use" },
     ...examples.map(({ id, title }) => ({ id, title })),
     ...(parts[name] ? [{ id: "props", title: "Props" }] : []),
     ...(content.notes ? [{ id: "notes", title: "Good to know" }] : []),
@@ -115,18 +115,13 @@ export default async function ComponentPage({
             </p>
           )}
         </DocsSection>
-        <DocsSection id="use" title="Use">
-          <CodeBlock className="[&_pre]:max-h-140">{source}</CodeBlock>
-        </DocsSection>
         {examples.map(({ id, title, text, code }) => (
           <DocsSection key={id} id={id} title={title} text={text}>
-            <div
-              data-surface="card"
-              className="flex min-w-0 justify-center rounded-3xl bg-card px-4 py-10 sm:px-6"
-            >
-              <Example name={id} />
-            </div>
-            <CodeBlock className="[&_pre]:max-h-140">{code}</CodeBlock>
+            <ExampleCard title={title} code={code}>
+              <div className="flex min-w-0 justify-center px-4 py-10 sm:px-6">
+                <Example name={id} />
+              </div>
+            </ExampleCard>
           </DocsSection>
         ))}
         {parts[name] && (

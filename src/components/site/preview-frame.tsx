@@ -41,7 +41,9 @@ export function PreviewFrame({
     const page = ref.current?.contentDocument
     // Until it loads there is an empty page in its place.
     if (!page || page.URL === "about:blank") return
-    const root = page.documentElement
+    // Nothing has arrived yet. This runs again once it has.
+    const root = page.documentElement as HTMLElement | null
+    if (!root) return
     root.classList.toggle("dark", dark)
     root.dir = rtl ? "rtl" : "ltr"
     applySiteTheme(root)

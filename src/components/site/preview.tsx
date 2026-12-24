@@ -3,18 +3,13 @@
 import * as React from "react"
 
 import { Moon } from "@/components/example-icons"
-import { CodeBlock } from "@/components/site/code-block"
+import { ExampleCard } from "@/components/site/example-card"
 import { PreviewFrame } from "@/components/site/preview-frame"
 import { ScaledFrame } from "@/components/site/scaled-frame"
 import { useDarkTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/carat/ui/button"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/registry/carat/ui/tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/carat/ui/tabs"
 
 function DarkButton({
   dark,
@@ -36,7 +31,7 @@ function DarkButton({
   )
 }
 
-/** The first example of a component, and its code. */
+/** The first example of a component, on a page of its own. */
 export function Preview({
   name,
   title,
@@ -59,13 +54,11 @@ export function Preview({
   const framed = onPage || phone
 
   return (
-    <Tabs defaultValue="preview" className="gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <TabsList aria-label="Example">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
-        </TabsList>
-        <div className="flex items-center gap-1">
+    <ExampleCard
+      title={title}
+      code={code}
+      tools={
+        <>
           <Button
             size="sm"
             variant={phone ? "soft" : "ghost"}
@@ -84,15 +77,12 @@ export function Preview({
             Right to left
           </Button>
           <DarkButton dark={dark} onChange={setPicked} />
-        </div>
-      </div>
-      {/* Stays in the page, so the example does not start again. */}
-      <TabsContent
-        value="preview"
-        forceMount
+        </>
+      }
+    >
+      <div
         className={cn(
           dark ? "dark" : "light",
-          "rounded-3xl data-[state=inactive]:hidden",
           framed ? "bg-primary-tint p-3" : "bg-card"
         )}
       >
@@ -102,16 +92,10 @@ export function Preview({
           dark={dark}
           rtl={rtl}
           style={{ height, maxWidth: phone ? 374 : undefined }}
-          className={cn(
-            "mx-auto w-full",
-            framed ? "rounded-2xl" : "rounded-3xl"
-          )}
+          className={cn("mx-auto w-full", framed && "rounded-2xl")}
         />
-      </TabsContent>
-      <TabsContent value="code">
-        <CodeBlock className="[&_pre]:max-h-140">{code}</CodeBlock>
-      </TabsContent>
-    </Tabs>
+      </div>
+    </ExampleCard>
   )
 }
 
@@ -147,17 +131,15 @@ export function BlockPreview({
   const width = chosen ?? (isSmall ? "phone" : "computer")
 
   return (
-    <Tabs defaultValue="preview" className="gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <TabsList aria-label="Example">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
-        </TabsList>
-        <div className="flex items-center gap-2">
+    <ExampleCard
+      title={title}
+      code={code}
+      tools={
+        <>
           <Tabs
             value={width}
             onValueChange={(next) => setChosen(next as Width)}
-            className="max-sm:hidden"
+            className="me-1 max-sm:hidden"
           >
             <TabsList aria-label="Size of the example">
               <TabsTrigger value="phone">Phone</TabsTrigger>
@@ -166,14 +148,13 @@ export function BlockPreview({
             </TabsList>
           </Tabs>
           <DarkButton dark={dark} onChange={setPicked} />
-        </div>
-      </div>
-      <TabsContent
-        value="preview"
-        forceMount
+        </>
+      }
+    >
+      <div
         className={cn(
           dark ? "dark" : "light",
-          "rounded-[32px] bg-primary-tint p-3 data-[state=inactive]:hidden sm:p-8"
+          "bg-primary-tint p-3 sm:p-8"
         )}
       >
         <ScaledFrame
@@ -184,10 +165,7 @@ export function BlockPreview({
           height={760}
           className="rounded-3xl"
         />
-      </TabsContent>
-      <TabsContent value="code">
-        <CodeBlock className="[&_pre]:max-h-190">{code}</CodeBlock>
-      </TabsContent>
-    </Tabs>
+      </div>
+    </ExampleCard>
   )
 }

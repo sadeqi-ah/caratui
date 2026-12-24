@@ -65,6 +65,15 @@ export const components = [
 ]
 export const blocks = pages.filter((page) => page.group === "Blocks")
 
+/** Files in src/scenes: a page at the moment that shows best what it does. */
+export const scenes = [
+  "connect-open",
+  "history",
+  "request-open",
+  "send-amount",
+  "swap-persian",
+]
+
 const start: PageLink[] = [
   {
     name: "install",

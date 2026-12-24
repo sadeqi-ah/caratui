@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { BlockPicture } from "@/components/site/block-picture"
 import { ComponentGrid } from "@/components/site/component-grid"
+import { OpenPicture, openPictures } from "@/components/site/open-picture"
 import { components } from "@/docs/pages"
 import { cn } from "@/lib/utils"
 
@@ -37,6 +38,8 @@ export default async function ComponentsPage() {
                   <BlockPicture name={name} {...content.picture} />
                 </div>
               </div>
+            ) : openPictures.includes(name) ? (
+              <OpenPicture name={name} />
             ) : (
               <div
                 className={cn(

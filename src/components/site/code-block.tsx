@@ -28,13 +28,40 @@ export function Code({ children }: { children: string }) {
   )
 }
 
-export function CodeBlock({
+/** Scrolls when it is long. The button to copy it belongs beside it. */
+export function CodeText({
   children,
   label = "Code",
   className,
 }: {
   children: string
   /** What a screen reader calls it. */
+  label?: string
+  className?: string
+}) {
+  return (
+    <pre
+      // A scrolling area has to be reachable with the keyboard.
+      tabIndex={0}
+      role="group"
+      aria-label={label}
+      dir="ltr"
+      className={cn(
+        "overflow-auto font-mono text-sm/[22px] outline-hidden inset-ring-ring [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin] focus-visible:inset-ring-2",
+        className
+      )}
+    >
+      <Code>{children}</Code>
+    </pre>
+  )
+}
+
+export function CodeBlock({
+  children,
+  label,
+  className,
+}: {
+  children: string
   label?: string
   className?: string
 }) {
@@ -46,16 +73,9 @@ export function CodeBlock({
         className
       )}
     >
-      <pre
-        // A scrolling area has to be reachable with the keyboard.
-        tabIndex={0}
-        role="group"
-        aria-label={label}
-        dir="ltr"
-        className="overflow-auto rounded-[20px] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin] py-5 ps-5 pe-14 font-mono text-sm/[22px] outline-hidden inset-ring-ring focus-visible:inset-ring-2"
-      >
-        <Code>{children}</Code>
-      </pre>
+      <CodeText label={label} className="rounded-[20px] py-5 ps-5 pe-14">
+        {children}
+      </CodeText>
       {/* Keeps long lines from showing around the button. */}
       <div
         aria-hidden

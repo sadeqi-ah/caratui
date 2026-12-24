@@ -1,7 +1,9 @@
 import Link from "next/link"
 
+import { IconPlaceholder } from "@/components/icon-placeholder"
 import { BlockPicture } from "@/components/site/block-picture"
 import { CodeBlock } from "@/components/site/code-block"
+import { HistorySample } from "@/components/site/history-sample"
 import { InstallCommand } from "@/components/site/install-command"
 import { ColorCard, IconCard } from "@/components/site/make-it-yours"
 import { registryUrl } from "@/docs/pages"
@@ -22,36 +24,31 @@ import { Button } from "@/registry/carat/ui/button"
 export default function HomePage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32">
-      <header className="flex flex-col items-start gap-6 pt-10 pb-10 sm:pt-18 sm:pb-14">
-        <h1 className="max-w-175 text-[2.5rem]/12 font-extrabold text-balance sm:text-6xl/16">
-          Components for wallets, mini apps and websites
-        </h1>
-        <p className="max-w-140 text-[19px]/7 font-medium text-pretty text-muted-foreground">
-          Made for TON and Telegram, and at home anywhere else. You copy the
-          code with the shadcn CLI, and it is yours to change.
-        </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Button asChild size="lg">
-            <Link href="/docs/install">Get started</Link>
-          </Button>
-          <Button asChild size="lg" variant="secondary">
-            <Link href="/components">Browse components</Link>
-          </Button>
+      <div className="grid grid-cols-1 items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:pt-6">
+        <header className="flex flex-col items-start gap-6">
+          <h1 className="text-[2.5rem]/12 font-extrabold text-balance sm:text-6xl/16 lg:text-5xl/14 xl:text-6xl/16">
+            Components for wallets, mini apps and websites
+          </h1>
+          <p className="max-w-140 text-[19px]/7 font-medium text-pretty text-muted-foreground">
+            Made for TON and Telegram, and at home anywhere else. You copy the
+            code with the shadcn CLI, and it is yours to change.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button asChild size="lg">
+              <Link href="/docs/install">Get started</Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link href="/components">Browse components</Link>
+            </Button>
+          </div>
+        </header>
+        <div
+          aria-hidden
+          className="flex justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-8 pt-8 max-sm:h-100 sm:rounded-[40px] sm:py-8"
+        >
+          <Phone name="wallet-home" />
+          <Phone name="swap-persian" rtl inverted className="max-sm:hidden" />
         </div>
-      </header>
-
-      <div
-        aria-hidden
-        className="flex h-116 items-start justify-center gap-4 overflow-hidden rounded-[32px] bg-primary-tint px-6 sm:h-150 sm:rounded-[40px] lg:justify-between lg:px-10"
-      >
-        <Phone name="swap" className="mt-28 max-lg:hidden" />
-        <Phone name="wallet-home" className="mt-8 sm:mt-12" />
-        {/* Shorter, so more of the sheet at its bottom shows. */}
-        <Phone
-          name="wallet-requests"
-          height={600}
-          className="mt-28 max-md:hidden"
-        />
       </div>
 
       <section aria-labelledby="parts" className="pt-20 sm:pt-28">
@@ -102,6 +99,63 @@ export default function HomePage() {
               <ToggleExample />
             </Tile>
           </Column>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="direction"
+        className="grid grid-cols-1 items-center gap-10 pt-20 sm:pt-32 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-12"
+      >
+        <div className="flex flex-col items-start gap-4">
+          <h2
+            id="direction"
+            className="text-[2rem]/10 font-extrabold text-balance sm:text-[2.5rem]/12"
+          >
+            Right to left, down to the details
+          </h2>
+          <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
+            Persian and Arabic were part of the design from the first component.
+          </p>
+          <ul className="flex flex-col gap-3 font-medium [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0">
+            {[
+              "Layout, menus and sliders turn around",
+              "Amounts and addresses keep their own direction",
+              "Vazirmatn is in the library for Persian text",
+            ].map((text) => (
+              <li key={text} className="flex gap-3">
+                <IconPlaceholder
+                  hugeicons="Tick02Icon"
+                  lucide="CheckIcon"
+                  tabler="IconCheck"
+                  phosphor="CheckIcon"
+                  remixicon="RiCheckLine"
+                  aria-hidden
+                />
+                {text}
+              </li>
+            ))}
+          </ul>
+          <Button asChild variant="secondary" className="mt-2">
+            <Link href="/docs/install#rtl">Turn it on</Link>
+          </Button>
+        </div>
+        <div
+          inert
+          aria-hidden
+          className="flex h-110 justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-5 pt-8 sm:h-140 sm:rounded-[40px] sm:px-10 sm:pt-12"
+        >
+          {(["en", "fa"] as const).map((language) => (
+            <div
+              key={language}
+              className={cn(
+                "h-200 w-full max-w-93.5 min-w-0 rounded-t-[32px] bg-background p-4 max-xl:[zoom:0.8]",
+                // Two only where both have room for whole amounts.
+                language === "en" && "max-md:hidden lg:max-xl:hidden"
+              )}
+            >
+              <HistorySample language={language} />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -179,21 +233,16 @@ export default function HomePage() {
 }
 
 function Phone({
-  name,
-  height = 748,
   className,
-}: {
-  name: string
-  height?: number
-  className?: string
-}) {
+  ...props
+}: React.ComponentProps<typeof BlockPicture>) {
   return (
-    <div className={cn("w-full max-w-93.5", className)}>
+    <div className={cn("w-full max-w-73 min-w-0", className)}>
       <BlockPicture
-        name={name}
         width={374}
-        height={height}
-        className="rounded-[32px]"
+        height={748}
+        className="rounded-[40px]"
+        {...props}
       />
     </div>
   )

@@ -3,19 +3,24 @@
 import { ScaledFrame } from "@/components/site/scaled-frame"
 import { useDarkTheme } from "@/lib/theme"
 
-// Its window only opens once its code runs. The others are whole without it.
-const running = ["wallet-requests"]
+// Their windows only open once their code runs. The others are whole without it.
+const running = ["connect-open", "request-open"]
 
-/** The page as a picture, in the theme of the site. */
+/** A page or a scene as a picture, in the theme of the site. */
 export function BlockPicture({
   name,
   width = 1280,
   height = 800,
+  rtl,
+  inverted = false,
   className,
 }: {
   name: string
   width?: number
   height?: number
+  rtl?: boolean
+  /** Light where the site is dark, and dark where it is light. */
+  inverted?: boolean
   className?: string
 }) {
   const [dark] = useDarkTheme()
@@ -23,7 +28,8 @@ export function BlockPicture({
     <ScaledFrame
       name={name}
       title=""
-      dark={dark}
+      dark={dark !== inverted}
+      rtl={rtl}
       width={width}
       height={height}
       decorative
