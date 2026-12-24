@@ -123,3 +123,69 @@ export const Info = () => (
     aria-hidden
   />
 )
+
+export const Copy = () => (
+  <IconPlaceholder
+    hugeicons="Copy01Icon"
+    lucide="CopyIcon"
+    tabler="IconCopy"
+    phosphor="CopyIcon"
+    remixicon="RiFileCopyLine"
+    aria-hidden
+  />
+)
+
+export const Pencil = () => (
+  <IconPlaceholder
+    hugeicons="PencilEdit02Icon"
+    lucide="PencilIcon"
+    tabler="IconPencil"
+    phosphor="PencilSimpleIcon"
+    remixicon="RiPencilLine"
+    aria-hidden
+  />
+)
+
+export const Share = () => (
+  <IconPlaceholder
+    hugeicons="Share08Icon"
+    lucide="Share2Icon"
+    tabler="IconShare"
+    phosphor="ShareNetworkIcon"
+    remixicon="RiShareLine"
+    aria-hidden
+  />
+)
+
+export const Trash = () => (
+  <IconPlaceholder
+    hugeicons="Delete02Icon"
+    lucide="Trash2Icon"
+    tabler="IconTrash"
+    phosphor="TrashIcon"
+    remixicon="RiDeleteBinLine"
+    aria-hidden
+  />
+)
+
+export const More = () => (
+  <IconPlaceholder
+    hugeicons="MoreHorizontalIcon"
+    lucide="EllipsisIcon"
+    tabler="IconDots"
+    phosphor="DotsThreeIcon"
+    remixicon="RiMoreLine"
+    aria-hidden
+  />
+)
+
+export const Moon = () => (
+  <IconPlaceholder
+    hugeicons="Moon02Icon"
+    lucide="MoonIcon"
+    tabler="IconMoon"
+    phosphor="MoonIcon"
+    remixicon="RiMoonLine"
+    aria-hidden
+  />
+)

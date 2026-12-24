@@ -341,6 +341,39 @@
       ]
     },
     {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A menu of actions or choices that opens from a button.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes menu-in": {
+          "from": { "opacity": "0", "scale": "var(--menu-scale)" }
+        },
+        "@keyframes menu-out": {
+          "to": { "opacity": "0", "scale": "var(--menu-scale)" }
+        }
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Looks like an input and opens a menu to pick one value from.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/select.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

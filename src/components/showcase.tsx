@@ -11,6 +11,8 @@ import { DialogShowcase } from "@/components/dialog-showcase"
 import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
+import { MenuShowcase } from "@/components/menu-showcase"
+import { SelectShowcase } from "@/components/select-showcase"
 import { SkeletonShowcase } from "@/components/skeleton-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
 import { TabsShowcase } from "@/components/tabs-showcase"
@@ -44,11 +46,13 @@ export function Showcase() {
         </header>
         <ButtonShowcase />
         <InputShowcase />
+        <SelectShowcase />
         <SwitchShowcase />
         <TabsShowcase />
         <CardShowcase />
         <ItemShowcase />
         <DialogShowcase />
+        <MenuShowcase />
         <BadgeShowcase />
         <AvatarShowcase />
         <SkeletonShowcase />

@@ -92,6 +92,32 @@ Use `AlertDialog` for a question that has to be answered. Tapping outside does n
 
 In the dark, windows use their own `surface-card` and `surface-accent` colors for the cards and fields inside them.
 
+## Menus
+
+`DropdownMenu` has the same parts as the one in shadcn. `DropdownMenuShortcut` holds a value or a shortcut at the end of a row, and `DropdownMenuDescription` a second line, in one span with its text:
+
+```tsx
+<DropdownMenuRadioItem value="fast">
+  <span>
+    Fast
+    <DropdownMenuDescription>About 5 seconds</DropdownMenuDescription>
+  </span>
+</DropdownMenuRadioItem>
+```
+
+A submenu opens beside its row. Where there is no room, as on a phone, it opens over the menu, below the row.
+
+`Select` is a field, so it goes in a `Field` like an input. The trigger repeats the chosen row. Put what only belongs in the list in `detail`, and use `Avatar` in size `xs`:
+
+```tsx
+<SelectItem value="gram" detail="1,204.50">
+  <Avatar size="xs" aria-hidden>
+    <AvatarFallback>G</AvatarFallback>
+  </Avatar>
+  Gram
+</SelectItem>
+```
+
 ## Badges
 
 `Badge` is a short status or label. Next to a title, use `size="sm"` and let the name shorten first:

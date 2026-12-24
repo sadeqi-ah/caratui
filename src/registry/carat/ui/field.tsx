@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const dimmed =
-  "group-has-[input:disabled,textarea:disabled,select:disabled]/field:opacity-40"
+  "group-has-[input:disabled,textarea:disabled,select:disabled,[data-slot=select-trigger]:disabled]/field:opacity-40"
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
