@@ -152,6 +152,36 @@ For a fingerprint, give `PasscodeBiometrics` another icon as its child and its o
 
 Hugeicons has no backspace icon, so there the delete key is an arrow.
 
+## Receiving
+
+`Receive` holds a `QRCode` and what belongs to it. `transferLink` makes the link inside the code, so the sender’s wallet opens with everything filled in:
+
+```tsx
+<Receive>
+  <QRCode
+    aria-label="QR code of your address"
+    value={address && transferLink({ address, amount, comment })}
+  >
+    <Avatar size="lg">
+      <AvatarFallback>G</AvatarFallback>
+    </Avatar>
+  </QRCode>
+  <CopyField label="Comment, required" copyLabel="Copy comment" value={comment} />
+  <Address address={address} />
+  <ReceiveNote>Only tokens on TON. Anything sent from another network is lost.</ReceiveNote>
+  <ReceiveActions>
+    <Button variant="secondary">Share</Button>
+    <CopyButton value={address}>Copy address</CopyButton>
+  </ReceiveActions>
+</Receive>
+```
+
+`QRCode` and `Address` show a placeholder until they have a value. The code stays dark on white in the dark theme, since many scanners cannot read a light one. What you put in the middle should be no larger than an `Avatar` in size `lg`, or the code may stop working. Scan your own codes before you publish them.
+
+The amount is a string such as `"12.5"`, as in `AmountInput`. For a token other than Gram, give `transferLink` its address as `jetton`, and its `decimals`: Tether has 6.
+
+`CopyButton` says “Copied” for a moment. `onCopied` gets `false` when the browser refused to copy.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.

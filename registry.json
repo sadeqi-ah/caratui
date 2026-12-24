@@ -242,6 +242,38 @@
       ]
     },
     {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "A round QR code with room for an avatar in the middle.",
+      "dependencies": ["uqr"],
+      "registryDependencies": ["utils", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/ui/qr-code.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a text and says so, with a label or as an icon.",
+      "registryDependencies": ["utils", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/ui/copy-button.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "receive",
+      "type": "registry:ui",
+      "title": "Receive",
+      "description": "The parts of a receive screen: the address, an amount to ask for and a comment.",
+      "registryDependencies": ["utils", "@carat/amount-input", "@carat/button", "@carat/copy-button", "@carat/input", "@carat/qr-code", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/ui/receive.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/transfer-link.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",

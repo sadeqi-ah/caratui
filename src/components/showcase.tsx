@@ -15,6 +15,7 @@ import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
 import { MenuShowcase } from "@/components/menu-showcase"
 import { PasscodeShowcase } from "@/components/passcode-showcase"
+import { ReceiveShowcase } from "@/components/receive-showcase"
 import { SelectShowcase } from "@/components/select-showcase"
 import { SkeletonShowcase } from "@/components/skeleton-showcase"
 import { SwitchShowcase } from "@/components/switch-showcase"
@@ -53,6 +54,7 @@ export function Showcase() {
         <AmountShowcase />
         <TokenListShowcase />
         <PasscodeShowcase />
+        <ReceiveShowcase />
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />
