@@ -1,14 +1,9 @@
+import { latinDigits } from "@/registry/carat/lib/digits"
+
 // Amounts are strings such as "1204.5", from the first key press to the form.
 // Tokens have up to 18 decimals, and a number would change the last ones.
 
 const separators = /[,،٫]/
-
-/** Persian and Arabic digits become Latin ones, one for one. */
-function latinDigits(text: string) {
-  return text
-    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
-}
 
 const digitsAndPoints = (text: string) => text.replace(/[^\d.]/g, "")
 

@@ -351,6 +351,139 @@ export const content: Record<string, Content> = {
       "Green and red say up and down. Write the change beside it too, since not everyone can tell them apart.",
     ],
   },
+  "code-input": {
+    examples: [
+      {
+        file: "code-input-persian",
+        title: "Right to left",
+        text: "Digits go from left to right in Persian too. formatCharacter only changes how they look.",
+      },
+    ],
+    notes: [
+      "It is one field, so a code can be pasted, and phones offer the one from a message.",
+      "Check the code in `onComplete`. After a wrong one, set `aria-invalid` and say so in a `FieldError`.",
+      "For a code that people know, use a `Passcode`, which hides it.",
+    ],
+  },
+  "number-input": {
+    examples: [
+      {
+        file: "number-input-list",
+        title: "In a list",
+        text: "With size sm. At the least number, its button is off.",
+      },
+    ],
+    notes: [
+      "The arrow keys do the same as the buttons, and Page Up and Page Down go ten steps.",
+      "A number past `max` can be typed, and goes back to it when people leave the field.",
+    ],
+  },
+  "password-input": {
+    height: 340,
+    notes: [
+      'Set `autoComplete="new-password"` where people choose one, so their password manager offers a strong one.',
+      "Do not block pasting. It is how people use long passwords.",
+    ],
+  },
+  "file-upload": {
+    height: 480,
+    examples: [
+      {
+        file: "file-upload-button",
+        title: "In a small place",
+        text: "A button that opens the files of the device.",
+      },
+    ],
+    notes: [
+      "It only gives you the files. Sending them is up to your app, which passes `progress` and `error` to each row.",
+      "`accept` and `maxSize` are checked for dropped files too, but check them again on your server.",
+    ],
+  },
+  "tag-input": {
+    height: 340,
+    examples: [
+      {
+        file: "tag-input-invalid",
+        title: "Tags that are not right",
+        text: "They stay in the field, so nobody has to type them again.",
+      },
+    ],
+    notes: [
+      "Backspace first picks the last tag, and removes it when it is pressed again.",
+      "A list that is pasted, with commas or lines, becomes several tags.",
+    ],
+  },
+  rating: {
+    examples: [
+      {
+        file: "rating-show",
+        title: "To show one",
+        text: "Rating also shows a part of a star. Write the number beside it.",
+      },
+    ],
+  },
+  "color-picker": {
+    height: 380,
+    examples: [{ file: "color-picker-popover", title: "In a popover" }],
+    notes: [
+      "The button that picks from the screen only shows in browsers that can do that, such as Chrome on a computer.",
+    ],
+  },
+  "button-group": {
+    examples: [
+      {
+        file: "button-group-split",
+        title: "One with more under it",
+        text: "The main action, and a menu for the others.",
+      },
+      { file: "button-group-value", title: "With a value between" },
+    ],
+    notes: [
+      "To pick one of several, use a `ToggleGroup` or `Tabs`.",
+      "Do not put more than one primary button in a group, except for a menu that belongs to it.",
+    ],
+  },
+  kbd: {
+    examples: [
+      {
+        file: "kbd-menu",
+        title: "In a menu",
+        text: "With size sm. The menu does not listen to the keys, so your app has to.",
+      },
+    ],
+  },
+  "hover-card": {
+    height: 300,
+    notes: [
+      "It does not open on touch screens, where the link just works. Everything on it should be on the page of the link too.",
+    ],
+  },
+  collapsible: {
+    height: 300,
+    notes: ["For a list of questions, use an `Accordion`."],
+  },
+  timeline: {
+    examples: [{ file: "timeline-persian", title: "Right to left" }],
+    notes: ["For the pages of a form, use `Steps`, which numbers them."],
+  },
+  tree: {
+    height: 340,
+    notes: [
+      "The arrow keys go through it and open folders. Typing the start of a name goes to it.",
+    ],
+  },
+  resizable: {
+    notes: [
+      "It needs a width, and a height when it is vertical. For three panels, put a `Resizable` in a panel.",
+      "On phones there is no room for two panels, so show one of them.",
+    ],
+  },
+  sheet: {
+    notes: [
+      "For a short question, use a `Dialog`. A sheet is for details beside the page they belong to.",
+      'It is at the end of the page: right in English, left in Persian. `side="start"` changes that.',
+    ],
+  },
   "side-cards": {
     onPage: true,
     screen: true,

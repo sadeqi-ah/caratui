@@ -4,9 +4,11 @@ import {
   ContextMenuPicture,
   DatePickerPicture,
   DialogPicture,
+  HoverCardPicture,
   MenuPicture,
   PopoverPicture,
   SelectPicture,
+  SheetPicture,
   ToastPicture,
   TooltipPicture,
 } from "@/components/site/open-pictures"
@@ -18,8 +20,10 @@ const pictures: Record<string, React.FC> = {
   "date-picker": DatePickerPicture,
   dialog: DialogPicture,
   "dropdown-menu": MenuPicture,
+  "hover-card": HoverCardPicture,
   popover: PopoverPicture,
   select: SelectPicture,
+  sheet: SheetPicture,
   sonner: ToastPicture,
   tooltip: TooltipPicture,
 }

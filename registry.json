@@ -250,7 +250,8 @@
       "registryDependencies": ["utils", "@carat/button"],
       "files": [
         { "path": "src/registry/carat/components/amount-input.tsx", "type": "registry:component" },
-        { "path": "src/registry/carat/lib/amount.ts", "type": "registry:lib" }
+        { "path": "src/registry/carat/lib/amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -1131,6 +1132,177 @@
       "registryDependencies": ["utils", "@carat/curve"],
       "files": [
         { "path": "src/registry/carat/ui/sparkline.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "For a code from a message or an app, one box for each digit.",
+      "registryDependencies": ["utils", "@carat/input"],
+      "css": {
+        "@keyframes code-caret": {
+          "50%": { "opacity": "0" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/code-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "A small number, with a button for less and one for more.",
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/number-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "Shows or hides a password, and says how strong it is.",
+      "registryDependencies": ["utils", "@carat/input-group"],
+      "files": [
+        { "path": "src/registry/carat/ui/password-input.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Takes files that are dropped, pasted or chosen, and lists them.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/input", "@carat/progress"],
+      "files": [
+        { "path": "src/registry/carat/ui/file-upload.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Several short words in one field, with suggestions.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/command", "@carat/dropdown-menu", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/tag-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/search.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars, to give and to show.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/rating.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Picks any color, by eye or as a hex.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/input-group"],
+      "files": [
+        { "path": "src/registry/carat/ui/color-picker.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons that belong together, side by side.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/button-group.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keys of the keyboard, beside what they do.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/kbd.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "More about a link, before people open it.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu", "@carat/popover"],
+      "files": [
+        { "path": "src/registry/carat/ui/hover-card.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Hides what few people need behind a line of text.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes collapsible-open": {
+          "from": { "height": "0" },
+          "to": { "height": "var(--radix-collapsible-content-height)" }
+        },
+        "@keyframes collapsible-close": {
+          "from": { "height": "var(--radix-collapsible-content-height)" },
+          "to": { "height": "0" }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/collapsible.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "What happened, and what comes next, joined by a line.",
+      "registryDependencies": ["utils", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/timeline.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Folders in folders, also with the keyboard.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/tree.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Two panels that people can make wider.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/resizable.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A window at the side of the page, and at the bottom of a phone.",
+      "registryDependencies": ["utils", "@carat/dialog"],
+      "files": [
+        { "path": "src/registry/carat/ui/sheet.tsx", "type": "registry:ui" }
       ]
     },
     {

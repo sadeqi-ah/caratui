@@ -14,19 +14,24 @@ import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon"
 import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon"
 import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon"
 import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon"
+import ColorPickerIcon from "@hugeicons/core-free-icons/ColorPickerIcon"
 import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon"
 import CreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon"
 import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon"
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon"
 import Download04Icon from "@hugeicons/core-free-icons/Download04Icon"
 import FaceIdIcon from "@hugeicons/core-free-icons/FaceIdIcon"
+import File02Icon from "@hugeicons/core-free-icons/File02Icon"
 import FilterHorizontalIcon from "@hugeicons/core-free-icons/FilterHorizontalIcon"
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon"
 import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon"
+import Image02Icon from "@hugeicons/core-free-icons/Image02Icon"
 import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon"
 import LayoutThreeColumnIcon from "@hugeicons/core-free-icons/LayoutThreeColumnIcon"
 import Loading03Icon from "@hugeicons/core-free-icons/Loading03Icon"
 import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon"
 import Menu01Icon from "@hugeicons/core-free-icons/Menu01Icon"
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon"
 import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon"
 import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon"
 import Notification03Icon from "@hugeicons/core-free-icons/Notification03Icon"
@@ -34,6 +39,7 @@ import PackageIcon from "@hugeicons/core-free-icons/PackageIcon"
 import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon"
 import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon"
 import QrCodeIcon from "@hugeicons/core-free-icons/QrCodeIcon"
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon"
 import Search01Icon from "@hugeicons/core-free-icons/Search01Icon"
 import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon"
 import Share08Icon from "@hugeicons/core-free-icons/Share08Icon"
@@ -41,6 +47,7 @@ import SidebarLeftIcon from "@hugeicons/core-free-icons/SidebarLeftIcon"
 import SquareLock02Icon from "@hugeicons/core-free-icons/SquareLock02Icon"
 import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon"
 import UnfoldMoreIcon from "@hugeicons/core-free-icons/UnfoldMoreIcon"
+import Upload04Icon from "@hugeicons/core-free-icons/Upload04Icon"
 import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon"
 import ViewIcon from "@hugeicons/core-free-icons/ViewIcon"
 import ViewOffSlashIcon from "@hugeicons/core-free-icons/ViewOffSlashIcon"
@@ -59,6 +66,13 @@ export type IconLibraryName = keyof typeof iconLibraries
 
 /** Every icon this site renders. Add new ones here and to all four in other-icons. */
 export const hugeicons = {
+  Upload04Icon,
+  RefreshIcon,
+  MinusSignIcon,
+  Image02Icon,
+  Folder01Icon,
+  File02Icon,
+  ColorPickerIcon,
   Clock01Icon,
   CreditCardIcon,
   QrCodeIcon,

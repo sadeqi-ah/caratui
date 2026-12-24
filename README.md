@@ -422,7 +422,7 @@ All links take `asChild` for the link of your router.
 </Steps>
 ```
 
-A step can also be `current`, when it waits for the person, or `failed`.
+A step can also be `current`, when it waits for the person, or `failed`. For a history without numbers, joined by a line, use a `Timeline`.
 
 ## Lists
 
@@ -580,6 +580,22 @@ Use `AlertDialog` for a question that has to be answered. Tapping outside does n
 ```
 
 In the dark, windows use their own `surface-card` and `surface-accent` colors for the cards and fields inside them.
+
+## More fields
+
+`CodeInput` is one field that looks like several boxes, so codes can be pasted and filled in from a message. `NumberInput` is for small numbers, `PasswordInput` shows and hides what is typed, `TagInput` takes several short words, and `ColorPicker` gives a hex:
+
+```tsx
+<CodeInput aria-label="Code" onComplete={check} />
+<NumberInput aria-label="Guests" defaultValue={2} min={1} max={12} />
+<TagInput aria-label="Topics" suggestions={topics} />
+```
+
+`FileUpload` takes files that are dropped, pasted or chosen, and gives them to your app. Show each of them in a `FileUploadItem`, with its `progress` and its `error`.
+
+## Side sheets
+
+`Sheet` has the parts of a `Dialog`. On a wide screen it stands at the end of the page, and on a phone it comes from the bottom.
 
 ## Menus
 

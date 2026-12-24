@@ -12,6 +12,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
 } from "@/registry/carat/ui/alert-dialog"
+import { Avatar, AvatarFallback } from "@/registry/carat/ui/avatar"
 import { Button } from "@/registry/carat/ui/button"
 import { Calendar } from "@/registry/carat/ui/calendar"
 import { Combobox } from "@/registry/carat/ui/combobox"
@@ -232,6 +233,53 @@ export function PopoverPicture() {
         </PopoverHeader>
       </div>
     </>
+  )
+}
+
+export function HoverCardPicture() {
+  return (
+    <>
+      <p className="font-bold text-link underline underline-offset-2">
+        Nova Shop
+      </p>
+      <div
+        className={cn(
+          menuWindowClasses,
+          popoverColors,
+          "flex w-70 items-center gap-3 p-4"
+        )}
+      >
+        <Avatar>
+          <AvatarFallback>N</AvatarFallback>
+        </Avatar>
+        <div className="min-w-0 flex-1">
+          <p className="text-base/5 font-semibold">Nova Shop</p>
+          <p className="text-[13px]/[18px] font-medium text-muted-foreground">
+            since 2024
+          </p>
+        </div>
+        <Button size="sm" variant="soft">
+          Follow
+        </Button>
+      </div>
+    </>
+  )
+}
+
+export function SheetPicture() {
+  return (
+    <div className="flex h-52 w-full justify-end rounded-[24px] bg-accent p-2">
+      <div className="flex w-44 flex-col rounded-[20px] bg-popover p-4 text-popover-foreground shadow-[0_8px_32px_rgb(0_0_0/0.08)]">
+        <p className="text-[13px]/[18px] font-bold">Payment</p>
+        <p className="mt-3 text-xl/6 font-extrabold">540 USDT</p>
+        <p className="text-xs/4 font-medium text-muted-foreground">
+          Received on 12 December
+        </p>
+        <Button size="sm" className="mt-auto">
+          Send receipt
+        </Button>
+      </div>
+    </div>
   )
 }
 

@@ -121,6 +121,8 @@ type DialogContentProps = React.ComponentProps<
   /** Shows the handle on phones and lets people drag the sheet down to close. */
   showGrabber?: boolean
   closeLabel?: string
+  /** Of the layer behind the window, which also gives it its place. */
+  overlayClassName?: string
   /** Where to render. The end of the body by default. */
   container?: React.ComponentProps<typeof DialogPrimitive.Portal>["container"]
 }
@@ -131,6 +133,7 @@ function DialogContent({
   showCloseButton = true,
   showGrabber = true,
   closeLabel = "Close",
+  overlayClassName,
   container,
   onInteractOutside,
   onOpenAutoFocus,
@@ -141,7 +144,7 @@ function DialogContent({
 
   return (
     <DialogPortal container={container}>
-      <DialogOverlay>
+      <DialogOverlay className={overlayClassName}>
         <DialogPrimitive.Content
           data-slot="dialog-content"
           className={cn(
