@@ -27,7 +27,7 @@ New icons need a name for all five libraries, and an entry in `src/lib/icon-libr
 
 ## Fields
 
-Inputs have no outline at rest, so their fill changes with the surface behind them. Inside a shadcn card, dialog, sheet, drawer or popover this happens on its own. Mark any other raised surface yourself:
+Inputs have no outline at rest, so their fill changes with the surface behind them. Inside a card or popover this happens on its own. Dialogs and sheets count as pages. Mark any other raised surface yourself:
 
 ```tsx
 <div data-surface="card">
@@ -57,3 +57,37 @@ Put `Item` rows in an `ItemGroup`. Lines between rows are drawn for you and star
 ```
 
 A second `ItemContent` becomes the trailing amount. Inside a `Card`, place the group next to `CardHeader` and it goes edge to edge.
+
+## Dialogs
+
+`Dialog` is centered on wide screens and becomes a bottom sheet below 640px. Put long content in `DialogBody`, which scrolls between the header and the footer:
+
+```tsx
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Send</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Confirm transfer</DialogTitle>
+    </DialogHeader>
+    <DialogBody>…</DialogBody>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="secondary">Cancel</Button>
+      </DialogClose>
+      <Button>Send</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+The sheet closes when its handle or header is dragged down. Set `showGrabber={false}` to turn this off. In a Telegram mini app, call `Telegram.WebApp.disableVerticalSwipes()`, or Telegram minimizes the app on the same gesture.
+
+Use `AlertDialog` for a question that has to be answered. Tapping outside does not close it. It focuses `AlertDialogCancel` first, so use that for a single answer too:
+
+```tsx
+<AlertDialogCancel variant="default">OK</AlertDialogCancel>
+```
+
+In the dark, windows use their own `surface-card` and `surface-accent` colors for the cards and fields inside them.

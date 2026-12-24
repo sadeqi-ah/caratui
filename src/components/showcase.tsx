@@ -5,6 +5,7 @@ import * as React from "react"
 import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
 import { ButtonShowcase } from "@/components/button-showcase"
 import { CardShowcase } from "@/components/card-showcase"
+import { DialogShowcase } from "@/components/dialog-showcase"
 import { IconLibraryProvider } from "@/components/icon-placeholder"
 import { InputShowcase } from "@/components/input-showcase"
 import { ItemShowcase } from "@/components/item-showcase"
@@ -43,6 +44,7 @@ export function Showcase() {
         <TabsShowcase />
         <CardShowcase />
         <ItemShowcase />
+        <DialogShowcase />
       </main>
     </IconLibraryProvider>
   )

@@ -103,7 +103,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 px-(--card-space) *:data-[slot=button]:w-full *:data-[slot=button]:min-w-0 *:data-[slot=button]:shrink",
+        "flex items-center gap-2 px-(--card-space) [&>:is(button,a)]:w-full [&>:is(button,a)]:min-w-0 [&>:is(button,a)]:shrink",
         className
       )}
       {...props}

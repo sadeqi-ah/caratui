@@ -3,10 +3,11 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 // Fields have no outline at rest, so the fill has to differ from what is behind
-// them. Mark other raised surfaces with data-surface="card". Themes without the
-// field colors use muted everywhere, since their page and card often match.
+// them. Mark other raised surfaces with data-surface="card". Dialogs and sheets
+// count as pages. Themes without the field colors use muted everywhere, since
+// their page and card often match.
 const inputFill =
-  "bg-[var(--field-page,var(--muted))] in-[[data-surface=card],[data-slot=card],[data-slot=dialog-content],[data-slot=alert-dialog-content],[data-slot=sheet-content],[data-slot=drawer-content],[data-slot=popover-content]]:bg-[var(--field,var(--muted))]"
+  "bg-[var(--field-page,var(--muted))] in-[[data-surface=card],[data-slot=card],[data-slot=popover-content]]:bg-[var(--field,var(--muted))]"
 
 // 16px text keeps iOS from zooming in on focus. The focus and error lines are
 // inset, so the size never changes.

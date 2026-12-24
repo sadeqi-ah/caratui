@@ -1,5 +1,5 @@
-// Writes src/app/theme.css from the theme item in registry.json, so the site
-// and the published theme always use the same colors.
+// Writes src/app/theme.css from registry.json, so the site and the published
+// items always use the same colors and keyframes.
 import { readFile, writeFile } from "node:fs/promises"
 
 const { items } = JSON.parse(await readFile("registry.json", "utf8"))
@@ -9,6 +9,16 @@ const block = (selector, vars) =>
   `${selector} {\n${Object.entries(vars)
     .map(([name, value]) => `  --${name}: ${value};`)
     .join("\n")}\n}\n`
+
+// Items may bring their own rules, such as keyframes.
+const rules = (css, indent = "") =>
+  Object.entries(css)
+    .map(([name, value]) =>
+      typeof value === "string"
+        ? `${indent}${name}: ${value};\n`
+        : `${indent}${name} {\n${rules(value, `${indent}  `)}${indent}}\n`
+    )
+    .join("")
 
 const mapped = Object.fromEntries(
   Object.keys(light).map((name) => [`color-${name}`, `var(--${name})`])
@@ -21,5 +31,6 @@ await writeFile(
     block(":root,\n.light", light),
     block(".dark", dark),
     block("@theme inline", mapped),
+    ...items.map((item) => rules(item.css ?? {})).filter(Boolean),
   ].join("\n")
 )

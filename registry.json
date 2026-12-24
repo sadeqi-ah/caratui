@@ -13,6 +13,8 @@
           "background": "#F3F4F5",
           "foreground": "#2C333E",
           "surface": "#F3F4F5",
+          "surface-card": "#FFFFFF",
+          "surface-accent": "#E9EAEC",
           "card": "#FFFFFF",
           "card-foreground": "#2C333E",
           "popover": "#FFFFFF",
@@ -54,7 +56,9 @@
         "dark": {
           "background": "#000000",
           "foreground": "#F6F7F8",
-          "surface": "#0E0E0F",
+          "surface": "#1C1C1E",
+          "surface-card": "#2C2C2E",
+          "surface-accent": "#3A3B3D",
           "card": "#1C1C1E",
           "card-foreground": "#F6F7F8",
           "popover": "#222224",
@@ -260,6 +264,74 @@
       "files": [
         {
           "path": "src/registry/carat/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A centered dialog that becomes a bottom sheet on phones, with drag to close.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@carat/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes window-in": {
+          "from": {
+            "opacity": "var(--window-opacity)",
+            "translate": "var(--window-from)"
+          }
+        },
+        "@keyframes window-out": {
+          "to": {
+            "opacity": "var(--window-opacity)",
+            "translate": "var(--window-to)"
+          }
+        },
+        "@keyframes window-fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes window-fade-out": {
+          "to": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes window-wait": {
+          "to": {
+            "visibility": "visible"
+          }
+        }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A short question or message that has to be answered.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/dialog"
+      ],
+      "files": [
+        {
+          "path": "src/registry/carat/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ]
