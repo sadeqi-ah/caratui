@@ -175,8 +175,11 @@ function TokenSwap({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="token-swap"
       className={cn(
-        "relative flex w-full min-w-0 flex-col gap-1",
-        "has-data-[slot=token-swap-button]:[&>[data-slot=token-amount]]:mask-[radial-gradient(circle_at_50%_var(--cut-y),transparent_19.5px,black_20px)]",
+        // Equally high, so the button stays in the middle when a note wraps.
+        "relative grid w-full min-w-0 auto-rows-fr grid-cols-1 gap-1",
+        // A note above the button ends before it.
+        "has-data-[slot=token-swap-button]:[&>[data-slot=token-amount]:first-child_:is([data-slot=token-amount-note],[data-slot=token-amount-error])]:max-w-[calc(50%-1.75rem)]",
+        "has-data-[slot=token-swap-button]:[&>[data-slot=token-amount]]:mask-[radial-gradient(circle_at_50%_var(--cut-y),transparent_23.5px,black_24px)]",
         "[&>[data-slot=token-amount]]:[--cut-y:-2px] [&>[data-slot=token-amount]:first-child]:[--cut-y:calc(100%+2px)]",
         className
       )}
@@ -185,18 +188,28 @@ function TokenSwap({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** Switches the two sides. Needs an aria-label. */
+/** Switches the two sides, and turns by half each time. Needs an aria-label. */
 function TokenSwapButton({
   className,
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
+  const [turns, setTurns] = React.useState(0)
+
   return (
     <Button
       type="button"
       data-slot="token-swap-button"
-      variant="secondary"
+      variant="soft"
       size="icon-sm"
-      className={cn("absolute top-1/2 left-1/2 -translate-1/2", className)}
+      className={cn(
+        "absolute top-1/2 left-1/2 size-10 -translate-1/2 [&_svg]:size-5",
+        className
+      )}
+      onClick={(event) => {
+        onClick?.(event)
+        setTurns(turns + 1)
+      }}
       {...props}
     >
       <IconPlaceholder
@@ -206,6 +219,8 @@ function TokenSwapButton({
         phosphor="ArrowsDownUpIcon"
         remixicon="RiArrowUpDownLine"
         aria-hidden
+        className="transition-[rotate] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none"
+        style={{ rotate: `${turns * 180}deg` }}
       />
     </Button>
   )

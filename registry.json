@@ -294,6 +294,69 @@
       ]
     },
     {
+      "name": "amount-visibility",
+      "type": "registry:component",
+      "title": "Amount visibility",
+      "description": "Hides every amount inside at once, for when someone can see the screen.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/components/amount-visibility.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "balance",
+      "type": "registry:component",
+      "title": "Balance",
+      "description": "What the whole wallet is worth, how it changed, and a button that hides it.",
+      "registryDependencies": ["utils", "@carat/amount-visibility", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/components/balance.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "wallet-actions",
+      "type": "registry:component",
+      "title": "Wallet actions",
+      "description": "A row of large buttons, such as send, receive and buy.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/components/wallet-actions.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "assets",
+      "type": "registry:component",
+      "title": "Assets",
+      "description": "The tokens someone has, with their price, amount and value.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/amount-visibility", "@carat/row-highlight", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/components/assets.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "recipient",
+      "type": "registry:component",
+      "title": "Recipient",
+      "description": "A field for an address or a name, and the people someone sent to before.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/button", "@carat/input", "@carat/input-group", "@carat/row-highlight", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/components/recipient.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "quote",
+      "type": "registry:component",
+      "title": "Quote",
+      "description": "The rate of a swap, with its costs folded below.",
+      "registryDependencies": ["utils", "@carat/badge", "@carat/skeleton", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/components/quote.tsx", "type": "registry:component" }
+      ]
+    },
+    {
       "name": "transaction-history",
       "type": "registry:block",
       "title": "Transaction history",
@@ -960,6 +1023,39 @@
       "registryDependencies": ["utils", "@carat/blob-indicator", "@carat/button"],
       "files": [
         { "path": "src/registry/carat/ui/pagination.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "send",
+      "type": "registry:block",
+      "title": "Send",
+      "description": "Four steps to send tokens, as a page or a dialog: who, how much, check, and how it goes.",
+      "categories": ["wallet"],
+      "registryDependencies": ["utils", "@carat/address", "@carat/alert", "@carat/amount-input", "@carat/avatar", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/input", "@carat/page-header", "@carat/recipient", "@carat/steps", "@carat/token-amount", "@carat/transactions"],
+      "files": [
+        { "path": "src/registry/carat/blocks/send/components/send.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "swap",
+      "type": "registry:block",
+      "title": "Swap",
+      "description": "Swaps one token for another, with a warning for bad rates and settings for slippage.",
+      "categories": ["wallet"],
+      "registryDependencies": ["utils", "@carat/alert", "@carat/amount-input", "@carat/avatar", "@carat/button", "@carat/dialog", "@carat/dropdown-menu", "@carat/input-group", "@carat/page-header", "@carat/quote", "@carat/skeleton", "@carat/toggle-group", "@carat/token-amount"],
+      "files": [
+        { "path": "src/registry/carat/blocks/swap/components/swap.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "wallet-home",
+      "type": "registry:block",
+      "title": "Wallet home",
+      "description": "The first page of a wallet, with a bottom bar on phones and a sidebar on wide screens.",
+      "categories": ["wallet"],
+      "registryDependencies": ["@carat/amount-visibility", "@carat/assets", "@carat/avatar", "@carat/balance", "@carat/bottom-bar", "@carat/button", "@carat/card", "@carat/empty", "@carat/page-header", "@carat/send", "@carat/sidebar", "@carat/transactions", "@carat/wallet-actions"],
+      "files": [
+        { "path": "src/registry/carat/blocks/wallet-home/components/wallet-home.tsx", "type": "registry:component" }
       ]
     }
   ]

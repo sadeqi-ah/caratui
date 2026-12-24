@@ -30,6 +30,7 @@ import { TabsShowcase } from "@/components/tabs-showcase"
 import { ToastShowcase } from "@/components/toast-showcase"
 import { TokenListShowcase } from "@/components/token-list-showcase"
 import { TransactionsShowcase } from "@/components/transactions-showcase"
+import { WalletShowcase } from "@/components/wallet-showcase"
 import { Button } from "@/registry/carat/ui/button"
 
 export function Showcase() {
@@ -83,6 +84,7 @@ export function Showcase() {
         <NavigationShowcase />
         <SiteShowcase />
         <DashboardShowcase />
+        <WalletShowcase />
       </main>
     </IconLibraryProvider>
   )

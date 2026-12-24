@@ -39,6 +39,11 @@ import {
   PackageIcon,
   UnfoldMoreIcon,
   UserMultiple02Icon,
+  Clock01Icon,
+  CreditCardIcon,
+  QrCodeIcon,
+  ViewIcon,
+  ViewOffSlashIcon,
 } from "@hugeicons/core-free-icons"
 import {
   ArrowDownIcon as PhosphorArrowDown,
@@ -81,6 +86,11 @@ import {
   SignOutIcon,
   SquaresFourIcon,
   UsersIcon as PhosphorUsers,
+  ClockIcon as PhosphorClock,
+  CreditCardIcon as PhosphorCreditCard,
+  EyeIcon as PhosphorEye,
+  EyeSlashIcon,
+  QrCodeIcon as PhosphorQrCode,
 } from "@phosphor-icons/react"
 import {
   RiAddLine,
@@ -123,6 +133,11 @@ import {
   RiLayoutColumnLine,
   RiLogoutBoxRLine,
   RiTeamLine,
+  RiBankCardLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiQrCodeLine,
+  RiTimeLine,
 } from "@remixicon/react"
 import {
   IconAlertCircle,
@@ -165,6 +180,11 @@ import {
   IconPackage,
   IconSelector,
   IconUsers,
+  IconClock,
+  IconCreditCard,
+  IconEye,
+  IconEyeOff,
+  IconQrcode,
 } from "@tabler/icons-react"
 import {
   ArrowDownIcon,
@@ -207,6 +227,11 @@ import {
   LogOutIcon,
   PackageIcon as LucidePackage,
   UsersIcon,
+  ClockIcon,
+  EyeIcon,
+  EyeOffIcon,
+  QrCodeIcon as LucideQrCode,
+  CreditCardIcon as LucideCreditCard,
 } from "lucide-react"
 
 /** Shown in this order. The first one is the recommended default. */
@@ -222,6 +247,11 @@ export type IconLibraryName = keyof typeof iconLibraries
 
 /** Every icon this site renders, by library. Add new ones to all five. */
 export const hugeicons = {
+  Clock01Icon,
+  CreditCardIcon,
+  QrCodeIcon,
+  ViewIcon,
+  ViewOffSlashIcon,
   DashboardSquare01Icon,
   Download04Icon,
   FilterHorizontalIcon,
@@ -266,6 +296,11 @@ export const hugeicons = {
 
 export const componentIcons = {
   lucide: {
+    ClockIcon,
+    EyeIcon,
+    EyeOffIcon,
+    QrCodeIcon: LucideQrCode,
+    CreditCardIcon: LucideCreditCard,
     ChevronsUpDownIcon,
     Columns3Icon,
     DownloadIcon,
@@ -308,6 +343,11 @@ export const componentIcons = {
     XIcon,
   },
   tabler: {
+    IconClock,
+    IconCreditCard,
+    IconEye,
+    IconEyeOff,
+    IconQrcode,
     IconColumns3,
     IconDownload,
     IconFilter2,
@@ -350,6 +390,11 @@ export const componentIcons = {
     IconX,
   },
   phosphor: {
+    ClockIcon: PhosphorClock,
+    CreditCardIcon: PhosphorCreditCard,
+    EyeIcon: PhosphorEye,
+    EyeSlashIcon,
+    QrCodeIcon: PhosphorQrCode,
     CaretUpDownIcon,
     ColumnsIcon,
     DownloadSimpleIcon,
@@ -392,6 +437,11 @@ export const componentIcons = {
     XIcon: PhosphorX,
   },
   remixicon: {
+    RiBankCardLine,
+    RiEyeLine,
+    RiEyeOffLine,
+    RiQrCodeLine,
+    RiTimeLine,
     RiBox3Line,
     RiDashboardLine,
     RiDownloadLine,

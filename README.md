@@ -275,6 +275,22 @@ Scammers send tiny amounts from an address that looks like one you know, and hop
 
 Put the details in a dialog: `TransactionSummary`, a `TransactionReason` if it failed, the whole `Address`, and `TransactionDetails`. Give a `TransactionDetail` the full ID in `copy`, and show a short one.
 
+## Wallets
+
+Three blocks make the main pages of a wallet: `wallet-home`, `send` and `swap`. Each has sample data at the top of its file, under “Your data goes here”. Replace it, together with the timers that stand for the network.
+
+`SendPage` is a page of its own for phones, and `SendDialog` shows the same steps in a window, for websites. Both take a `defaultValue`, so a link or a scanned code can fill them in. `Swap` is one page. Set `wide` on a website, where the costs are always open.
+
+`AmountVisibility` hides all amounts inside it at once. A `Balance` has the button for it. Put `PrivateAmount` around amounts of your own. While hidden they are not in the page at all, so nothing leaks to a screen reader or a screenshot. Prices stay, since they say nothing about the person.
+
+Three things in these pages keep people from losing money, so think twice before you remove them:
+
+- The whole address is shown before anything is sent. A short one can be faked.
+- An exchange needs a comment, or the money ends up with nobody. Your app has to know which addresses are exchanges.
+- A rate that costs more than 5% opens the costs, says what is lost in dollars, and turns the button red.
+
+The examples count with JavaScript numbers, to stay short. Use a decimal library for real amounts.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.
