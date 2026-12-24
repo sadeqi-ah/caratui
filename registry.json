@@ -52,6 +52,7 @@
           "warning-soft": "#F0E4B8",
           "info": "#00669A",
           "info-soft": "#CFE5F1",
+          "skeleton": "rgb(44 51 62 / 12%)",
           "overlay": "rgb(0 0 0 / 32%)"
         },
         "dark": {
@@ -97,6 +98,7 @@
           "warning-soft": "#2F2E2A",
           "info": "#58AFFF",
           "info-soft": "#1B2D3B",
+          "skeleton": "rgb(246 247 248 / 12%)",
           "overlay": "rgb(0 0 0 / 64%)"
         }
       }
@@ -336,6 +338,27 @@
           "path": "src/registry/carat/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person, a token or an app, with an optional badge, and groups.",
+      "dependencies": ["class-variance-authority", "radix-ui"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/avatar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Holds the place of content while it loads.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/skeleton.tsx", "type": "registry:ui" }
       ]
     },
     {

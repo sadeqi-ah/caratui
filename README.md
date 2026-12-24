@@ -105,6 +105,34 @@ In the dark, windows use their own `surface-card` and `surface-accent` colors fo
 
 `BadgeCount` and `BadgeDot` mark new things. Say the same in the label of the button they sit on, since a dot is not read out.
 
+## Avatars
+
+`Avatar` shows a picture, and the fallback until it loads or when there is none. In a row the name is already there, so hide the avatar from screen readers:
+
+```tsx
+<ItemMedia aria-hidden>
+  <Avatar>
+    <AvatarImage src={token.logo} alt="" />
+    <AvatarFallback>{token.name[0]}</AvatarFallback>
+    <AvatarBadge className="bg-foreground text-background">T</AvatarBadge>
+  </Avatar>
+</ItemMedia>
+```
+
+An empty `AvatarBadge` is a dot. If it says something the page does not, name it with `role="img"` and `aria-label="Online"`. Inside an `AvatarGroup`, set the size on the group, and leave out the badges, since the avatars are already cut out around each other.
+
+## Loading
+
+`Skeleton` takes the size of what it stands for. With `variant="text"` it takes its height from the text around it, so put it inside the same parts as the real text and nothing moves when that arrives:
+
+```tsx
+<ItemTitle>
+  {token ? token.name : <Skeleton variant="text" className="w-24" />}
+</ItemTitle>
+```
+
+It is hidden from screen readers. Set `aria-busy` on the part of the page that is loading.
+
 ## Toasts
 
 Put `Toaster` once in your layout, inside the element that has your `.dark` class. Then call `toast` from Sonner anywhere:
