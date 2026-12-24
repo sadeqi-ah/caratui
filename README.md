@@ -33,7 +33,7 @@ pnpm add @hugeicons/react @hugeicons/core-free-icons
 
 Other values, such as the older `radix`, are not supported and leave the placeholder in your code.
 
-New icons need a name for all five libraries, and an entry in `src/lib/icon-libraries.ts` so this site can show them.
+New icons need a name for all five libraries, and entries in `src/lib/icon-libraries.ts` and `src/lib/other-icons.ts` so this site can show them.
 
 ## Fields
 

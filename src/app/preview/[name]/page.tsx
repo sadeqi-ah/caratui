@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { Example } from "@/components/site/example"
 import { PreviewRoot } from "@/components/site/preview-root"
 import { pages } from "@/docs/pages"
 import { cn } from "@/lib/utils"
@@ -22,12 +23,11 @@ export default async function PreviewPage({
   const page = pages.find((page) => page.name === name)
   if (!page) notFound()
   const { onPage, bare } = page.content
-  const { default: Example } = await import(`@/examples/${name}`)
 
   return (
     <PreviewRoot>
       {bare ? (
-        <Example />
+        <Example name={name} />
       ) : (
         <main
           data-surface={onPage ? undefined : "card"}
@@ -36,7 +36,7 @@ export default async function PreviewPage({
             onPage ? "bg-background" : "bg-card"
           )}
         >
-          <Example />
+          <Example name={name} />
         </main>
       )}
     </PreviewRoot>

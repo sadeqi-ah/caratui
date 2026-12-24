@@ -3,7 +3,10 @@
 import { ScaledFrame } from "@/components/site/scaled-frame"
 import { useDarkTheme } from "@/lib/theme"
 
-/** The running page as a picture, in the theme of the site. */
+// Its window only opens once its code runs. The others are whole without it.
+const running = ["wallet-requests"]
+
+/** The page as a picture, in the theme of the site. */
 export function BlockPicture({
   name,
   width = 1280,
@@ -24,6 +27,7 @@ export function BlockPicture({
       width={width}
       height={height}
       decorative
+      running={running.includes(name)}
       loading="lazy"
       className={className}
     />

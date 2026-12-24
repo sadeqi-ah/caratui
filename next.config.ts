@@ -1,9 +1,13 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Without this, every page gets all icons of these packages in development.
+    // Lucide and Tabler are on the list of Next.js itself.
+    optimizePackageImports: ["@phosphor-icons/react", "@remixicon/react"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +16,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

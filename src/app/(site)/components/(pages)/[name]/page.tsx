@@ -6,6 +6,7 @@ import { Chevron } from "@/components/example-icons"
 import { CodeBlock, Prose } from "@/components/site/code-block"
 import { Contents, ContentsMenu } from "@/components/site/contents"
 import { DocsSection, PageCard } from "@/components/site/docs-section"
+import { Example } from "@/components/site/example"
 import { InstallCommand } from "@/components/site/install-command"
 import { BlockPreview, Preview } from "@/components/site/preview"
 import { PropsTable } from "@/components/site/props-table"
@@ -41,18 +42,12 @@ export default async function ComponentPage({
   const next = components[index + 1]
   const { content } = page
   const source = getExampleSource(name)
-  const examples = await Promise.all(
-    (content.examples ?? []).map(async ({ file, title, text }) => {
-      const { default: Example } = await import(`@/examples/${file}`)
-      return {
-        id: file,
-        title,
-        text,
-        code: getExampleSource(file),
-        element: <Example />,
-      }
-    })
-  )
+  const examples = (content.examples ?? []).map(({ file, title, text }) => ({
+    id: file,
+    title,
+    text,
+    code: getExampleSource(file),
+  }))
 
   const sections = [
     { id: "install", title: "Install" },
@@ -123,13 +118,13 @@ export default async function ComponentPage({
         <DocsSection id="use" title="Use">
           <CodeBlock className="[&_pre]:max-h-140">{source}</CodeBlock>
         </DocsSection>
-        {examples.map(({ id, title, text, code, element }) => (
+        {examples.map(({ id, title, text, code }) => (
           <DocsSection key={id} id={id} title={title} text={text}>
             <div
               data-surface="card"
               className="flex min-w-0 justify-center rounded-3xl bg-card px-4 py-10 sm:px-6"
             >
-              {element}
+              <Example name={id} />
             </div>
             <CodeBlock className="[&_pre]:max-h-140">{code}</CodeBlock>
           </DocsSection>

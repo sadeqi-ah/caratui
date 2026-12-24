@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { whenNear } from "@/lib/still"
 import { applySiteTheme } from "@/lib/theme-color"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +16,7 @@ export function PreviewFrame({
   dark,
   rtl = false,
   decorative = false,
+  running = false,
   className,
   ...props
 }: Omit<React.ComponentProps<"iframe">, "ref" | "src" | "name"> & {
@@ -22,25 +24,39 @@ export function PreviewFrame({
   title: string
   dark: boolean
   rtl?: boolean
-  /** Only to look at: it cannot be pressed, and screen readers skip it. */
+  /**
+   * Only to look at: it cannot be pressed, and screen readers skip it. It shows
+   * the page as it was built and runs none of its code, so it costs little.
+   */
   decorative?: boolean
+  /** Runs its code even if it is decorative, for a window that opens itself. */
+  running?: boolean
 }) {
   const ref = React.useRef<HTMLIFrameElement>(null)
+  const isStill = decorative && !running
+  const [still, setStill] = React.useState<string>()
+  const [isReady, setReady] = React.useState(false)
 
   const update = React.useCallback(() => {
-    const root = ref.current?.contentDocument?.documentElement
-    if (!root) return
+    const page = ref.current?.contentDocument
+    // Until it loads there is an empty page in its place.
+    if (!page || page.URL === "about:blank") return
+    const root = page.documentElement
     root.classList.toggle("dark", dark)
     root.dir = rtl ? "rtl" : "ltr"
     applySiteTheme(root)
+    if (page.readyState === "complete") setReady(true)
   }, [dark, rtl])
   React.useEffect(update, [update])
+  React.useEffect(() => {
+    if (isStill && ref.current) return whenNear(ref.current, name, setStill)
+  }, [isStill, name])
 
   return (
     <iframe
       ref={ref}
       data-preview
-      src={`/preview/${name}`}
+      {...(isStill ? { srcDoc: still } : { src: `/preview/${name}` })}
       title={title}
       onLoad={update}
       {...(decorative && {
@@ -52,6 +68,8 @@ export function PreviewFrame({
       className={cn(
         "block border-0",
         decorative && "pointer-events-none",
+        // It only gets the theme of the site here, and would flash.
+        decorative && !isReady && "opacity-0",
         className
       )}
       {...props}
