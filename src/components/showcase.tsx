@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { iconLibraries, type IconLibraryName } from "@/lib/icon-libraries"
+import { AmountShowcase } from "@/components/amount-showcase"
 import { AvatarShowcase } from "@/components/avatar-showcase"
 import { BadgeShowcase } from "@/components/badge-showcase"
 import { ButtonShowcase } from "@/components/button-showcase"
@@ -47,6 +48,7 @@ export function Showcase() {
         </header>
         <ButtonShowcase />
         <InputShowcase />
+        <AmountShowcase />
         <SelectShowcase />
         <ChoiceShowcase />
         <SwitchShowcase />

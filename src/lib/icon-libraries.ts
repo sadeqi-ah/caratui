@@ -1,6 +1,7 @@
 import {
   Alert02Icon,
   AlertCircleIcon,
+  ArrowDataTransferVerticalIcon,
   ArrowDown01Icon,
   ArrowDown02Icon,
   ArrowLeft01Icon,
@@ -27,6 +28,7 @@ import {
 import {
   ArrowDownIcon as PhosphorArrowDown,
   ArrowUpIcon as PhosphorArrowUp,
+  ArrowsDownUpIcon,
   BellIcon as PhosphorBell,
   CaretDownIcon,
   CaretLeftIcon,
@@ -54,6 +56,7 @@ import {
   RiAlertLine,
   RiArrowDownLine,
   RiArrowDownSLine,
+  RiArrowUpDownLine,
   RiArrowLeftSLine,
   RiArrowRightSLine,
   RiArrowUpLine,
@@ -81,6 +84,7 @@ import {
   IconAlertTriangle,
   IconArrowDown,
   IconArrowUp,
+  IconArrowsDownUp,
   IconBell,
   IconCheck,
   IconChevronDown,
@@ -104,6 +108,7 @@ import {
 } from "@tabler/icons-react"
 import {
   ArrowDownIcon,
+  ArrowDownUpIcon,
   ArrowUpIcon,
   BellIcon,
   CheckIcon,
@@ -144,6 +149,7 @@ export type IconLibraryName = keyof typeof iconLibraries
 export const hugeicons = {
   Alert02Icon,
   AlertCircleIcon,
+  ArrowDataTransferVerticalIcon,
   ArrowDown01Icon,
   ArrowDown02Icon,
   ArrowLeft01Icon,
@@ -171,6 +177,7 @@ export const hugeicons = {
 export const componentIcons = {
   lucide: {
     ArrowDownIcon,
+    ArrowDownUpIcon,
     ArrowUpIcon,
     BellIcon,
     CheckIcon,
@@ -200,6 +207,7 @@ export const componentIcons = {
     IconAlertTriangle,
     IconArrowDown,
     IconArrowUp,
+    IconArrowsDownUp,
     IconBell,
     IconCheck,
     IconChevronDown,
@@ -224,6 +232,7 @@ export const componentIcons = {
   phosphor: {
     ArrowDownIcon: PhosphorArrowDown,
     ArrowUpIcon: PhosphorArrowUp,
+    ArrowsDownUpIcon,
     BellIcon: PhosphorBell,
     CaretDownIcon,
     CaretLeftIcon,
@@ -251,6 +260,7 @@ export const componentIcons = {
     RiAlertLine,
     RiArrowDownLine,
     RiArrowDownSLine,
+    RiArrowUpDownLine,
     RiArrowLeftSLine,
     RiArrowRightSLine,
     RiArrowUpLine,

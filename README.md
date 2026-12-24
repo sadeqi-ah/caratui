@@ -35,6 +35,27 @@ Inputs have no outline at rest, so their fill changes with the surface behind th
 </div>
 ```
 
+## Amounts
+
+`AmountInput` is for the one amount a screen is about, and `TokenAmount` for each side of a swap. Both keep the amount as a string such as `"1204.5"`, because a JavaScript number changes long decimals. Pass that string to your token library, not to `Number`.
+
+```tsx
+<AmountField>
+  <AmountInput
+    aria-label="Amount"
+    aria-invalid={tooMuch}
+    value={amount}
+    onValueChange={setAmount}
+    decimals={9}
+    symbol="GRAM"
+  />
+  <AmountToggle aria-label="Type in dollars">≈ $62.75</AmountToggle>
+  <AmountError>{tooMuch && "You have 40 GRAM."}</AmountError>
+</AmountField>
+```
+
+Commas are added while typing, and long amounts shrink to fit. Both `.` and `,` start the decimals, since many keyboards have only one of them. Pasted text works when it holds a single amount, such as `1 204,50 ₽`. In a pasted amount, a single comma before three digits groups them: `1,204` is one thousand two hundred and four.
+
 ## Checkboxes and radios
 
 Put the text beside the control with a horizontal `Field`. Set `checked="indeterminate"` on a checkbox whose children are only partly checked.

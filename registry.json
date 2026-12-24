@@ -201,6 +201,27 @@
       ]
     },
     {
+      "name": "amount-input",
+      "type": "registry:ui",
+      "title": "Amount input",
+      "description": "A large amount to type, with a symbol, another currency and an error.",
+      "registryDependencies": ["utils", "@carat/button"],
+      "files": [
+        { "path": "src/registry/carat/ui/amount-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/amount.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "token-amount",
+      "type": "registry:ui",
+      "title": "Token amount",
+      "description": "The two sides of a swap, each with an amount and a token to pick.",
+      "registryDependencies": ["utils", "@carat/amount-input", "@carat/button", "@carat/field", "@carat/input", "@carat/skeleton"],
+      "files": [
+        { "path": "src/registry/carat/ui/token-amount.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
