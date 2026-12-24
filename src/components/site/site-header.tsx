@@ -19,8 +19,10 @@ import {
 } from "@/registry/carat/ui/top-nav"
 
 const sections = [
+  { href: "/docs/install", label: "Docs" },
   { href: "/components", label: "Components" },
   { href: "/blocks", label: "Blocks" },
+  { href: "/themes", label: "Themes" },
 ]
 
 export function SiteHeader({ links }: { links: PageLink[] }) {
@@ -41,7 +43,7 @@ export function SiteHeader({ links }: { links: PageLink[] }) {
           </TopNavLink>
         ))}
         <TopNavMore>
-          {(["Base", "Wallet", "Blocks"] as const).map((group) => (
+          {(["Start", "Base", "Wallet", "Blocks"] as const).map((group) => (
             <li key={group}>
               <h2 className="px-3 pt-6 pb-1 text-[13px]/[18px] font-bold text-muted-foreground">
                 {group}

@@ -14,9 +14,10 @@ pnpm dev
   - `ui` has the base components, for any app. They install to `components/ui`.
   - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
   - `blocks` has whole pages with sample data, such as `transaction-history` and `dashboard`. Install one, then make it yours.
-- The site around it documents every item. Its pages are made from three places, so a new item needs an example, and words of its own only where they help:
+- The site around it documents every item. Its pages are made from these places, so a new item needs an example, and words of its own only where they help:
   - `src/examples` has one example for each item, with the same name. It is the preview, the picture in the list and the code to copy.
   - `src/docs/content.ts` has the notes and the size of each preview.
+  - `src/docs/setup.ts` has the choices of the Themes page and the packages of the Install guide.
   - `src/docs/props.json` has the props. `pnpm run docs` writes it from the source, and `dev` and `build` do so on their own.
 - `/showcase` shows every state of every component on one page, to check them while you work.
 - `NEXT_PUBLIC_SITE_URL` is the address in the install instructions, such as `https://example.com`. Set it when you publish the site.
@@ -671,4 +672,4 @@ Toasts sit above dialogs, and pressing one keeps the dialog open. For that, no p
 
 ## Right to left
 
-Set `dir="rtl"` on the `html` element, and wrap the app in `DirectionProvider` from Radix, so arrow keys and menus follow it. Windows render at the end of the body. If only a part of the page is right to left, give their content its own `dir`. `DatePicker` and `Combobox` take it from the field.
+Set `dir="rtl"` on the `html` element, and wrap the app in `DirectionProvider`, so arrow keys and menus follow it. `shadcn add direction` brings it, in projects made with `--base radix`. For Persian and Arabic text there is `@carat/font-vazirmatn`. Windows render at the end of the body. If only a part of the page is right to left, give their content its own `dir`. `DatePicker` and `Combobox` take it from the field.

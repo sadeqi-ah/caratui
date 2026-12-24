@@ -3,8 +3,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  /* The Themes page changes it, to try other fonts. */
+  --font-text: var(--font-nunito-sans);
+}
+
 @theme inline {
-  --font-sans: var(--font-nunito-sans), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-sans: var(--font-text), var(--font-vazirmatn), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 

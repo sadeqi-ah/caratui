@@ -2,7 +2,7 @@ import registry from "../../registry.json"
 
 import { content, helpers, type Content } from "@/docs/content"
 
-export type Group = "Base" | "Wallet" | "Blocks"
+export type Group = "Start" | "Base" | "Wallet" | "Blocks"
 
 /** What the menus and the search need to know about a page. */
 export type PageLink = {
@@ -65,15 +65,35 @@ export const components = [
 ]
 export const blocks = pages.filter((page) => page.group === "Blocks")
 
-export const links: PageLink[] = [...components, ...blocks].map(
-  ({ name, title, description, group, href }) => ({
-    name,
-    title,
-    description,
-    group,
-    href,
-  })
-)
+const start: PageLink[] = [
+  {
+    name: "install",
+    title: "Install",
+    description: "From an empty folder to the first button, in five steps.",
+    group: "Start",
+    href: "/docs/install",
+  },
+  {
+    name: "themes",
+    title: "Themes",
+    description: "Pick a color, a font and icons, and take them with you.",
+    group: "Start",
+    href: "/themes",
+  },
+]
+
+export const links: PageLink[] = [
+  ...start,
+  ...[...components, ...blocks].map(
+    ({ name, title, description, group, href }) => ({
+      name,
+      title,
+      description,
+      group,
+      href,
+    })
+  ),
+]
 
 /** Where the registry is served. The placeholder tells readers to fill it in. */
 export const registryUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-domain"}/r/{name}.json`

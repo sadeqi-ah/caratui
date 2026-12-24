@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { applyThemeColor } from "@/lib/theme-color"
+import { applySiteTheme } from "@/lib/theme-color"
 import { cn } from "@/lib/utils"
 
 /**
@@ -32,7 +32,7 @@ export function PreviewFrame({
     if (!root) return
     root.classList.toggle("dark", dark)
     root.dir = rtl ? "rtl" : "ltr"
-    applyThemeColor(root)
+    applySiteTheme(root)
   }, [dark, rtl])
   React.useEffect(update, [update])
 

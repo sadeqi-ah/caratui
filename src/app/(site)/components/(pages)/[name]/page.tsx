@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { Chevron } from "@/components/example-icons"
 import { CodeBlock, Prose } from "@/components/site/code-block"
 import { Contents, ContentsMenu } from "@/components/site/contents"
+import { DocsSection, PageCard } from "@/components/site/docs-section"
 import { InstallCommand } from "@/components/site/install-command"
 import { BlockPreview, Preview } from "@/components/site/preview"
 import { PropsTable } from "@/components/site/props-table"
@@ -152,44 +153,19 @@ export default async function ComponentPage({
         <nav aria-label="More components" className="grid grid-cols-2 gap-4">
           {[previous, next].map((page, index) =>
             page ? (
-              <Link
+              <PageCard
                 key={page.name}
                 href={page.href}
-                className={`flex flex-col gap-1 rounded-3xl bg-card px-6 py-5 outline-ring transition-colors duration-150 hover:bg-accent focus-visible:outline-2 ${index ? "col-start-2 text-end" : ""}`}
-              >
-                <span className="text-[15px]/5 text-muted-foreground">
-                  {index ? "Next" : "Previous"}
-                </span>
-                <span className="font-semibold">{page.title}</span>
-              </Link>
+                title={page.title}
+                label={index ? "Next" : "Previous"}
+                isEnd={index === 1}
+              />
             ) : null
           )}
         </nav>
       </main>
       <Contents sections={sections} />
     </>
-  )
-}
-
-function DocsSection({
-  id,
-  title,
-  text,
-  children,
-}: {
-  id: string
-  title: string
-  text?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section id={id} aria-label={title} className="flex min-w-0 flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-[26px]/8.5 font-extrabold">{title}</h2>
-        {text && <p className="text-pretty text-muted-foreground">{text}</p>}
-      </div>
-      {children}
-    </section>
   )
 }
 

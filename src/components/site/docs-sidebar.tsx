@@ -27,12 +27,12 @@ export function DocsSidebar({ links }: { links: PageLink[] }) {
   return (
     <nav
       ref={ref}
-      aria-label="Components"
+      aria-label="Pages"
       className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 [scrollbar-width:none] overflow-y-auto overscroll-contain pt-8 pb-10 lg:block"
     >
       <div className="relative isolate flex flex-col gap-6">
         <HoverHighlight items="a:not([aria-current=page])" className="-z-1" />
-        {(["Base", "Wallet", "Blocks"] as const).map((group) => (
+        {(["Start", "Base", "Wallet", "Blocks"] as const).map((group) => (
           <section key={group}>
             <h2 className="px-3 pb-1.5 text-[15px]/5 font-medium text-muted-foreground">
               {group}

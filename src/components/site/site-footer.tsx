@@ -6,9 +6,10 @@ export function SiteFooter() {
       <p>Carat is not made by TON or Telegram.</p>
       <ul className="flex gap-6 max-sm:order-first">
         {[
+          ["/docs/install", "Docs"],
           ["/components", "Components"],
           ["/blocks", "Blocks"],
-          ["/#install", "Install"],
+          ["/themes", "Themes"],
         ].map(([href, label]) => (
           <li key={href}>
             <Link

@@ -32,7 +32,7 @@ export default function HomePage() {
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Button asChild size="lg">
-            <a href="#install">Get started</a>
+            <Link href="/docs/install">Get started</Link>
           </Button>
           <Button asChild size="lg" variant="secondary">
             <Link href="/components">Browse components</Link>
@@ -158,6 +158,9 @@ export default function HomePage() {
             Carat is a shadcn registry. There is no package to update: the files
             land in your project.
           </p>
+          <Button asChild variant="secondary" className="mt-2 self-start">
+            <Link href="/docs/install">Icons, colors and the rest</Link>
+          </Button>
         </div>
         <ol className="flex min-w-0 flex-col gap-10">
           <InstallStep

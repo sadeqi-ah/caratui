@@ -41,7 +41,10 @@ export function CodeBlock({
   return (
     <div
       data-surface="card"
-      className={cn("relative min-w-0 rounded-[20px] bg-card", className)}
+      className={cn(
+        "relative min-w-0 overflow-hidden rounded-[20px] bg-card",
+        className
+      )}
     >
       <pre
         // A scrolling area has to be reachable with the keyboard.
@@ -49,7 +52,7 @@ export function CodeBlock({
         role="group"
         aria-label={label}
         dir="ltr"
-        className="overflow-auto rounded-[20px] py-5 ps-5 pe-14 font-mono text-sm/[22px] outline-hidden inset-ring-ring focus-visible:inset-ring-2"
+        className="overflow-auto rounded-[20px] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin] py-5 ps-5 pe-14 font-mono text-sm/[22px] outline-hidden inset-ring-ring focus-visible:inset-ring-2"
       >
         <Code>{children}</Code>
       </pre>

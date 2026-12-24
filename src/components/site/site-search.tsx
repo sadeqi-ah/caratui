@@ -42,7 +42,7 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
           }}
         >
           {link.title}
-          {link.group !== "Blocks" && (
+          {(link.group === "Base" || link.group === "Wallet") && (
             <CommandShortcut className="pointer-coarse:block">
               {link.group}
             </CommandShortcut>
@@ -81,13 +81,19 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
         <Command>
           <CommandInput
             aria-label="Search the site"
-            placeholder="Search components and blocks"
+            placeholder="Search pages and components"
             onInput={(event) => setSearch(event.currentTarget.value)}
           />
           <CommandList>
             {group(
+              "Start",
+              links.filter((link) => link.group === "Start")
+            )}
+            {group(
               "Components",
-              links.filter((link) => link.group !== "Blocks")
+              links.filter(
+                (link) => link.group === "Base" || link.group === "Wallet"
+              )
             )}
             {group(
               "Blocks",

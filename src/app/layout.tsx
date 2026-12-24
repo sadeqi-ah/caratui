@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono, Nunito_Sans, Vazirmatn } from "next/font/google"
+import { Inter, JetBrains_Mono, Nunito_Sans, Vazirmatn } from "next/font/google"
 
 import { themeScript } from "@/lib/theme-script"
 
@@ -15,7 +15,16 @@ const nunitoSans = Nunito_Sans({
 
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
+  preload: false,
+})
+
+// Only for the Themes page, so nothing loads before someone picks it.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  adjustFontFallback: false,
+  preload: false,
 })
 
 const jetBrainsMono = JetBrains_Mono({
@@ -37,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nunitoSans.variable} ${vazirmatn.variable} ${jetBrainsMono.variable} antialiased`}
+      className={`${nunitoSans.variable} ${vazirmatn.variable} ${inter.variable} ${jetBrainsMono.variable} antialiased`}
       // The script below adds the dark class before React starts.
       suppressHydrationWarning
     >
