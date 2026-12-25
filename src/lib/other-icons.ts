@@ -55,6 +55,11 @@ import {
   SparkleIcon,
   ThumbsDownIcon as PhosphorThumbsDown,
   ThumbsUpIcon as PhosphorThumbsUp,
+  EnvelopeSimpleIcon,
+  UserIcon as PhosphorUser,
+  FingerprintIcon as PhosphorFingerprint,
+  LaptopIcon as PhosphorLaptop,
+  DeviceMobileIcon,
 } from "@phosphor-icons/react"
 import {
   RiAddLine,
@@ -112,6 +117,11 @@ import {
   RiSparklingLine,
   RiThumbDownLine,
   RiThumbUpLine,
+  RiMailLine,
+  RiUserLine,
+  RiFingerprintLine,
+  RiMacbookLine,
+  RiSmartphoneLine,
 } from "@remixicon/react"
 import {
   IconAlertCircle,
@@ -169,6 +179,11 @@ import {
   IconSparkles,
   IconThumbDown,
   IconThumbUp,
+  IconMail,
+  IconUser,
+  IconFingerprint,
+  IconDeviceLaptop,
+  IconDeviceMobile,
 } from "@tabler/icons-react"
 import {
   ArrowDownIcon,
@@ -226,10 +241,20 @@ import {
   SparklesIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
+  MailIcon,
+  UserIcon,
+  FingerprintIcon,
+  LaptopIcon,
+  SmartphoneIcon,
 } from "lucide-react"
 
 export const componentIcons = {
   lucide: {
+    MailIcon,
+    UserIcon,
+    FingerprintIcon,
+    LaptopIcon,
+    SmartphoneIcon,
     MinusIcon,
     UploadIcon,
     FileTextIcon,
@@ -287,6 +312,11 @@ export const componentIcons = {
     XIcon,
   },
   tabler: {
+    IconMail,
+    IconUser,
+    IconFingerprint,
+    IconDeviceLaptop,
+    IconDeviceMobile,
     IconMinus,
     IconUpload,
     IconFileText,
@@ -344,6 +374,11 @@ export const componentIcons = {
     IconX,
   },
   phosphor: {
+    EnvelopeSimpleIcon,
+    UserIcon: PhosphorUser,
+    FingerprintIcon: PhosphorFingerprint,
+    LaptopIcon: PhosphorLaptop,
+    DeviceMobileIcon,
     MinusIcon: PhosphorMinus,
     UploadSimpleIcon,
     FileTextIcon: PhosphorFileText,
@@ -401,6 +436,11 @@ export const componentIcons = {
     XIcon: PhosphorX,
   },
   remixicon: {
+    RiMailLine,
+    RiUserLine,
+    RiFingerprintLine,
+    RiMacbookLine,
+    RiSmartphoneLine,
     RiSubtractLine,
     RiUpload2Line,
     RiFileTextLine,

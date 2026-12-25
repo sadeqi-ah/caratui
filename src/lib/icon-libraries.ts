@@ -52,6 +52,11 @@ import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon"
 import UnfoldMoreIcon from "@hugeicons/core-free-icons/UnfoldMoreIcon"
 import Upload04Icon from "@hugeicons/core-free-icons/Upload04Icon"
 import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon"
+import FingerPrintIcon from "@hugeicons/core-free-icons/FingerPrintIcon"
+import LaptopIcon from "@hugeicons/core-free-icons/LaptopIcon"
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon"
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon"
+import UserIcon from "@hugeicons/core-free-icons/UserIcon"
 import ViewIcon from "@hugeicons/core-free-icons/ViewIcon"
 import ViewOffSlashIcon from "@hugeicons/core-free-icons/ViewOffSlashIcon"
 import Wallet01Icon from "@hugeicons/core-free-icons/Wallet01Icon"
@@ -69,6 +74,11 @@ export type IconLibraryName = keyof typeof iconLibraries
 
 /** Every icon this site renders. Add new ones here and to all four in other-icons. */
 export const hugeicons = {
+  FingerPrintIcon,
+  LaptopIcon,
+  Mail01Icon,
+  SmartPhone01Icon,
+  UserIcon,
   Upload04Icon,
   RefreshIcon,
   SparklesIcon,

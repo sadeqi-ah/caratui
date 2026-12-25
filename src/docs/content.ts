@@ -607,6 +607,24 @@ export const content: Record<string, Content> = {
       "On phones the list of chats opens from the menu.",
     ],
   },
+  "sign-in": {
+    onPage: true,
+    bare: true,
+    notes: [
+      "`actions` is where your server goes. Each one gives nothing back when it worked, or a sentence to show.",
+      "The sample code is `481920`, and the sample password `sunflower`.",
+      "Leave out `signInWithPasskey` or `signInWithWallet`, and its button goes away.",
+    ],
+  },
+  settings: {
+    onPage: true,
+    bare: true,
+    notes: [
+      "The profile is saved with the bar at the end. Switches save themselves, and go back when that fails.",
+      "It tells you the theme with `onThemeChange`, and your app sets it.",
+      "Plan and payments is an empty page for your own.",
+    ],
+  },
   dashboard: { onPage: true, bare: true },
   send: {
     onPage: true,

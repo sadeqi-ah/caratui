@@ -1617,6 +1617,61 @@
         { "path": "src/registry/carat/blocks/chat/components/chat.tsx", "type": "registry:component" },
         { "path": "src/registry/carat/blocks/chat/components/chat-sample.tsx", "type": "registry:component" }
       ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Sign in, a new account and a forgotten password, with a code from the email.",
+      "categories": ["authentication"],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/code-input",
+        "@carat/field",
+        "@carat/input",
+        "@carat/password-input"
+      ],
+      "files": [
+        { "path": "src/registry/carat/blocks/sign-in/components/sign-in.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/sign-in/components/sign-in-sample.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "Profile, security, notifications and theme, with a menu on computers and a list on phones.",
+      "categories": ["settings"],
+      "registryDependencies": [
+        "utils",
+        "@carat/alert-dialog",
+        "@carat/avatar",
+        "@carat/blob-indicator",
+        "@carat/button",
+        "@carat/dialog",
+        "@carat/empty",
+        "@carat/field",
+        "@carat/file-upload",
+        "@carat/hover-highlight",
+        "@carat/input",
+        "@carat/item",
+        "@carat/page-header",
+        "@carat/password-input",
+        "@carat/radio-group",
+        "@carat/select",
+        "@carat/spinner",
+        "@carat/switch"
+      ],
+      "files": [
+        { "path": "src/registry/carat/blocks/settings/components/settings.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-look.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-notifications.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-parts.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-profile.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-sample.ts", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/settings/components/settings-security.tsx", "type": "registry:component" }
+      ]
     }
   ]
 }

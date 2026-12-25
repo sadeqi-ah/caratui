@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Blocks",
-  description: "Whole pages with sample data, for wallets, assistants and shops.",
+  description: "Whole pages with sample data, for wallets, assistants, shops and other apps.",
 }
 
 const groups = [
@@ -23,6 +23,11 @@ const groups = [
   },
   { title: "For an assistant", names: ["chat"], className: "" },
   { title: "For a shop", names: ["dashboard"], className: "" },
+  {
+    title: "For any app",
+    names: ["sign-in", "settings"],
+    className: "md:grid-cols-2",
+  },
 ]
 
 /** The moment that shows best what a block does, where that is not its start. */

@@ -13,7 +13,7 @@ pnpm dev
 - `src/registry/carat` holds the source, in three layers. Each one only uses the layers above it:
   - `ui` has the base components, for any app. They install to `components/ui`.
   - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
-  - `blocks` has whole pages with sample data, such as `transaction-history`, `chat` and `dashboard`. Install one, then make it yours.
+  - `blocks` has whole pages with sample data, such as `sign-in`, `settings`, `chat` and `dashboard`. Install one, then make it yours.
 - The site around it documents every item. Its pages are made from these places, so a new item needs an example, and words of its own only where they help:
   - `src/examples` has one example for each item, with the same name. It is the preview, the picture in the list and the code to copy.
   - `src/docs/content.ts` has the notes and the size of each preview.
@@ -615,6 +615,23 @@ The parts of a chat stand on their own and know nothing of a model. Your app tal
 ```
 
 `Reasoning`, `ToolCall`, `Sources` and `Approval` go in a `Message`. The `chat` block has all of them on one page, with sample answers. Its `answer` is where your model goes.
+
+## Sign in and settings
+
+Two blocks for the pages that every app has. Both come with a sample server in a file of its own. Replace it with `actions`: each one gives nothing back when it worked, or a sentence to show.
+
+```tsx
+<SignIn
+  className="min-h-dvh"
+  appName="Nova Shop"
+  actions={{ ...actions, sendCode: (email, reason) => api.sendCode(email, reason) }}
+  onDone={() => router.push("/")}
+/>
+```
+
+- `sign-in` starts with the email and a code. A password, a new account and a forgotten password are steps of the same page.
+- `settings` has a menu beside the page on a computer. On a phone it is a list, and each row opens a page. What was typed stays while people look at another one.
+- Check on your server too: how often a code is asked for and tried, and who may change what.
 
 ## Side sheets
 

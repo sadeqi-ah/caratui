@@ -80,10 +80,15 @@ function CodeInput({
       input.setSelectionRange(selection[0], selection[1])
   }, [selection, value])
 
+  // Your app may have emptied it, such as after a wrong code.
+  const activeStart = selection && Math.min(selection[0], value.length)
+
   const boxes = Array.from({ length }, (_, i) => {
     const isActive =
       selection !== null &&
-      (i === selection[0] || (i > selection[0] && i < selection[1]))
+      activeStart !== null &&
+      (i === activeStart ||
+        (i > activeStart && i < Math.min(selection[1], value.length)))
     return (
       <React.Fragment key={i}>
         {split > 0 && i > 0 && i % split === 0 && (
