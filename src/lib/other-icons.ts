@@ -52,6 +52,9 @@ import {
   FolderIcon as PhosphorFolder,
   ArrowClockwiseIcon,
   EyedropperIcon,
+  SparkleIcon,
+  ThumbsDownIcon as PhosphorThumbsDown,
+  ThumbsUpIcon as PhosphorThumbsUp,
 } from "@phosphor-icons/react"
 import {
   RiAddLine,
@@ -106,6 +109,9 @@ import {
   RiFolderLine,
   RiRefreshLine,
   RiSipLine,
+  RiSparklingLine,
+  RiThumbDownLine,
+  RiThumbUpLine,
 } from "@remixicon/react"
 import {
   IconAlertCircle,
@@ -160,6 +166,9 @@ import {
   IconFolder,
   IconRefresh,
   IconColorPicker,
+  IconSparkles,
+  IconThumbDown,
+  IconThumbUp,
 } from "@tabler/icons-react"
 import {
   ArrowDownIcon,
@@ -214,6 +223,9 @@ import {
   FolderIcon,
   RotateCwIcon,
   PipetteIcon,
+  SparklesIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
 } from "lucide-react"
 
 export const componentIcons = {
@@ -225,6 +237,9 @@ export const componentIcons = {
     FolderIcon,
     RotateCwIcon,
     PipetteIcon,
+    SparklesIcon,
+    ThumbsDownIcon,
+    ThumbsUpIcon,
     ClockIcon,
     EyeIcon,
     EyeOffIcon,
@@ -279,6 +294,9 @@ export const componentIcons = {
     IconFolder,
     IconRefresh,
     IconColorPicker,
+    IconSparkles,
+    IconThumbDown,
+    IconThumbUp,
     IconClock,
     IconCreditCard,
     IconEye,
@@ -333,6 +351,9 @@ export const componentIcons = {
     FolderIcon: PhosphorFolder,
     ArrowClockwiseIcon,
     EyedropperIcon,
+    SparkleIcon,
+    ThumbsDownIcon: PhosphorThumbsDown,
+    ThumbsUpIcon: PhosphorThumbsUp,
     ClockIcon: PhosphorClock,
     CreditCardIcon: PhosphorCreditCard,
     EyeIcon: PhosphorEye,
@@ -387,6 +408,9 @@ export const componentIcons = {
     RiFolderLine,
     RiRefreshLine,
     RiSipLine,
+    RiSparklingLine,
+    RiThumbDownLine,
+    RiThumbUpLine,
     RiBankCardLine,
     RiEyeLine,
     RiEyeOffLine,

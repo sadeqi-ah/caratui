@@ -1441,6 +1441,182 @@
       "files": [
         { "path": "src/registry/carat/blocks/wallet-requests/components/wallet-requests.tsx", "type": "registry:component" }
       ]
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:ui",
+      "title": "Shimmer text",
+      "description": "Words with a light that goes over them, while something is on its way.",
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes shimmer-text": {
+          "from": {
+            "background-position": "100% 0"
+          },
+          "to": {
+            "background-position": "0% 0"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/shimmer-text.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file in a chat or in a prompt.",
+      "categories": ["ai"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/attachment.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Questions and answers, from the first moment until the last word.",
+      "categories": ["ai"],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/copy-button",
+        "@carat/shimmer-text"
+      ],
+      "css": {
+        "@keyframes message-word": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/message.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "Where people ask, with files, tools and a button that also stops the answer.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "utils",
+        "@carat/attachment",
+        "@carat/button",
+        "@carat/file-upload",
+        "@carat/input",
+        "@carat/textarea"
+      ],
+      "files": [
+        { "path": "src/registry/carat/ui/prompt-input.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "How an answer came about, for those who want to know.",
+      "categories": ["ai"],
+      "registryDependencies": ["utils", "@carat/collapsible", "@carat/shimmer-text"],
+      "files": [
+        { "path": "src/registry/carat/ui/reasoning.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "What the assistant did outside the chat, and what came back.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/collapsible",
+        "@carat/input",
+        "@carat/spinner"
+      ],
+      "files": [
+        { "path": "src/registry/carat/ui/tool-call.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "approval",
+      "type": "registry:ui",
+      "title": "Approval",
+      "description": "Asks before the assistant spends money or does what cannot be undone.",
+      "categories": ["ai"],
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/approval.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "Where an answer comes from, in the text and below it.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "utils",
+        "@carat/hover-card",
+        "@carat/hover-highlight",
+        "@carat/popover"
+      ],
+      "files": [
+        { "path": "src/registry/carat/ui/sources.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model picker",
+      "description": "Lets people pick who answers, and says what each one is good at.",
+      "categories": ["ai"],
+      "registryDependencies": ["utils", "@carat/dropdown-menu"],
+      "files": [
+        { "path": "src/registry/carat/ui/model-picker.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:ui",
+      "title": "Suggestions",
+      "description": "What to ask, before a chat starts and after an answer.",
+      "categories": ["ai"],
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/suggestions.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "Chat",
+      "description": "A talk with an assistant, with its thinking, tools, sources and approvals.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "utils",
+        "@carat/approval",
+        "@carat/attachment",
+        "@carat/button",
+        "@carat/dropdown-menu",
+        "@carat/message",
+        "@carat/model-picker",
+        "@carat/prompt-input",
+        "@carat/reasoning",
+        "@carat/sheet",
+        "@carat/sources",
+        "@carat/suggestions",
+        "@carat/tool-call"
+      ],
+      "files": [
+        { "path": "src/registry/carat/blocks/chat/components/chat.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/chat/components/chat-sample.tsx", "type": "registry:component" }
+      ]
     }
   ]
 }

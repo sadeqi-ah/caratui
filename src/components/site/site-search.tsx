@@ -19,6 +19,9 @@ import {
 } from "@/registry/carat/ui/command"
 
 /** Finds any page. ⌘K or Ctrl K opens it from anywhere. */
+const isComponent = (link: PageLink) =>
+  ["Base", "AI", "Wallet"].includes(link.group)
+
 export function SiteSearch({ links }: { links: PageLink[] }) {
   const [open, setOpen] = React.useState(false)
   const [search, setSearch] = React.useState("")
@@ -42,7 +45,7 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
           }}
         >
           {link.title}
-          {(link.group === "Base" || link.group === "Wallet") && (
+          {isComponent(link) && (
             <CommandShortcut className="pointer-coarse:block">
               {link.group}
             </CommandShortcut>
@@ -92,7 +95,7 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
             {group(
               "Components",
               links.filter(
-                (link) => link.group === "Base" || link.group === "Wallet"
+                isComponent
               )
             )}
             {group(

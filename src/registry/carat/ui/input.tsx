@@ -9,6 +9,13 @@ import { cn } from "@/lib/utils"
 const inputFill =
   "bg-[var(--field-page,var(--muted))] in-[[data-surface=card],[data-slot=card],[data-slot=popover-content]]:bg-[var(--field,var(--muted))]"
 
+// For buttons and icons that lie on a field: a shade of it on a page, and the
+// color of the card in a card.
+const onFieldColors = [
+  "[--secondary-hover:color-mix(in_oklab,var(--foreground)_16%,transparent)] [--secondary:color-mix(in_oklab,var(--foreground)_10%,transparent)]",
+  "in-[[data-surface=card],[data-slot=card],[data-slot=popover-content]]:[--secondary-hover:color-mix(in_oklab,var(--card)_85%,var(--foreground))] in-[[data-surface=card],[data-slot=card],[data-slot=popover-content]]:[--secondary:var(--card)]",
+]
+
 // 16px text keeps iOS from zooming in on focus. The focus and error lines are
 // inset, so the size never changes.
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
@@ -30,4 +37,4 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   )
 }
 
-export { Input, inputFill }
+export { Input, inputFill, onFieldColors }

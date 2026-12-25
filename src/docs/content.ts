@@ -22,7 +22,7 @@ export type Content = {
 }
 
 /** Parts that only work inside other items, so they have no page. */
-export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts"]
+export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "shimmer-text"]
 
 export const content: Record<string, Content> = {
   button: {
@@ -517,6 +517,94 @@ export const content: Record<string, Content> = {
   pagination: {
     notes: [
       "With `getHref` its pages are links that search engines can follow.",
+    ],
+  },
+  message: {
+    height: 560,
+    examples: [
+      {
+        file: "message-states",
+        title: "Answer on its way",
+        text: "Before the first word, stopped by people, and not arrived.",
+      },
+      {
+        file: "message-writing",
+        title: "Being written",
+        text: "New words fade in, and the list follows them until people scroll up.",
+      },
+      { file: "message-persian", title: "Right to left" },
+    ],
+    notes: [
+      "Pass `following` to the `MessageList` and `writing` to the `Message` while an answer is being written.",
+      "`MessageText` takes a string, or what your Markdown renderer gives. It styles lists, links, bold text and short code.",
+      "The list scrolls on its own, so what is around it needs a height.",
+    ],
+  },
+  "prompt-input": {
+    examples: [
+      {
+        file: "prompt-input-files",
+        title: "With files",
+        text: "They can be chosen or pasted. Your app shows and sends them.",
+      },
+      {
+        file: "prompt-input-answering",
+        title: "While it answers",
+        text: "The button stops the answer. The next question can already be typed.",
+      },
+    ],
+    notes: [
+      "On touch screens Enter starts a new line, as in other chat apps.",
+      "It asks nothing by itself. `onSend` gets the text, and your app talks to the model.",
+    ],
+  },
+  attachment: {
+    notes: [
+      "For files that are still being sent, with their progress, use a `FileUploadItem`.",
+    ],
+  },
+  reasoning: {
+    height: 340,
+    notes: [
+      "Set `thinking` on the trigger until the answer starts, then say how long it took.",
+    ],
+  },
+  "tool-call": {
+    height: 480,
+    notes: [
+      "Name what it does for people, such as “Search payments”, and not the name of the function.",
+    ],
+  },
+  approval: {
+    height: 420,
+    examples: [{ file: "approval-result", title: "After the answer" }],
+    notes: [
+      "It only asks. Check on your server too that people allowed it, before anything happens.",
+      "In a wallet, `AppRequest` shows what another app asks for.",
+    ],
+  },
+  sources: {
+    height: 420,
+    notes: [
+      "The card of a number opens for a pointer or the keyboard. On touch screens the number opens the source itself.",
+    ],
+  },
+  "model-picker": { height: 340 },
+  suggestions: {
+    examples: [
+      {
+        file: "suggestions-start",
+        title: "To start",
+        text: "Larger, with an icon, for a chat that is still empty.",
+      },
+    ],
+  },
+  chat: {
+    onPage: true,
+    bare: true,
+    notes: [
+      "It has sample answers. `answer` is where your model goes: a function that gives the parts of an answer as they arrive.",
+      "On phones the list of chats opens from the menu.",
     ],
   },
   dashboard: { onPage: true, bare: true },

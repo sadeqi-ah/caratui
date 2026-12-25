@@ -56,6 +56,7 @@ type FileRules = {
   multiple?: boolean
 }
 
+/** Gives the files that follow the rules, and the others, to their handlers. */
 function sortFiles(
   list: FileList | null,
   { onFilesAdd, onFilesReject, accept, maxSize = Infinity, multiple }: FileRules
@@ -422,5 +423,7 @@ export {
   FileUploadItem,
   FileUploadList,
   formatFileSize,
+  sortFiles,
+  type FileRules,
   type RejectedFile,
 }

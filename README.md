@@ -13,7 +13,7 @@ pnpm dev
 - `src/registry/carat` holds the source, in three layers. Each one only uses the layers above it:
   - `ui` has the base components, for any app. They install to `components/ui`.
   - `components` has the parts for wallets, such as amounts, addresses and transactions. They install to `components`.
-  - `blocks` has whole pages with sample data, such as `transaction-history` and `dashboard`. Install one, then make it yours.
+  - `blocks` has whole pages with sample data, such as `transaction-history`, `chat` and `dashboard`. Install one, then make it yours.
 - The site around it documents every item. Its pages are made from these places, so a new item needs an example, and words of its own only where they help:
   - `src/examples` has one example for each item, with the same name. It is the preview, the picture in the list and the code to copy.
   - `src/docs/content.ts` has the notes and the size of each preview.
@@ -592,6 +592,29 @@ In the dark, windows use their own `surface-card` and `surface-accent` colors fo
 ```
 
 `FileUpload` takes files that are dropped, pasted or chosen, and gives them to your app. Show each of them in a `FileUploadItem`, with its `progress` and its `error`.
+
+## Chats with an assistant
+
+The parts of a chat stand on their own and know nothing of a model. Your app talks to it, and passes on what arrives:
+
+```tsx
+<MessageList aria-label="Chat" following={isWriting}>
+  <Message from="user">
+    <MessageBubble>{question}</MessageBubble>
+  </Message>
+  <Message from="assistant" writing={isWriting}>
+    <MessageText writing={isWriting}>{answer}</MessageText>
+  </Message>
+</MessageList>
+<PromptInput answering={isWriting} onSend={ask} onStop={stop}>
+  <PromptInputField placeholder="Ask anything" />
+  <PromptInputTools>
+    <PromptInputSend />
+  </PromptInputTools>
+</PromptInput>
+```
+
+`Reasoning`, `ToolCall`, `Sources` and `Approval` go in a `Message`. The `chat` block has all of them on one page, with sample answers. Its `answer` is where your model goes.
 
 ## Side sheets
 

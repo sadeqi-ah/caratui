@@ -32,7 +32,7 @@ export function DocsSidebar({ links }: { links: PageLink[] }) {
     >
       <div className="relative isolate flex flex-col gap-6">
         <HoverHighlight items="a:not([aria-current=page])" className="-z-1" />
-        {(["Start", "Base", "Wallet", "Blocks"] as const).map((group) => (
+        {(["Start", "Base", "AI", "Wallet", "Blocks"] as const).map((group) => (
           <section key={group}>
             <h2 className="px-3 pb-1.5 text-[15px]/5 font-medium text-muted-foreground">
               {group}

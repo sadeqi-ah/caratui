@@ -2,7 +2,7 @@ import registry from "../../registry.json"
 
 import { content, helpers, type Content } from "@/docs/content"
 
-export type Group = "Start" | "Base" | "Wallet" | "Blocks"
+export type Group = "Start" | "Base" | "AI" | "Wallet" | "Blocks"
 
 /** What the menus and the search need to know about a page. */
 export type PageLink = {
@@ -29,6 +29,7 @@ const groups: Record<string, Group> = {
 type Item = {
   name: string
   type: string
+  categories?: string[]
   title: string
   description: string
   files?: { path: string }[]
@@ -38,7 +39,10 @@ type Item = {
 export const pages: DocsPage[] = (registry.items as Item[])
   .filter((item) => item.type in groups && !helpers.includes(item.name))
   .map((item) => {
-    const group = groups[item.type]
+    const group =
+      item.type === "registry:ui" && item.categories?.includes("ai")
+        ? "AI"
+        : groups[item.type]
     return {
       name: item.name,
       title: item.title,
@@ -61,12 +65,14 @@ export const pages: DocsPage[] = (registry.items as Item[])
 
 export const components = [
   ...pages.filter((page) => page.group === "Base"),
+  ...pages.filter((page) => page.group === "AI"),
   ...pages.filter((page) => page.group === "Wallet"),
 ]
 export const blocks = pages.filter((page) => page.group === "Blocks")
 
 /** Files in src/scenes: a page at the moment that shows best what it does. */
 export const scenes = [
+  "chat-persian",
   "connect-open",
   "history",
   "request-open",

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Blocks",
-  description: "Whole pages with sample data, for wallets and for shops.",
+  description: "Whole pages with sample data, for wallets, assistants and shops.",
 }
 
 const groups = [
@@ -21,6 +21,7 @@ const groups = [
     names: ["connect-wallet", "wallet-requests"],
     className: "md:grid-cols-2",
   },
+  { title: "For an assistant", names: ["chat"], className: "" },
   { title: "For a shop", names: ["dashboard"], className: "" },
 ]
 
@@ -78,8 +79,8 @@ function BlockCard({ name }: { name: string }) {
       >
         {name === "wallet-home" ? (
           <WalletStage />
-        ) : name === "dashboard" ? (
-          <DashboardStage />
+        ) : name === "dashboard" || name === "chat" ? (
+          <DashboardStage name={name} />
         ) : (
           <PhoneStage
             name={scenes[name] ?? name}
@@ -145,17 +146,24 @@ function WalletStage() {
   )
 }
 
-function DashboardStage() {
+/** A page that needs the width of a computer. */
+function DashboardStage({ name }: { name: string }) {
   return (
     <>
       <div className="md:hidden">
-        <PhoneStage name="dashboard" />
+        <PhoneStage name={name} />
       </div>
-      <div className="h-110 px-8 pt-8 max-md:hidden lg:h-150 lg:px-14 lg:pt-12">
+      <div
+        className={cn(
+          "px-8 pt-8 max-md:hidden lg:px-14 lg:pt-12",
+          // The chat has its prompt at the end, so all of it has to show.
+          name !== "chat" && "h-110 lg:h-150"
+        )}
+      >
         <BlockPicture
-          name="dashboard"
+          name={name}
           width={1120}
-          height={820}
+          height={name === "chat" ? 600 : 820}
           className="rounded-t-[32px]"
         />
       </div>

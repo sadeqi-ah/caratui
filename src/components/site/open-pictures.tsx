@@ -6,6 +6,7 @@
 
 import { Copy, Pencil, Share, Trash } from "@/components/example-icons"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import ModelPickerExample from "@/examples/model-picker"
 import SelectExample from "@/examples/select"
 import { cn } from "@/lib/utils"
 import {
@@ -24,6 +25,7 @@ import {
   windowTitleClasses,
 } from "@/registry/carat/ui/dialog"
 import {
+  DropdownMenuDescription,
   MenuCheck,
   menuCheckClasses,
   menuDetailClasses,
@@ -313,5 +315,29 @@ export function ToastPicture() {
         Undo
       </Button>
     </div>
+  )
+}
+
+export function ModelPickerPicture() {
+  return (
+    <>
+      <ModelPickerExample />
+      <div className={cn(menuWindowClasses, "w-72 p-1.5")}>
+        {[
+          ["Balanced", "Good for most things"],
+          ["Deep", "Thinks longer, up to a minute"],
+        ].map(([name, text], index) => (
+          <div key={name} className={cn(menuItemClasses)}>
+            <span className="flex min-w-0 flex-col">
+              {name}
+              <DropdownMenuDescription>{text}</DropdownMenuDescription>
+            </span>
+            <span className={menuCheckClasses}>
+              {index === 0 && <MenuCheck />}
+            </span>
+          </div>
+        ))}
+      </div>
+    </>
   )
 }

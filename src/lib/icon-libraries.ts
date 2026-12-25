@@ -40,6 +40,9 @@ import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon"
 import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon"
 import QrCodeIcon from "@hugeicons/core-free-icons/QrCodeIcon"
 import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon"
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon"
+import ThumbsDownIcon from "@hugeicons/core-free-icons/ThumbsDownIcon"
+import ThumbsUpIcon from "@hugeicons/core-free-icons/ThumbsUpIcon"
 import Search01Icon from "@hugeicons/core-free-icons/Search01Icon"
 import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon"
 import Share08Icon from "@hugeicons/core-free-icons/Share08Icon"
@@ -68,6 +71,9 @@ export type IconLibraryName = keyof typeof iconLibraries
 export const hugeicons = {
   Upload04Icon,
   RefreshIcon,
+  SparklesIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
   MinusSignIcon,
   Image02Icon,
   Folder01Icon,

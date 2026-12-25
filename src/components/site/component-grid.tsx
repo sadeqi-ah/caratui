@@ -13,7 +13,7 @@ export type Card = {
   sample: React.ReactNode
 }
 
-const filters = ["All", "Base", "Wallet"]
+const filters = ["All", "Base", "AI", "Wallet"]
 
 /** Every component as a card, with the title of the page above it. */
 export function ComponentGrid({
