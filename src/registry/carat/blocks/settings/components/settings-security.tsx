@@ -91,7 +91,7 @@ export function SettingsSecurity({
       <ItemGroup>
         <Item>
           <RowIcon>
-            <PasskeyIcon />
+            <PasskeyGlyph />
           </RowIcon>
           <ItemContent>
             <ItemTitle>Passkey</ItemTitle>
@@ -101,7 +101,7 @@ export function SettingsSecurity({
           </ItemContent>
           <ItemActions>
             {passkey ? (
-              <CheckIcon />
+              <CheckGlyph />
             ) : (
               <Button
                 size="sm"
@@ -120,7 +120,7 @@ export function SettingsSecurity({
         </Item>
         <Item>
           <RowIcon>
-            <LockIcon />
+            <LockGlyph />
           </RowIcon>
           <ItemContent>
             <ItemTitle>Password</ItemTitle>
@@ -137,7 +137,7 @@ export function SettingsSecurity({
         <Item asChild>
           <label>
             <RowIcon>
-              <MailIcon />
+              <MailGlyph />
             </RowIcon>
             <ItemContent>
               <ItemTitle>Second step</ItemTitle>
@@ -165,7 +165,7 @@ export function SettingsSecurity({
           {devices.map(({ id, kind, name, text, isThis }) => (
             <Item key={id}>
               <RowIcon tone="neutral">
-                {kind === "phone" ? <PhoneIcon /> : <LaptopIcon />}
+                {kind === "phone" ? <PhoneGlyph /> : <LaptopGlyph />}
               </RowIcon>
               <ItemContent>
                 <ItemTitle>{name}</ItemTitle>
@@ -357,7 +357,7 @@ function DeleteAccount({
       <Item asChild className={dangerText}>
         <AlertDialogTrigger>
           <RowIcon tone="danger">
-            <TrashIcon />
+            <TrashGlyph />
           </RowIcon>
           <ItemContent>
             <ItemTitle>Delete your account</ItemTitle>
@@ -413,7 +413,7 @@ function DeleteAccount({
   )
 }
 
-function PasskeyIcon() {
+function PasskeyGlyph() {
   return (
     <IconPlaceholder
       hugeicons="FingerPrintIcon"
@@ -426,7 +426,7 @@ function PasskeyIcon() {
   )
 }
 
-function CheckIcon() {
+function CheckGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Tick02Icon"
@@ -440,7 +440,7 @@ function CheckIcon() {
   )
 }
 
-function LockIcon() {
+function LockGlyph() {
   return (
     <IconPlaceholder
       hugeicons="SquareLock02Icon"
@@ -453,7 +453,7 @@ function LockIcon() {
   )
 }
 
-function MailIcon() {
+function MailGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Mail01Icon"
@@ -466,7 +466,7 @@ function MailIcon() {
   )
 }
 
-function PhoneIcon() {
+function PhoneGlyph() {
   return (
     <IconPlaceholder
       hugeicons="SmartPhone01Icon"
@@ -479,7 +479,7 @@ function PhoneIcon() {
   )
 }
 
-function LaptopIcon() {
+function LaptopGlyph() {
   return (
     <IconPlaceholder
       hugeicons="LaptopIcon"
@@ -492,7 +492,7 @@ function LaptopIcon() {
   )
 }
 
-function TrashIcon() {
+function TrashGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Delete02Icon"

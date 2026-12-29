@@ -54,31 +54,31 @@ const pages = [
     name: "profile",
     title: "Profile",
     text: "People you work with see this.",
-    icon: <UserIcon />,
+    icon: <UserGlyph />,
   },
   {
     name: "security",
     title: "Security",
     text: "How you get in, and where you are signed in.",
-    icon: <LockIcon />,
+    icon: <LockGlyph />,
   },
   {
     name: "notifications",
     title: "Notifications",
     text: "What we tell you, and where.",
-    icon: <BellIcon />,
+    icon: <BellGlyph />,
   },
   {
     name: "look",
     title: "Look",
     text: "Only on this device.",
-    icon: <MoonIcon />,
+    icon: <MoonGlyph />,
   },
   {
     name: "plan",
     title: "Plan and payments",
     text: "What you pay for.",
-    icon: <CardIcon />,
+    icon: <CardGlyph />,
   },
 ] as const
 
@@ -232,7 +232,7 @@ export function Settings({
           <div className="mt-auto flex flex-col gap-2">
             <Problem>{problem}</Problem>
             <MenuButton
-              icon={busy ? <Spinner className="size-5" /> : <SignOutIcon />}
+              icon={busy ? <Spinner className="size-5" /> : <SignOutGlyph />}
               disabled={busy !== null}
               onClick={signOut}
               className="hover:bg-accent"
@@ -305,7 +305,7 @@ export function Settings({
                       {busy ? (
                         <Spinner className="size-4.5" />
                       ) : (
-                        <SignOutIcon />
+                        <SignOutGlyph />
                       )}
                     </RowIcon>
                     <ItemContent>
@@ -422,7 +422,7 @@ function UnsavedDot() {
   )
 }
 
-function UserIcon() {
+function UserGlyph() {
   return (
     <IconPlaceholder
       hugeicons="UserIcon"
@@ -435,7 +435,7 @@ function UserIcon() {
   )
 }
 
-function LockIcon() {
+function LockGlyph() {
   return (
     <IconPlaceholder
       hugeicons="SquareLock02Icon"
@@ -448,7 +448,7 @@ function LockIcon() {
   )
 }
 
-function BellIcon() {
+function BellGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Notification03Icon"
@@ -461,7 +461,7 @@ function BellIcon() {
   )
 }
 
-function MoonIcon() {
+function MoonGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Moon02Icon"
@@ -474,7 +474,7 @@ function MoonIcon() {
   )
 }
 
-function CardIcon() {
+function CardGlyph() {
   return (
     <IconPlaceholder
       hugeicons="CreditCardIcon"
@@ -487,7 +487,7 @@ function CardIcon() {
   )
 }
 
-function SignOutIcon() {
+function SignOutGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Logout03Icon"

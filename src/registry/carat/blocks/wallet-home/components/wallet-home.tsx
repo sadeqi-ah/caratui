@@ -89,10 +89,10 @@ const trend = (change: number) =>
   change > 0 ? "up" : change < 0 ? "down" : "flat"
 
 const places = [
-  { name: "Wallet", icon: <WalletIcon /> },
-  { name: "Swap", icon: <SwapIcon /> },
-  { name: "Explore", icon: <ExploreIcon /> },
-  { name: "Activity", icon: <ActivityIcon /> },
+  { name: "Wallet", icon: <WalletGlyph /> },
+  { name: "Swap", icon: <SwapGlyph /> },
+  { name: "Explore", icon: <ExploreGlyph /> },
+  { name: "Activity", icon: <ActivityGlyph /> },
 ]
 
 export function WalletHome({
@@ -259,16 +259,16 @@ function Overview({
           </Balance>
           <WalletActions>
             <WalletAction
-              icon={<SendIcon />}
+              icon={<SendGlyph />}
               disabled={isNew}
               onClick={onSend}
             >
               Send
             </WalletAction>
-            <WalletAction icon={<ReceiveIcon />} onClick={onReceive}>
+            <WalletAction icon={<ReceiveGlyph />} onClick={onReceive}>
               Receive
             </WalletAction>
-            <WalletAction icon={<BuyIcon />} onClick={onBuy}>
+            <WalletAction icon={<BuyGlyph />} onClick={onBuy}>
               Buy
             </WalletAction>
           </WalletActions>
@@ -276,7 +276,7 @@ function Overview({
             <Card className="py-0">
               <Empty>
                 <EmptyMedia>
-                  <WalletIcon />
+                  <WalletGlyph />
                 </EmptyMedia>
                 <EmptyHeader>
                   <EmptyTitle>Your first tokens</EmptyTitle>
@@ -365,7 +365,7 @@ function Overview({
   )
 }
 
-function SendIcon() {
+function SendGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowUp02Icon"
@@ -377,7 +377,7 @@ function SendIcon() {
   )
 }
 
-function ReceiveIcon() {
+function ReceiveGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowDown02Icon"
@@ -389,7 +389,7 @@ function ReceiveIcon() {
   )
 }
 
-function BuyIcon() {
+function BuyGlyph() {
   return (
     <IconPlaceholder
       hugeicons="CreditCardIcon"
@@ -401,7 +401,7 @@ function BuyIcon() {
   )
 }
 
-function WalletIcon() {
+function WalletGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Wallet01Icon"
@@ -413,7 +413,7 @@ function WalletIcon() {
   )
 }
 
-function SwapIcon() {
+function SwapGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowDataTransferVerticalIcon"
@@ -425,7 +425,7 @@ function SwapIcon() {
   )
 }
 
-function ExploreIcon() {
+function ExploreGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Globe02Icon"
@@ -437,7 +437,7 @@ function ExploreIcon() {
   )
 }
 
-function ActivityIcon() {
+function ActivityGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Clock01Icon"

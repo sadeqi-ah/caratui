@@ -79,26 +79,26 @@ type Container = HTMLElement | null
 
 const starts = [
   {
-    icon: <WalletIcon />,
+    icon: <WalletGlyph />,
     title: "Where does my money go?",
     text: "This month, by category",
   },
   {
-    icon: <ArrowUpIcon />,
+    icon: <ArrowUpGlyph />,
     title: "Send 25 USDT to Sara",
     text: "It asks you before it sends",
   },
   {
-    icon: <SearchIcon />,
+    icon: <SearchGlyph />,
     title: "Why did the rate change?",
     text: "With the pages it read",
   },
 ]
 
 const stepIcons = {
-  search: <SearchIcon />,
-  change: <SwapIcon />,
-  money: <WalletIcon />,
+  search: <SearchGlyph />,
+  change: <SwapGlyph />,
+  money: <WalletGlyph />,
 }
 
 /** A whole page, or a part of one that gives it a height. */
@@ -421,7 +421,7 @@ function AnswerMessage({
           // What was running is not, once people press Stop.
           detail={isCut ? "Not finished" : tool.detail}
           status={isCut ? "failed" : tool.status}
-          icon={<SearchIcon />}
+          icon={<SearchGlyph />}
         >
           {tool.asked && (
             <>
@@ -475,7 +475,7 @@ function AnswerMessage({
         ) : (
           <Approval className="max-w-100">
             <ApprovalHeader
-              icon={<ArrowUpIcon />}
+              icon={<ArrowUpGlyph />}
               description={`To ${approval.to}`}
             >
               {approval.title}
@@ -702,7 +702,7 @@ function NewChatButton({
   )
 }
 
-function SearchIcon() {
+function SearchGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Search01Icon"
@@ -715,7 +715,7 @@ function SearchIcon() {
   )
 }
 
-function SwapIcon() {
+function SwapGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowDataTransferVerticalIcon"
@@ -728,7 +728,7 @@ function SwapIcon() {
   )
 }
 
-function WalletIcon() {
+function WalletGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Wallet01Icon"
@@ -741,7 +741,7 @@ function WalletIcon() {
   )
 }
 
-function ArrowUpIcon() {
+function ArrowUpGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowUp02Icon"

@@ -432,7 +432,7 @@ function DataTable<Row>({
               disabled={loading || total === 0}
               onClick={() => exportRows(null)}
             >
-              <DownloadIcon />
+              <DownloadGlyph />
               {labels.export}
             </Button>
           )}
@@ -776,7 +776,7 @@ function DataTable<Row>({
                     className={pillClasses}
                   >
                     {numbers.format(query.pageSize)}
-                    <ChevronIcon />
+                    <ChevronGlyph />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="min-w-28" container={container}>
                     <DropdownMenuRadioGroup
@@ -820,7 +820,7 @@ function DataTable<Row>({
               onClick={() => exportRows(selectedRows)}
               className="@max-2xl/data-table:w-8 @max-2xl/data-table:bg-transparent @max-2xl/data-table:px-0"
             >
-              <DownloadIcon />
+              <DownloadGlyph />
               <span className="@max-2xl/data-table:sr-only">
                 {labels.export}
               </span>
@@ -838,7 +838,7 @@ const pillClasses = cn(
   "gap-1 ps-3 pe-2 [&_svg:not([class*='size-'])]:text-muted-foreground"
 )
 
-const ChevronIcon = () => (
+const ChevronGlyph = () => (
   <IconPlaceholder
     hugeicons="ArrowDown01Icon"
     lucide="ChevronDownIcon"
@@ -849,7 +849,7 @@ const ChevronIcon = () => (
   />
 )
 
-const CloseIcon = () => (
+const CloseGlyph = () => (
   <IconPlaceholder
     hugeicons="Cancel01Icon"
     lucide="XIcon"
@@ -860,7 +860,7 @@ const CloseIcon = () => (
   />
 )
 
-const DownloadIcon = () => (
+const DownloadGlyph = () => (
   <IconPlaceholder
     hugeicons="Download04Icon"
     lucide="DownloadIcon"
@@ -938,7 +938,7 @@ function FilterPill<Row>({
           )}
         >
           {isOn ? `${filter.label}: ${value}` : filter.label}
-          {!isOn && <ChevronIcon />}
+          {!isOn && <ChevronGlyph />}
         </DropdownMenuTrigger>
         <DropdownMenuContent container={container}>
           {filter.single ? (
@@ -981,7 +981,7 @@ function FilterPill<Row>({
           }}
           className="absolute end-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-full text-[color:var(--primary-tint-foreground,var(--primary))] outline-ring transition-opacity duration-150 hover:opacity-70 focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-end-2 pointer-coarse:after:start-0 [&_svg]:size-4"
         >
-          <CloseIcon />
+          <CloseGlyph />
         </button>
       )}
     </div>
@@ -1245,7 +1245,7 @@ function SelectionBar({
           aria-label={clearLabel}
           onClick={onClear}
         >
-          <CloseIcon />
+          <CloseGlyph />
         </Button>
         <span
           aria-hidden

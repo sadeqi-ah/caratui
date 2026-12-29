@@ -73,18 +73,18 @@ const shops = [
 ]
 
 const shopPages = [
-  { name: "Overview", icon: <OverviewIcon /> },
-  { name: "Payments", icon: <PaymentsIcon />, value: "48" },
-  { name: "Customers", icon: <PeopleIcon />, value: "12" },
-  { name: "Payouts", icon: <PayoutsIcon /> },
-  { name: "Products", icon: <ProductsIcon />, value: "36" },
-  { name: "Settings", icon: <SettingsIcon /> },
+  { name: "Overview", icon: <OverviewGlyph /> },
+  { name: "Payments", icon: <PaymentsGlyph />, value: "48" },
+  { name: "Customers", icon: <PeopleGlyph />, value: "12" },
+  { name: "Payouts", icon: <PayoutsGlyph /> },
+  { name: "Products", icon: <ProductsGlyph />, value: "36" },
+  { name: "Settings", icon: <SettingsGlyph /> },
 ]
 
 const workspacePages = [
-  { name: "Shops", icon: <ProductsIcon />, value: "3" },
-  { name: "Members", icon: <PeopleIcon />, value: "2" },
-  { name: "Workspace settings", icon: <SettingsIcon /> },
+  { name: "Shops", icon: <ProductsGlyph />, value: "3" },
+  { name: "Members", icon: <PeopleGlyph />, value: "2" },
+  { name: "Workspace settings", icon: <SettingsGlyph /> },
 ]
 
 const workspaces = [
@@ -179,7 +179,7 @@ export function Dashboard({
                 </DropdownMenuRadioGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => setPage("Shops")}>
-                  <ProductsIcon />
+                  <ProductsGlyph />
                   All shops
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -449,11 +449,11 @@ function AccountPanel({ onDone }: { onDone: () => void }) {
         </TabsList>
       </Tabs>
       <button type="button" data-row onClick={onDone} className={rowClasses}>
-        <PeopleIcon />
+        <PeopleGlyph />
         Members
       </button>
       <button type="button" data-row onClick={onDone} className={rowClasses}>
-        <SettingsIcon />
+        <SettingsGlyph />
         Settings
       </button>
       <button
@@ -480,7 +480,7 @@ function AccountPanel({ onDone }: { onDone: () => void }) {
   )
 }
 
-function OverviewIcon() {
+function OverviewGlyph() {
   return (
     <IconPlaceholder
       hugeicons="DashboardSquare01Icon"
@@ -493,7 +493,7 @@ function OverviewIcon() {
   )
 }
 
-function PaymentsIcon() {
+function PaymentsGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Wallet01Icon"
@@ -506,7 +506,7 @@ function PaymentsIcon() {
   )
 }
 
-function PeopleIcon() {
+function PeopleGlyph() {
   return (
     <IconPlaceholder
       hugeicons="UserMultiple02Icon"
@@ -519,7 +519,7 @@ function PeopleIcon() {
   )
 }
 
-function PayoutsIcon() {
+function PayoutsGlyph() {
   return (
     <IconPlaceholder
       hugeicons="ArrowDataTransferVerticalIcon"
@@ -532,7 +532,7 @@ function PayoutsIcon() {
   )
 }
 
-function ProductsIcon() {
+function ProductsGlyph() {
   return (
     <IconPlaceholder
       hugeicons="PackageIcon"
@@ -545,7 +545,7 @@ function ProductsIcon() {
   )
 }
 
-function SettingsIcon() {
+function SettingsGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Settings02Icon"

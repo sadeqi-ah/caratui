@@ -300,7 +300,7 @@ export function SignIn({
                       )
                     }
                   >
-                    <PasskeyIcon />
+                    <PasskeyGlyph />
                     Use a passkey
                   </Button>
                 )}
@@ -319,7 +319,7 @@ export function SignIn({
                       )
                     }
                   >
-                    <WalletIcon />
+                    <WalletGlyph />
                     Connect a wallet
                   </Button>
                 )}
@@ -341,7 +341,7 @@ export function SignIn({
       ),
     },
     code: {
-      icon: <RoundIcon icon={<MailIcon />} />,
+      icon: <RoundGlyph icon={<MailGlyph />} />,
       title: "Look in your email",
       text: (
         <>
@@ -468,7 +468,7 @@ export function SignIn({
       ),
     },
     "new-password": {
-      icon: <RoundIcon icon={<LockIcon />} />,
+      icon: <RoundGlyph icon={<LockGlyph />} />,
       title: "A new password",
       text: "The old one stops working.",
       onBack: () => goTo("password"),
@@ -481,7 +481,7 @@ export function SignIn({
       ),
     },
     done: {
-      icon: <RoundIcon tone="success" icon={<CheckIcon />} />,
+      icon: <RoundGlyph tone="success" icon={<CheckGlyph />} />,
       title: "You are signed in",
       text: "Your app opens here.",
       children: (
@@ -783,7 +783,7 @@ function SendAgain({
   )
 }
 
-function RoundIcon({
+function RoundGlyph({
   icon,
   tone = "primary",
 }: {
@@ -820,7 +820,7 @@ function SampleLogo() {
   )
 }
 
-function PasskeyIcon() {
+function PasskeyGlyph() {
   return (
     <IconPlaceholder
       hugeicons="FingerPrintIcon"
@@ -833,7 +833,7 @@ function PasskeyIcon() {
   )
 }
 
-function WalletIcon() {
+function WalletGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Wallet01Icon"
@@ -846,7 +846,7 @@ function WalletIcon() {
   )
 }
 
-function MailIcon() {
+function MailGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Mail01Icon"
@@ -859,7 +859,7 @@ function MailIcon() {
   )
 }
 
-function LockIcon() {
+function LockGlyph() {
   return (
     <IconPlaceholder
       hugeicons="SquareLock02Icon"
@@ -872,7 +872,7 @@ function LockIcon() {
   )
 }
 
-function CheckIcon() {
+function CheckGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Tick02Icon"
