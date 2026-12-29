@@ -64,6 +64,9 @@ export function ManagerTabs() {
   )
 }
 
+/** How the package manager that was picked runs shadcn. */
+export const useShadcn = () => managers[useManager()].shadcn
+
 /** One command, for the package manager that was picked. */
 export function Command(props: { shadcn: string } | { packages: string }) {
   const manager = managers[useManager()]

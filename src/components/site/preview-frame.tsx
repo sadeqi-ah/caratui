@@ -4,8 +4,20 @@ import * as React from "react"
 
 import { basePath } from "@/lib/base-path"
 import { whenNear } from "@/lib/still"
+import type { IconLibraryName } from "@/lib/icon-libraries"
 import { applySiteTheme } from "@/lib/theme-color"
 import { cn } from "@/lib/utils"
+
+/** After the styles of the page itself, so it wins. */
+function wearLook(page: Document, look: string) {
+  let sheet = page.getElementById("look")
+  if (!sheet) {
+    sheet = page.createElement("style")
+    sheet.id = "look"
+    page.head.append(sheet)
+  }
+  if (sheet.textContent !== look) sheet.textContent = look
+}
 
 /**
  * An example on a page of its own. That way it answers to its own width, and
@@ -18,6 +30,8 @@ export function PreviewFrame({
   rtl = false,
   decorative = false,
   running = false,
+  look,
+  icons,
   onReady,
   onShown,
   className,
@@ -34,6 +48,10 @@ export function PreviewFrame({
   decorative?: boolean
   /** Runs its code even if it is decorative, for a window that opens itself. */
   running?: boolean
+  /** A theme of its own as CSS, in place of the one of the site. */
+  look?: string
+  /** The icons it shows. */
+  icons?: IconLibraryName
   /** Once the page is there, in its theme. */
   onReady?: () => void
   /** Once a decorative one can be seen. */
@@ -53,9 +71,11 @@ export function PreviewFrame({
     if (!root) return
     root.classList.toggle("dark", dark)
     root.dir = rtl ? "rtl" : "ltr"
-    applySiteTheme(root)
+    if (look) wearLook(page, look)
+    else applySiteTheme(root)
+    if (icons) root.dataset.icons = icons
     if (page.readyState === "complete") setReady(true)
-  }, [dark, rtl])
+  }, [dark, rtl, look, icons])
   React.useEffect(update, [update])
   React.useEffect(() => {
     if (isStill && ref.current) return whenNear(ref.current, name, setStill)
@@ -86,8 +106,9 @@ export function PreviewFrame({
         "block border-0",
         decorative &&
           "pointer-events-none transition-opacity duration-500 motion-reduce:transition-none",
+        look && "transition-opacity duration-300 motion-reduce:transition-none",
         // It only gets the theme of the site here, and would flash.
-        decorative && !isReady && "opacity-0",
+        (decorative || look) && !isReady && "opacity-0",
         className
       )}
       {...props}

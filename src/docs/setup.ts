@@ -9,9 +9,9 @@ export const iconPackages: Record<IconLibraryName, string> = {
   remixicon: "@remixicon/react",
 }
 
-/** Null is the color that comes with the theme. */
+/** Null is the color of the style. */
 export const themeColors = [
-  { name: "Blue", value: null, show: "#1D95E7" },
+  { name: "Blue", value: null, show: "var(--style-primary, #1D95E7)" },
   { name: "Green", value: "#1B8553", show: "#1B8553" },
   { name: "Purple", value: "#7A5AF0", show: "#7A5AF0" },
   { name: "Orange", value: "#CC5320", show: "#CC5320" },
@@ -21,17 +21,19 @@ export const themeColors = [
 /** The family is how this site shows it, and the item is what to install. */
 export const themeFonts = [
   {
+    id: "nunito-sans",
     name: "Nunito Sans",
     family: "var(--font-nunito-sans)",
     item: "font-nunito-sans",
   },
-  { name: "Inter", family: "var(--font-inter)", item: "font-inter" },
+  { id: "inter", name: "Inter", family: "var(--font-inter)", item: "font-inter" },
   {
+    id: "vazirmatn",
     name: "Vazirmatn",
     family: "var(--font-vazirmatn)",
     item: "font-vazirmatn",
   },
-  { name: "Font of your app", family: "system-ui", item: null },
+  { id: "app", name: "Font of your app", family: "system-ui", item: null },
 ]
 
 type Token = [name: string, use: string]

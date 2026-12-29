@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* The Themes page changes it, to try other fonts. */
+  /* The Create page changes it, to try other fonts. */
   --font-text: var(--font-nunito-sans);
 }
 

@@ -24,7 +24,7 @@ const sections = [
   { href: "/docs/install", label: "Docs" },
   { href: "/components", label: "Components" },
   { href: "/blocks", label: "Blocks" },
-  { href: "/themes", label: "Themes" },
+  { href: "/create", label: "Create" },
 ]
 
 export function SiteHeader({ links }: { links: PageLink[] }) {

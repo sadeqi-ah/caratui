@@ -20,7 +20,7 @@ const vazirmatn = Vazirmatn({
   preload: false,
 })
 
-// Only for the Themes page, so nothing loads before someone picks it.
+// Only for the Create page, so nothing loads before someone picks it.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],

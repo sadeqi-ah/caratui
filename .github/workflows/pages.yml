@@ -32,6 +32,8 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: https://sadeqi-ah.github.io/caratui
+          # GitHub Pages cannot answer /init, so the Create page asks this host.
+          NEXT_PUBLIC_INIT_URL: https://caratui.pages.dev
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

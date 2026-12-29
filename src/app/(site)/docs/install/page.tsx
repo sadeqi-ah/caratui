@@ -98,13 +98,14 @@ export default function InstallPage() {
           <Command shadcn="add @carat/theme @carat/font-nunito-sans" />
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-3xl bg-primary-tint px-6 py-5">
             <div className="flex flex-col gap-1">
-              <h3 className="text-[17px]/5 font-semibold">Your own color?</h3>
+              <h3 className="text-[17px]/5 font-semibold">Your own look?</h3>
               <p className="text-pretty">
-                Pick it on the Themes page and copy the result.
+                Pick a style, a color and icons on the Create page. One command then
+                does steps 1 to 4.
               </p>
             </div>
             <Button asChild size="sm">
-              <Link href="/themes">Open Themes</Link>
+              <Link href="/create">Open Create</Link>
             </Button>
           </div>
         </DocsSection>
@@ -190,7 +191,7 @@ export default function Page() {
         </DocsSection>
 
         <nav aria-label="More pages" className="grid grid-cols-2 gap-4">
-          <PageCard href="/themes" title="Themes" label="Next" isEnd />
+          <PageCard href="/create" title="Create" label="Next" isEnd />
         </nav>
       </main>
       <Contents sections={sections} />

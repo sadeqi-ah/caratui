@@ -9,7 +9,7 @@ export function SiteFooter() {
           ["/docs/install", "Docs"],
           ["/components", "Components"],
           ["/blocks", "Blocks"],
-          ["/themes", "Themes"],
+          ["/create", "Create"],
         ].map(([href, label]) => (
           <li key={href}>
             <Link

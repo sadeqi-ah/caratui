@@ -72,6 +72,8 @@ export const blocks = pages.filter((page) => page.kind === "Blocks")
 /** Files in src/scenes: a page at the moment that shows best what it does. */
 export const scenes = [
   "connect-open",
+  "create-components",
+  "create-kit",
   "history",
   "request-open",
   "send-amount",
@@ -87,12 +89,13 @@ const start: PageLink[] = [
     href: "/docs/install",
   },
   {
-    name: "themes",
-    title: "Themes",
-    description: "Pick a color, a font and icons, and take them with you.",
+    name: "create",
+    title: "Create",
+    description:
+      "Pick a style, a color, a font and icons, and take them with one command.",
     kind: "Start",
     group: "Start",
-    href: "/themes",
+    href: "/create",
   },
 ]
 
