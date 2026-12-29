@@ -75,19 +75,37 @@ function TabsList({
 
 // Until the indicator has measured the tabs, the active tab draws its own fill.
 // Only the text color fades: a fading fill would overlap the indicator.
+//
+// Radix focuses a pressed tab by code, which browsers may take for the keyboard.
+// The mark keeps the ring away until a key is pressed.
 function TabsTrigger({
   className,
+  onMouseDown,
+  onKeyDown,
+  onBlur,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
+      onMouseDown={(event) => {
+        event.currentTarget.dataset.pressed = ""
+        onMouseDown?.(event)
+      }}
+      onKeyDown={(event) => {
+        delete event.currentTarget.dataset.pressed
+        onKeyDown?.(event)
+      }}
+      onBlur={(event) => {
+        delete event.currentTarget.dataset.pressed
+        onBlur?.(event)
+      }}
       className={cn(
         "relative inline-flex h-7 flex-1 items-center data-[orientation=vertical]:flex-none justify-center gap-1 rounded-full px-3 text-[15px]/5 font-semibold whitespace-nowrap text-muted-foreground select-none",
         "transition-[color] duration-150 ease-linear hover:text-foreground",
         "data-[state=active]:text-[color:var(--primary-tint-foreground,var(--primary))]",
         "[[data-slot=tabs-list]:not([data-indicator])_&]:data-[state=active]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
-        "inset-ring-ring outline-hidden focus-visible:inset-ring-2",
+        "inset-ring-ring outline-hidden focus-visible:not-data-pressed:inset-ring-2",
         "disabled:pointer-events-none disabled:opacity-40",
         "pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-inset-y-2",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
