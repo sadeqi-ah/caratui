@@ -17,6 +17,9 @@ function getStill(name: string) {
           "script, link[as=script], link[rel=modulepreload]"
         ))
           element.remove()
+        // It would take the focus, and scroll the page to itself.
+        for (const element of page.querySelectorAll("[autofocus]"))
+          element.removeAttribute("autofocus")
         return `<!doctype html>${page.documentElement.outerHTML}`
       })
     // So the next one tries again.

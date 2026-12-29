@@ -12,6 +12,10 @@ export function generateStaticParams() {
   return [...pages.map(({ name }) => name), ...scenes].map((name) => ({ name }))
 }
 
+// The browser itself would focus these before any code runs, and scroll the page
+// around the frame to them.
+const noAutofocus = `for (const e of document.querySelectorAll("[autofocus]")) e.removeAttribute("autofocus")`
+
 /** One example and nothing else, for the frames on the other pages. */
 export default async function PreviewPage({
   params,
@@ -21,6 +25,7 @@ export default async function PreviewPage({
     return (
       <PreviewRoot>
         <Scene name={name} />
+        <script dangerouslySetInnerHTML={{ __html: noAutofocus }} />
       </PreviewRoot>
     )
   const page = pages.find((page) => page.name === name)
@@ -42,6 +47,7 @@ export default async function PreviewPage({
           <Example name={name} />
         </main>
       )}
+      <script dangerouslySetInnerHTML={{ __html: noAutofocus }} />
     </PreviewRoot>
   )
 }
