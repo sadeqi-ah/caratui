@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "carat",
-  "homepage": "https://sadeqi-ah.github.io/caratui",
+  "homepage": "https://caratui.pages.dev",
   "items": [
     {
       "name": "theme",

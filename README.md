@@ -13,7 +13,7 @@ In a project made with `shadcn init --base radix`, add Carat to `components.json
 ```json
 "iconLibrary": "hugeicons",
 "registries": {
-  "@carat": "https://sadeqi-ah.github.io/caratui/r/{name}.json"
+  "@carat": "https://caratui.pages.dev/r/{name}.json"
 }
 ```
 
@@ -26,7 +26,7 @@ pnpm dlx shadcn@latest add @carat/theme @carat/font-nunito-sans @carat/button
 
 ## Documentation
 
-[sadeqi-ah.github.io/caratui](https://sadeqi-ah.github.io/caratui) has the full install guide, and a page with a live example, code and props for every component.
+[caratui.pages.dev](https://caratui.pages.dev) has the full install guide, and a page with a live example, code and props for every component.
 
 ## Development
 
