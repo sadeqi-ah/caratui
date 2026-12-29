@@ -1,10 +1,12 @@
+import { basePath } from "@/lib/base-path"
+
 const stills = new Map<string, Promise<string>>()
 
 /** An example as it was built, without any of its code. */
 function getStill(name: string) {
   let still = stills.get(name)
   if (!still) {
-    still = fetch(`/preview/${name}`)
+    still = fetch(`${basePath}/preview/${name}`)
       .then((response) => {
         if (!response.ok) throw new Error(`No preview of ${name}`)
         return response.text()

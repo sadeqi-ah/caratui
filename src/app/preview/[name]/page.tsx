@@ -8,9 +8,6 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = { robots: { index: false } }
 
-// Each page is built ahead whole, so there is nothing to show before it.
-export const instant = false
-
 export function generateStaticParams() {
   return [...pages.map(({ name }) => name), ...scenes].map((name) => ({ name }))
 }

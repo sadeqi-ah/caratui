@@ -9,7 +9,6 @@
     "docs": "node scripts/build-docs.mjs",
     "registry:build": "node scripts/build-theme.mjs && shadcn build",
     "build": "pnpm registry:build && pnpm run docs && next build",
-    "start": "next start",
     "lint": "eslint",
     "predev": "node scripts/build-theme.mjs && node scripts/build-docs.mjs",
     "typecheck": "node scripts/build-docs.mjs && tsc --noEmit"

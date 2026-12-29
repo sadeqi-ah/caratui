@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { basePath } from "@/lib/base-path"
 import { whenNear } from "@/lib/still"
 import { applySiteTheme } from "@/lib/theme-color"
 import { cn } from "@/lib/utils"
@@ -58,7 +59,7 @@ export function PreviewFrame({
     <iframe
       ref={ref}
       data-preview
-      {...(isStill ? { srcDoc: still } : { src: `/preview/${name}` })}
+      {...(isStill ? { srcDoc: still } : { src: `${basePath}/preview/${name}` })}
       title={title}
       onLoad={update}
       {...(decorative && {

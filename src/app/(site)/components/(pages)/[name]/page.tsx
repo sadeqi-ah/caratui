@@ -16,9 +16,6 @@ import { parts } from "@/docs/props"
 import { getExampleSource } from "@/docs/source"
 import { Button } from "@/registry/carat/ui/button"
 
-// Each page is built ahead whole, so there is nothing to show before it.
-export const instant = false
-
 export function generateStaticParams() {
   return components.map(({ name }) => ({ name }))
 }
