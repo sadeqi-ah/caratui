@@ -17,9 +17,9 @@ export function TabsTour({ children }: { children: React.ReactNode }) {
     const tabs = [...element.querySelectorAll("[role=tab]")]
     const go = (index: number) => {
       if (index > tabs.length) return
-      // The way a mouse does it, which does not take the focus.
+      // A press with the mouse would take the focus too.
       tabs[index % tabs.length].dispatchEvent(
-        new MouseEvent("mousedown", { bubbles: true, button: 0 })
+        new KeyboardEvent("keydown", { bubbles: true, key: "Enter" })
       )
       timer = window.setTimeout(go, 1100, index + 1)
     }
