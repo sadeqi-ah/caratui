@@ -41,7 +41,7 @@ export function PageCard({
     <Link
       href={href}
       className={cn(
-        "flex flex-col gap-1 rounded-3xl bg-card px-6 py-5 outline-ring transition-colors duration-150 hover:bg-accent focus-visible:outline-2",
+        "flex flex-col gap-1 rounded-3xl bg-card px-6 py-5 outline-ring transition-[background-color,scale] duration-150 hover:bg-accent motion-safe:active:scale-[0.98] focus-visible:outline-2",
         isEnd && "col-start-2 text-end"
       )}
     >

@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { flushSync } from "react-dom"
 
 import { Moon } from "@/components/example-icons"
 import { Logo } from "@/components/site/logo"
@@ -76,13 +77,54 @@ export function SiteHeader({ links }: { links: PageLink[] }) {
 function ThemeButton() {
   const [dark, setDark] = useDarkTheme()
 
+  // The new theme grows out of the button, where the browser can do that.
+  const change = async (button: Element) => {
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return setDark(!dark)
+    const { x, y, width, height } = button.getBoundingClientRect()
+    const [left, top] = [x + width / 2, y + height / 2]
+    const radius = Math.hypot(
+      Math.max(left, window.innerWidth - left),
+      Math.max(top, window.innerHeight - top)
+    )
+    const root = document.documentElement
+    root.style.setProperty(
+      "--old-background",
+      getComputedStyle(document.body).backgroundColor
+    )
+    const transition = document.startViewTransition(() =>
+      flushSync(() => setDark(!dark))
+    )
+    try {
+      await transition.ready
+    } catch {
+      // It was skipped, such as by a second press. The theme changed anyway.
+      return
+    }
+    root.animate(
+      {
+        clipPath: [0, radius].map(
+          (size) => `circle(${size}px at ${left}px ${top}px)`
+        ),
+      },
+      {
+        duration: 550,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        pseudoElement: "::view-transition-new(root)",
+      }
+    )
+  }
+
   return (
     <Button
       size="icon-sm"
       variant="ghost"
       aria-label="Dark theme"
       aria-pressed={dark}
-      onClick={() => setDark(!dark)}
+      onClick={(event) => change(event.currentTarget)}
       className="[&_svg]:size-5"
     >
       <Moon />

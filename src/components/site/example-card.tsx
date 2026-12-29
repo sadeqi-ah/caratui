@@ -5,6 +5,8 @@ import * as React from "react"
 import { CodeText } from "@/components/site/code-block"
 import { Button } from "@/registry/carat/ui/button"
 import { CopyButton } from "@/registry/carat/ui/copy-button"
+import { Reveal } from "@/registry/carat/ui/reveal"
+import { TextSwap } from "@/registry/carat/ui/text-swap"
 
 /** An example with its code folded below it, so pages stay short. */
 export function ExampleCard({
@@ -26,13 +28,15 @@ export function ExampleCard({
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl bg-card">
       <div className="example-surface">{children}</div>
-      <div id={id} hidden={!open} className="border-t border-border">
-        <CodeText
-          label={`Code: ${title}`}
-          className="max-h-140 px-6 py-5 max-sm:px-4"
-        >
-          {code}
-        </CodeText>
+      <div id={id}>
+        <Reveal open={open}>
+          <CodeText
+            label={`Code: ${title}`}
+            className="max-h-140 border-t border-border px-6 py-5 max-sm:px-4"
+          >
+            {code}
+          </CodeText>
+        </Reveal>
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-border py-2.5 ps-2 pe-3">
         <Button
@@ -42,7 +46,9 @@ export function ExampleCard({
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Hide code" : "Show code"}
+          <TextSwap direction={open ? 1 : -1}>
+            {open ? "Hide code" : "Show code"}
+          </TextSwap>
           <span className="sr-only"> of {title}</span>
         </Button>
         <div className="flex items-center gap-1">

@@ -21,6 +21,7 @@ export function BlockPicture({
   rtl,
   inverted = false,
   className,
+  entrance,
 }: {
   name: string
   width?: number
@@ -29,15 +30,18 @@ export function BlockPicture({
   /** Light where the site is dark, and dark where it is light. */
   inverted?: boolean
   className?: string
+  /** An animation for when there is something to see. */
+  entrance?: string
 }) {
   const [dark] = useDarkTheme()
   const [isLive, setLive] = React.useState(false)
+  const [isShown, setShown] = React.useState(false)
   const [isReady, setReady] = React.useState(false)
   const frame = { name, dark: dark !== inverted, rtl, width, height, className }
 
   return (
     <div
-      className="relative"
+      className={cn("relative", entrance && (isShown ? entrance : "opacity-0"))}
       // Not when it enters, which also happens while the page scrolls past.
       onPointerMove={(event) => event.pointerType === "mouse" && setLive(true)}
       onClick={() => setLive(true)}
@@ -49,6 +53,7 @@ export function BlockPicture({
           decorative
           running={running.includes(name)}
           loading="lazy"
+          onShown={() => setShown(true)}
         />
       </div>
       {isLive && (

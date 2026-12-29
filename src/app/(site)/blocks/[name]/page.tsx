@@ -33,7 +33,7 @@ export default async function BlockPage({
   const notes = page.content.notes
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
+    <main className="animate-page-in mx-auto flex w-full max-w-7xl flex-col gap-14 px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
       <header className="flex flex-col gap-3">
         <h1 className="text-[2.5rem]/12 font-extrabold">{page.title}</h1>
         <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">

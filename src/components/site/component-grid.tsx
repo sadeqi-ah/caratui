@@ -5,6 +5,7 @@ import Link from "next/link"
 
 import { Chevron } from "@/components/example-icons"
 import type { Kind } from "@/docs/categories"
+import { Appear } from "@/components/site/appear"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/carat/ui/tabs"
 
 export type Card = {
@@ -52,13 +53,16 @@ export function ComponentGrid({
           key={title}
           aria-label={title}
           hidden={filter !== "All" && filter !== kind}
-          className="flex flex-col gap-6 [&[hidden]]:hidden"
+          // Plays again each time the filter brings it back.
+          className="flex animate-page-in flex-col gap-6 [&[hidden]]:hidden"
         >
           <h2 className="text-[26px]/8.5 font-extrabold">{title}</h2>
           <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {cards.map((card) => (
-              <li
+            {cards.map((card, index) => (
+              <Appear
+                as="li"
                 key={card.href}
+                delay={(index % 3) * 60}
                 className="flex min-w-0 flex-col gap-2 [contain-intrinsic-size:auto_21rem] [content-visibility:auto]"
               >
                 <div
@@ -70,12 +74,12 @@ export function ComponentGrid({
                 </div>
                 <Link
                   href={card.href}
-                  className="flex items-center gap-1 self-start rounded-full px-2 py-1.5 text-[17px]/5 font-semibold outline-hidden transition-colors duration-150 inset-ring-ring hover:text-link focus-visible:inset-ring-2 [&_svg]:size-4 [&_svg]:text-muted-foreground"
+                  className="flex items-center gap-1 self-start rounded-full px-2 py-1.5 text-[17px]/5 font-semibold outline-hidden transition-colors duration-150 inset-ring-ring hover:text-link focus-visible:inset-ring-2 [&_svg]:size-4 [&_svg]:text-muted-foreground [&_svg]:transition-[translate] [&_svg]:duration-200 hover:[&_svg]:translate-x-1 motion-reduce:[&_svg]:translate-x-0"
                 >
                   {card.title}
                   <Chevron />
                 </Link>
-              </li>
+              </Appear>
             ))}
           </ul>
         </section>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ThemesPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
+    <main className="animate-page-in mx-auto w-full max-w-7xl px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
       <header className="flex flex-col gap-3 pb-10">
         <h1 className="text-[2.5rem]/12 font-extrabold">Themes</h1>
         <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">

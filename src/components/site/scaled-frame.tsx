@@ -33,7 +33,8 @@ export function ScaledFrame({
       ref={measure}
       dir="ltr"
       className="w-full overflow-hidden"
-      style={{ height: height * scale }}
+      // Has its final size before any code runs, so nothing around it jumps.
+      style={{ aspectRatio: `${width} / ${height}`, maxHeight: height }}
     >
       <PreviewFrame
         style={{

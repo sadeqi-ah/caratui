@@ -1,12 +1,14 @@
 import Link from "next/link"
+import { preload } from "react-dom"
 
-import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Appear } from "@/components/site/appear"
 import { BlockPicture } from "@/components/site/block-picture"
 import { CodeBlock } from "@/components/site/code-block"
-import { HistorySample } from "@/components/site/history-sample"
 import { InstallCommand } from "@/components/site/install-command"
 import { ColorCard, IconCard } from "@/components/site/make-it-yours"
+import { TabsTour } from "@/components/site/tabs-tour"
 import { registryUrl } from "@/docs/pages"
+import { basePath } from "@/lib/base-path"
 import AlertExample from "@/examples/alert"
 import AmountExample from "@/examples/amount-input"
 import AvatarExample from "@/examples/avatar"
@@ -22,18 +24,25 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/registry/carat/ui/button"
 
 export default function HomePage() {
+  // The first things to see, which their frames only ask for much later.
+  for (const name of ["wallet-home", "swap"])
+    preload(`${basePath}/preview/${name}`, {
+      as: "fetch",
+      crossOrigin: "anonymous",
+    })
+
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32">
       <div className="grid grid-cols-1 items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:pt-6">
         <header className="flex flex-col items-start gap-6">
-          <h1 className="text-[2.5rem]/12 font-extrabold text-balance sm:text-6xl/16 lg:text-5xl/14 xl:text-6xl/16">
+          <h1 className="animate-rise text-[2.5rem]/12 font-extrabold text-balance sm:text-6xl/16 lg:text-5xl/14 xl:text-6xl/16">
             Components for wallets, mini apps and websites
           </h1>
-          <p className="max-w-140 text-[19px]/7 font-medium text-pretty text-muted-foreground">
+          <p className="animate-rise delay-in-80 max-w-140 text-[19px]/7 font-medium text-pretty text-muted-foreground">
             Made for TON and Telegram, and at home anywhere else. You copy the
             code with the shadcn CLI, and it is yours to change.
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex animate-rise delay-in-160 flex-wrap gap-3 pt-2">
             <Button asChild size="lg">
               <Link href="/docs/install">Get started</Link>
             </Button>
@@ -43,15 +52,20 @@ export default function HomePage() {
           </div>
         </header>
         <div
-          className="flex justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-8 pt-8 max-sm:h-100 sm:rounded-[40px] sm:py-8"
+          className="flex animate-rise delay-in-80 justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-8 pt-8 max-sm:h-100 sm:rounded-[40px] sm:py-8"
         >
-          <Phone name="wallet-home" />
-          <Phone name="swap-persian" rtl inverted className="max-sm:hidden" />
+          <Phone name="wallet-home" entrance="animate-rise-far" />
+          <Phone
+            name="swap"
+            inverted
+            entrance="animate-rise-far delay-in-120"
+            className="max-sm:hidden"
+          />
         </div>
       </div>
 
       <section aria-labelledby="parts" className="pt-20 sm:pt-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <Appear className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <h2
               id="parts"
@@ -60,14 +74,13 @@ export default function HomePage() {
               Small parts that fit together
             </h2>
             <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
-              From a button to a table with filters. Light, dark, and from right
-              to left.
+              From a button to a table with filters, in light and dark.
             </p>
           </div>
           <Button asChild variant="secondary">
             <Link href="/components">All components</Link>
           </Button>
-        </div>
+        </Appear>
         <div className="grid grid-cols-1 items-start gap-6 pt-10 md:grid-cols-2 lg:grid-cols-3">
           <Column>
             <Tile>
@@ -78,17 +91,19 @@ export default function HomePage() {
               <SearchExample />
             </Tile>
           </Column>
-          <Column>
+          <Column delay={90}>
             <Tile>
               <ChartExample />
             </Tile>
             <Tile className="gap-8">
-              <TabsExample />
+              <TabsTour>
+                <TabsExample />
+              </TabsTour>
               <SliderExample />
             </Tile>
             <AlertExample />
           </Column>
-          <Column className="md:max-lg:hidden">
+          <Column delay={180} className="md:max-lg:hidden">
             <Tile>
               <QrCodeExample />
             </Tile>
@@ -102,65 +117,10 @@ export default function HomePage() {
       </section>
 
       <section
-        aria-labelledby="direction"
-        className="grid grid-cols-1 items-center gap-10 pt-20 sm:pt-32 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-12"
-      >
-        <div className="flex flex-col items-start gap-4">
-          <h2
-            id="direction"
-            className="text-[2rem]/10 font-extrabold text-balance sm:text-[2.5rem]/12"
-          >
-            Right to left, down to the details
-          </h2>
-          <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
-            Persian and Arabic were part of the design from the first component.
-          </p>
-          <ul className="flex flex-col gap-3 font-medium [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0">
-            {[
-              "Layout, menus and sliders turn around",
-              "Amounts and addresses keep their own direction",
-              "Vazirmatn is in the library for Persian text",
-            ].map((text) => (
-              <li key={text} className="flex gap-3">
-                <IconPlaceholder
-                  hugeicons="Tick02Icon"
-                  lucide="CheckIcon"
-                  tabler="IconCheck"
-                  phosphor="CheckIcon"
-                  remixicon="RiCheckLine"
-                  aria-hidden
-                />
-                {text}
-              </li>
-            ))}
-          </ul>
-          <Button asChild variant="secondary" className="mt-2">
-            <Link href="/docs/install#rtl">Turn it on</Link>
-          </Button>
-        </div>
-        <div
-          className="flex h-110 justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-5 pt-8 sm:h-140 sm:rounded-[40px] sm:px-10 sm:pt-12"
-        >
-          {(["en", "fa"] as const).map((language) => (
-            <div
-              key={language}
-              className={cn(
-                "h-200 w-full max-w-93.5 min-w-0 rounded-t-[32px] bg-background p-4 max-xl:[zoom:0.8]",
-                // Two only where both have room for whole amounts.
-                language === "en" && "max-md:hidden lg:max-xl:hidden"
-              )}
-            >
-              <HistorySample language={language} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section
         aria-labelledby="pages"
         className="grid grid-cols-1 items-center gap-10 pt-20 sm:pt-32 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-12"
       >
-        <div className="flex flex-col items-start gap-4">
+        <Appear className="flex flex-col items-start gap-4">
           <h2
             id="pages"
             className="text-[2rem]/10 font-extrabold text-balance sm:text-[2.5rem]/12"
@@ -174,8 +134,9 @@ export default function HomePage() {
           <Button asChild variant="secondary" className="mt-2">
             <Link href="/blocks">See the blocks</Link>
           </Button>
-        </div>
-        <div
+        </Appear>
+        <Appear
+          delay={90}
           className="overflow-hidden rounded-[32px] bg-primary-tint ps-5 pt-5 sm:ps-10 sm:pt-10"
         >
           <BlockPicture
@@ -184,12 +145,16 @@ export default function HomePage() {
             height={820}
             className="rounded-tl-3xl"
           />
-        </div>
+        </Appear>
       </section>
 
       <div className="grid grid-cols-1 gap-6 pt-20 sm:pt-32 lg:grid-cols-2">
-        <ColorCard />
-        <IconCard />
+        <Appear className="grid">
+          <ColorCard />
+        </Appear>
+        <Appear delay={90} className="grid">
+          <IconCard />
+        </Appear>
       </div>
 
       <section
@@ -197,7 +162,7 @@ export default function HomePage() {
         aria-labelledby="install-title"
         className="grid grid-cols-1 gap-10 pt-20 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)]"
       >
-        <div className="flex flex-col gap-4">
+        <Appear className="flex flex-col gap-4">
           <h2
             id="install-title"
             className="max-w-110 text-[2rem]/10 font-extrabold text-balance sm:text-[2.5rem]/12"
@@ -211,7 +176,7 @@ export default function HomePage() {
           <Button asChild variant="secondary" className="mt-2 self-start">
             <Link href="/docs/install">Icons, colors and the rest</Link>
           </Button>
-        </div>
+        </Appear>
         <ol className="flex min-w-0 flex-col gap-10">
           <InstallStep
             number={1}
@@ -244,17 +209,12 @@ function Phone({
   )
 }
 
-function Column({
-  className,
-  children,
-}: {
-  className?: string
-  children: React.ReactNode
-}) {
+function Column({ className, ...props }: React.ComponentProps<typeof Appear>) {
   return (
-    <div className={cn("flex min-w-0 flex-col gap-6 *:max-w-none", className)}>
-      {children}
-    </div>
+    <Appear
+      className={cn("flex min-w-0 flex-col gap-6 *:max-w-none", className)}
+      {...props}
+    />
   )
 }
 
@@ -288,7 +248,11 @@ function InstallStep({
   children: React.ReactNode
 }) {
   return (
-    <li className="flex min-w-0 flex-col gap-4">
+    <Appear
+      as="li"
+      delay={(number - 1) * 90}
+      className="flex min-w-0 flex-col gap-4"
+    >
       <h3 className="flex items-center gap-3 text-[17px]/5 font-semibold">
         <span
           aria-hidden
@@ -299,6 +263,6 @@ function InstallStep({
         {title}
       </h3>
       {children}
-    </li>
+    </Appear>
   )
 }

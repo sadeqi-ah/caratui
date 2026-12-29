@@ -19,6 +19,7 @@ export function PreviewFrame({
   decorative = false,
   running = false,
   onReady,
+  onShown,
   className,
   ...props
 }: Omit<React.ComponentProps<"iframe">, "ref" | "src" | "name"> & {
@@ -35,6 +36,8 @@ export function PreviewFrame({
   running?: boolean
   /** Once the page is there, in its theme. */
   onReady?: () => void
+  /** Once a decorative one can be seen. */
+  onShown?: () => void
 }) {
   const ref = React.useRef<HTMLIFrameElement>(null)
   const isStill = decorative && !running
@@ -58,6 +61,11 @@ export function PreviewFrame({
     if (isStill && ref.current) return whenNear(ref.current, name, setStill)
   }, [isStill, name])
 
+  const shown = React.useEffectEvent(() => onShown?.())
+  React.useEffect(() => {
+    if (isReady) shown()
+  }, [isReady])
+
   return (
     <iframe
       ref={ref}
@@ -76,7 +84,8 @@ export function PreviewFrame({
       })}
       className={cn(
         "block border-0",
-        decorative && "pointer-events-none",
+        decorative &&
+          "pointer-events-none transition-opacity duration-500 motion-reduce:transition-none",
         // It only gets the theme of the site here, and would flash.
         decorative && !isReady && "opacity-0",
         className

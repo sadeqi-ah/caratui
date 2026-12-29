@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { Appear } from "@/components/site/appear"
 import { BlockPicture } from "@/components/site/block-picture"
 import { blocks } from "@/docs/pages"
 import { cn } from "@/lib/utils"
@@ -45,7 +46,7 @@ for (const { name } of blocks)
 
 export default function BlocksPage() {
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
+    <main className="animate-page-in mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
       <header className="flex flex-col gap-3">
         <h1 className="text-[2.5rem]/12 font-extrabold">Blocks</h1>
         <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
@@ -63,7 +64,13 @@ export default function BlocksPage() {
             className={cn("grid grid-cols-1 gap-x-6 gap-y-10", className)}
           >
             {names.map((name) => (
-              <BlockCard key={name} name={name} />
+              <Appear
+                key={name}
+                as="li"
+                className="flex min-w-0 flex-col gap-4"
+              >
+                <BlockCard name={name} />
+              </Appear>
             ))}
           </ul>
         </section>
@@ -77,7 +84,7 @@ function BlockCard({ name }: { name: string }) {
   if (!block) throw new Error(`There is no block ${name}`)
 
   return (
-    <li className="flex min-w-0 flex-col gap-4">
+    <>
       <div className="overflow-hidden rounded-[32px] bg-primary-tint sm:rounded-[40px]">
         {name === "wallet-home" ? (
           <WalletStage />
@@ -102,7 +109,7 @@ function BlockCard({ name }: { name: string }) {
         </h3>
         <p className="text-pretty text-muted-foreground">{block.description}</p>
       </div>
-    </li>
+    </>
   )
 }
 

@@ -52,7 +52,7 @@ const problems = [
 export default function InstallPage() {
   return (
     <>
-      <main className="mx-auto flex w-full max-w-180 min-w-0 flex-col gap-14 pt-6 pb-16 lg:pt-10">
+      <main className="animate-page-in mx-auto flex w-full max-w-180 min-w-0 flex-col gap-14 pt-6 pb-16 lg:pt-10">
         <header className="flex flex-col gap-3">
           <h1 className="text-[2.5rem]/12 font-extrabold">Install</h1>
           <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
