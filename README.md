@@ -43,4 +43,6 @@ With the site running, open [localhost:3000](http://localhost:3000). It has the 
 - `registry.json` lists every item and the theme colors.
 - `/showcase` shows every state of every component on one page.
 
-Carat is not made by TON or Telegram.
+## License
+
+[MIT](LICENSE). Carat is not made by TON or Telegram.
