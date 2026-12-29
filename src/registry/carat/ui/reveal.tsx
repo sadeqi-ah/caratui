@@ -13,6 +13,7 @@ function Reveal({
   as: Comp = "div",
   open,
   appear = false,
+  horizontal = false,
   onClosed,
   className,
   children,
@@ -22,6 +23,8 @@ function Reveal({
   open: boolean
   /** Also moves when it is there for the first time. */
   appear?: boolean
+  /** Changes its width, for something in a row. */
+  horizontal?: boolean
   /** Once nothing of it is left to see. */
   onClosed?: () => void
 }) {
@@ -62,14 +65,32 @@ function Reveal({
       data-slot="reveal"
       inert={!open}
       className={cn(
-        "grid w-full min-w-0 grid-cols-[minmax(0,1fr)] transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-        open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0",
-        moves && "starting:grid-rows-[0fr] starting:opacity-0",
+        "grid min-w-0 duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+        horizontal
+          ? [
+              "transition-[grid-template-columns,opacity]",
+              open ? "grid-cols-[1fr]" : "grid-cols-[0fr]",
+              moves && "starting:grid-cols-[0fr]",
+            ]
+          : [
+              "w-full grid-cols-[minmax(0,1fr)] transition-[grid-template-rows,opacity]",
+              open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+              moves && "starting:grid-rows-[0fr]",
+            ],
+        !open && "opacity-0",
+        moves && "starting:opacity-0",
         className
       )}
       {...props}
     >
-      <div className="min-h-0 min-w-0 overflow-y-clip">{children}</div>
+      <div
+        className={cn(
+          "min-h-0 min-w-0",
+          horizontal ? "overflow-x-clip" : "overflow-y-clip"
+        )}
+      >
+        {children}
+      </div>
     </Element>
   )
 }

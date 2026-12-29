@@ -1,12 +1,15 @@
 "use client"
 
 import * as React from "react"
+import { ScrollArea as ScrollAreaPrimitive } from "radix-ui"
 import { useComposedRefs } from "radix-ui/internal"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import { BadgeCount } from "@/registry/carat/ui/badge"
 import { Button } from "@/registry/carat/ui/button"
 import { CopyButton } from "@/registry/carat/ui/copy-button"
+import { ScrollBar } from "@/registry/carat/ui/scroll-area"
 import { ShimmerText } from "@/registry/carat/ui/shimmer-text"
 
 // This close to the end counts as the end, in pixels.
@@ -21,6 +24,10 @@ function MessageList({
   className,
   contentClassName,
   following = false,
+  sticky = false,
+  jumpKey,
+  count = 0,
+  onEndChange,
   endLabel = "Go to the newest message",
   children,
   onScroll,
@@ -29,6 +36,14 @@ function MessageList({
 }: React.ComponentProps<"div"> & {
   /** Set it while an answer is being written. */
   following?: boolean
+  /** Also stays at the end when a whole message is added, as between people. */
+  sticky?: boolean
+  /** Goes to the end when it changes, such as the id of what people just sent. */
+  jumpKey?: React.Key
+  /** How many new messages wait at the end, for the button that goes there. */
+  count?: number
+  /** Whether the end is in sight, such as to mark messages as read. */
+  onEndChange?: (isAtEnd: boolean) => void
   /** The name of the button that goes to the end. */
   endLabel?: string
   /** For the column of messages, such as its width. */
@@ -50,6 +65,18 @@ function MessageList({
     if (isStuck.current) goToEnd()
   }, [following])
 
+  const [firstJump] = React.useState(jumpKey)
+  React.useLayoutEffect(() => {
+    if (jumpKey === firstJump) return
+    isStuck.current = true
+    goToEnd()
+  }, [jumpKey, firstJump])
+
+  const endChanged = React.useEffectEvent((isAtEnd: boolean) =>
+    onEndChange?.(isAtEnd)
+  )
+  React.useEffect(() => endChanged(!isAway), [isAway])
+
   React.useEffect(() => {
     const list = listRef.current
     const content = contentRef.current
@@ -59,20 +86,20 @@ function MessageList({
       // The room also gets smaller when the prompt grows or a keyboard opens.
       const isResized = list.clientHeight !== height
       height = list.clientHeight
-      if (isStuck.current && (following || isResized)) goToEnd()
+      if (isStuck.current && (following || sticky || isResized)) goToEnd()
       setAway(getDistance(list) > nearEnd)
     })
     observer.observe(list)
     observer.observe(content)
     return () => observer.disconnect()
-  }, [following])
+  }, [following, sticky])
 
   return (
-    <div
+    <ScrollAreaPrimitive.Root
       data-slot="message-list"
       className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", className)}
     >
-      <div
+      <ScrollAreaPrimitive.Viewport
         ref={composedRef}
         role="log"
         // Lets people scroll it with the keyboard.
@@ -94,21 +121,22 @@ function MessageList({
           if (event.deltaY < 0 && event.currentTarget.scrollTop > 0)
             isStuck.current = false
         }}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-lg -outline-offset-2 outline-ring focus-visible:outline-2"
+        className="min-h-0 w-full flex-1 overscroll-contain rounded-lg -outline-offset-2 outline-ring focus-visible:outline-2 [&>div]:flex! [&>div]:min-h-full [&>div]:flex-col"
         {...props}
       >
         <div
           ref={contentRef}
-          className={cn("flex min-w-0 flex-col gap-6", contentClassName)}
+          className={cn("flex min-w-0 grow flex-col gap-6", contentClassName)}
         >
           {children}
         </div>
-      </div>
+      </ScrollAreaPrimitive.Viewport>
+      <ScrollBar />
       <Button
         type="button"
         size="icon-sm"
         variant="secondary"
-        aria-label={endLabel}
+        aria-label={count > 0 ? `${endLabel}, ${count}` : endLabel}
         onClick={() => {
           isStuck.current = true
           const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -116,7 +144,8 @@ function MessageList({
           listRef.current?.focus({ preventScroll: true })
         }}
         className={cn(
-          "absolute inset-x-0 bottom-3 mx-auto size-9 bg-popover text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] transition-[opacity,scale,visibility] duration-200 hover:bg-[var(--surface-accent,var(--accent))]",
+          "absolute inset-x-0 bottom-3 mx-auto h-9 w-fit min-w-9 bg-popover text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] transition-[opacity,scale,visibility] duration-200 hover:bg-[var(--surface-accent,var(--accent))]",
+          count > 0 && "gap-1.5 ps-2.5 pe-2",
           !isAway && "invisible scale-75 opacity-0"
         )}
       >
@@ -128,8 +157,12 @@ function MessageList({
           remixicon="RiArrowDownLine"
           aria-hidden
         />
+        <BadgeCount
+          count={count}
+          className="bg-primary text-primary-foreground"
+        />
       </Button>
-    </div>
+    </ScrollAreaPrimitive.Root>
   )
 }
 

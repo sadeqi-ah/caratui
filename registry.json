@@ -1543,8 +1543,10 @@
       "dependencies": ["radix-ui"],
       "registryDependencies": [
         "utils",
+        "@carat/badge",
         "@carat/button",
         "@carat/copy-button",
+        "@carat/scroll-area",
         "@carat/shimmer-text"
       ],
       "css": {
@@ -1677,6 +1679,133 @@
       "files": [
         { "path": "src/registry/carat/blocks/chat/components/chat.tsx", "type": "registry:component" },
         { "path": "src/registry/carat/blocks/chat/components/chat-sample.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat bubble",
+      "description": "Messages between people, with their time, status, quotes, photos and files.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/input"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-bubble.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "chat-list",
+      "type": "registry:ui",
+      "title": "Chat list",
+      "description": "The chats of someone, with what is new, drafts and who is typing.",
+      "categories": ["messaging"],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/badge", "@carat/blob-indicator", "@carat/chat-bubble", "@carat/hover-highlight"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-list.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "The scrolling messages of a chat, with its header, days and a pinned message.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/button", "@carat/input", "@carat/message"],
+      "files": [
+        { "path": "src/registry/carat/ui/conversation.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "chat-input",
+      "type": "registry:ui",
+      "title": "Chat input",
+      "description": "Where people write to each other, with files, emojis and a microphone.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/button", "@carat/input", "@carat/popover", "@carat/reactions", "@carat/reveal", "@carat/textarea"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/use-voice-recorder.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "message-menu",
+      "type": "registry:ui",
+      "title": "Message menu",
+      "description": "Reactions and actions for a message, by holding it or with a right click.",
+      "categories": ["messaging"],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/context-menu"],
+      "files": [
+        { "path": "src/registry/carat/ui/message-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "Emojis under a message, with how many people chose each.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/hover-highlight", "@carat/input", "@carat/reveal", "@carat/text-swap"],
+      "files": [
+        { "path": "src/registry/carat/ui/reactions.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "voice-message",
+      "type": "registry:ui",
+      "title": "Voice message",
+      "description": "A sound with a wave to drag, a speed and a dot until it is heard.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/reveal", "@carat/text-swap"],
+      "files": [
+        { "path": "src/registry/carat/ui/voice-message.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "chat-money",
+      "type": "registry:ui",
+      "title": "Chat money",
+      "description": "A payment or a request for one, as a message in a chat.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/reveal", "@carat/text-swap"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-money.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "typing",
+      "type": "registry:ui",
+      "title": "Typing",
+      "description": "Three dots that move while someone writes.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes typing-dot": {
+          "0%, 60%, 100%": {
+            "opacity": "0.4",
+            "translate": "0 0"
+          },
+          "30%": {
+            "opacity": "1",
+            "translate": "0 -3px"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/typing.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "messenger",
+      "type": "registry:block",
+      "title": "Messenger",
+      "description": "Chats between people and in groups, on a phone and on a wide screen.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/alert-dialog", "@carat/attachment", "@carat/avatar", "@carat/button", "@carat/chat-bubble", "@carat/chat-input", "@carat/chat-list", "@carat/chat-money", "@carat/conversation", "@carat/dropdown-menu", "@carat/input-group", "@carat/message-menu", "@carat/reactions", "@carat/reveal", "@carat/scroll-area", "@carat/typing", "@carat/voice-message"],
+      "files": [
+        { "path": "src/registry/carat/blocks/messenger/components/messenger.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/messenger/components/messenger-messages.tsx", "type": "registry:component" },
+        { "path": "src/registry/carat/blocks/messenger/components/messenger-sample.ts", "type": "registry:component" }
       ]
     },
     {

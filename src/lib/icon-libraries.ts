@@ -60,6 +60,15 @@ import UserIcon from "@hugeicons/core-free-icons/UserIcon"
 import ViewIcon from "@hugeicons/core-free-icons/ViewIcon"
 import ViewOffSlashIcon from "@hugeicons/core-free-icons/ViewOffSlashIcon"
 import Wallet01Icon from "@hugeicons/core-free-icons/Wallet01Icon"
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon"
+import Call02Icon from "@hugeicons/core-free-icons/Call02Icon"
+import Mic01Icon from "@hugeicons/core-free-icons/Mic01Icon"
+import NotificationOff01Icon from "@hugeicons/core-free-icons/NotificationOff01Icon"
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon"
+import PinIcon from "@hugeicons/core-free-icons/PinIcon"
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon"
+import SmileIcon from "@hugeicons/core-free-icons/SmileIcon"
+import TickDouble02Icon from "@hugeicons/core-free-icons/TickDouble02Icon"
 
 /** Shown in this order. The first one is the recommended default. */
 export const iconLibraries = {
@@ -134,4 +143,13 @@ export const hugeicons = {
   SquareLock02Icon,
   Tick02Icon,
   Wallet01Icon,
+  ArrowTurnBackwardIcon,
+  Call02Icon,
+  Mic01Icon,
+  NotificationOff01Icon,
+  PauseIcon,
+  PinIcon,
+  PlayIcon,
+  SmileIcon,
+  TickDouble02Icon,
 }
