@@ -30,18 +30,19 @@ export default async function PreviewPage({
     )
   const page = pages.find((page) => page.name === name)
   if (!page) notFound()
-  const { onPage, bare } = page.content
+  const isExample = !page.content.screen && page.kind !== "Blocks"
 
   return (
     <PreviewRoot>
-      {bare ? (
-        <Example name={name} />
+      {page.content.bare ? (
+        <div className={cn("min-h-dvh", isExample && "example-surface")}>
+          <Example name={name} />
+        </div>
       ) : (
         <main
-          data-surface={onPage ? undefined : "card"}
           className={cn(
             "flex min-h-dvh flex-col items-center justify-center p-5 sm:p-8",
-            onPage ? "bg-background" : "bg-card"
+            isExample ? "example-surface" : "bg-background"
           )}
         >
           <Example name={name} />

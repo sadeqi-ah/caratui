@@ -80,7 +80,6 @@ export default async function ComponentPage({
             title={page.title}
             code={source}
             height={content.height}
-            onPage={content.onPage}
           />
         )}
         <DocsSection id="install" title="Install">

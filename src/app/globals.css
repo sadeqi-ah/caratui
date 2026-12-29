@@ -13,6 +13,20 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+/* Behind every example. Neither the page nor a card, so both stand out on it. */
+:root,
+.light {
+  --example: color-mix(in srgb, var(--foreground) 3%, var(--background));
+}
+.dark {
+  --example: color-mix(in srgb, var(--foreground) 5%, var(--background));
+}
+
+@utility example-surface {
+  --background: var(--example);
+  background-color: var(--example);
+}
+
 @layer base {
   html {
     scroll-padding-top: 5.5rem;

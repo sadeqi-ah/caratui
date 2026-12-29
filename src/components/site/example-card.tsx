@@ -24,11 +24,8 @@ export function ExampleCard({
   const id = React.useId()
 
   return (
-    <div
-      data-surface="card"
-      className="flex min-w-0 flex-col overflow-hidden rounded-3xl bg-card"
-    >
-      {children}
+    <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl bg-card">
+      <div className="example-surface">{children}</div>
       <div id={id} hidden={!open} className="border-t border-border">
         <CodeText
           label={`Code: ${title}`}

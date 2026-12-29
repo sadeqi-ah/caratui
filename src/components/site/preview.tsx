@@ -37,21 +37,17 @@ export function Preview({
   title,
   code,
   height = 320,
-  onPage = false,
 }: {
   name: string
   title: string
   code: string
   height?: number
-  onPage?: boolean
 }) {
   const [isSiteDark] = useDarkTheme()
   const [picked, setPicked] = React.useState<boolean | null>(null)
   const [phone, setPhone] = React.useState(false)
   const [rtl, setRtl] = React.useState(false)
   const dark = picked ?? isSiteDark
-  // The color around it shows where the page of the example ends.
-  const framed = onPage || phone
 
   return (
     <ExampleCard
@@ -83,7 +79,8 @@ export function Preview({
       <div
         className={cn(
           dark ? "dark" : "light",
-          framed ? "bg-primary-tint p-3" : "bg-card"
+          // The color around it shows where the phone ends.
+          phone && "bg-primary-tint p-3"
         )}
       >
         <PreviewFrame
@@ -92,7 +89,7 @@ export function Preview({
           dark={dark}
           rtl={rtl}
           style={{ height, maxWidth: phone ? 374 : undefined }}
-          className={cn("mx-auto w-full", framed && "rounded-2xl")}
+          className={cn("mx-auto w-full", phone && "rounded-2xl")}
         />
       </div>
     </ExampleCard>

@@ -2,11 +2,8 @@
 export type Content = {
   /** Under the title of the page. The description of the item by default. */
   lead?: string
-  /**
-   * Shown on the color of a page instead of a card, for parts that bring a card
-   * of their own.
-   */
-  onPage?: boolean
+  /** Made smaller in the list of components, so more of it shows at once. */
+  large?: boolean
   /** Without space around it, for what belongs at the edge of the screen. */
   bare?: boolean
   /** Changes its form on a computer, so its preview has the size of a screen. */
@@ -22,7 +19,7 @@ export type Content = {
 }
 
 /** Parts that only work inside other items, so they have no page. */
-export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "shimmer-text"]
+export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "shimmer-text", "reveal"]
 
 export const content: Record<string, Content> = {
   button: {
@@ -79,9 +76,9 @@ export const content: Record<string, Content> = {
       "Both `.` and `,` start the decimals, since many keyboards have only one of them.",
     ],
   },
-  "token-amount": { onPage: true, height: 400 },
+  "token-amount": { large: true, height: 400 },
   "token-list": {
-    onPage: true,
+    large: true,
     height: 460,
     notes: [
       "You decide which tokens match the search, so results can come from your server too.",
@@ -90,7 +87,7 @@ export const content: Record<string, Content> = {
     ],
   },
   passcode: {
-    onPage: true,
+    large: true,
     height: 640,
     notes: [
       "Check the digits, count the tries and lock on your server or in the secure storage of the device. The page can be changed by whoever holds the phone.",
@@ -112,7 +109,7 @@ export const content: Record<string, Content> = {
     ],
   },
   transactions: {
-    onPage: true,
+    large: true,
     height: 400,
     notes: [
       "`type` and `status` set the icon and the color. Say the same in the description, for people who cannot see either.",
@@ -124,11 +121,11 @@ export const content: Record<string, Content> = {
       "Hidden amounts are not in the page at all, so nothing leaks to a screen reader or a screenshot.",
     ],
   },
-  "wallet-actions": { onPage: true, height: 240 },
-  assets: { onPage: true, height: 360 },
-  recipient: { onPage: true, height: 360 },
-  quote: { onPage: true, height: 340 },
-  "wallet-options": { onPage: true, height: 360 },
+  "wallet-actions": { large: true, height: 240 },
+  assets: { large: true, height: 360 },
+  recipient: { large: true, height: 360 },
+  quote: { large: true, height: 340 },
+  "wallet-options": { large: true, height: 360 },
   "app-request": {
     height: 400,
     notes: [
@@ -143,9 +140,9 @@ export const content: Record<string, Content> = {
       'Use `variant="line"` for tabs without the bar.',
     ],
   },
-  card: { onPage: true, height: 360 },
+  card: { large: true, height: 360 },
   item: {
-    onPage: true,
+    large: true,
     notes: [
       "To make a whole row respond, give it a link, a button or a label with `asChild`.",
       "A second `ItemContent` becomes the trailing amount.",
@@ -227,13 +224,18 @@ export const content: Record<string, Content> = {
   progress: {
     notes: ["Set `value={null}` while nobody can tell how much is done."],
   },
-  accordion: { onPage: true, height: 340 },
+  accordion: { large: true, height: 340 },
   empty: { height: 360 },
-  "scroll-fade": { onPage: true, height: 360 },
+  "scroll-area": {
+    height: 340,
+    notes: [
+      "The bar shows while the pointer is over it. Set `type=\"always\"` to keep it there.",
+      'For a row that goes sideways, set `orientation="horizontal"`.',
+    ],
+  },
+  "scroll-fade": { height: 360 },
   "bottom-bar": {
-    onPage: true,
     bare: true,
-    picture: { width: 340, height: 244 },
     height: 360,
     notes: [
       "Give the page about `pb-28`, so its end is not under the bar.",
@@ -241,7 +243,7 @@ export const content: Record<string, Content> = {
     ],
   },
   "page-header": {
-    onPage: true,
+    large: true,
     bare: true,
     height: 240,
     notes: [
@@ -267,14 +269,14 @@ export const content: Record<string, Content> = {
     ],
   },
   table: {
-    onPage: true,
+    large: true,
     height: 340,
     notes: [
       "On phones, show the same data as `Item` rows, or use the data table, which does that for you.",
     ],
   },
   "data-table": {
-    onPage: true,
+    large: true,
     screen: true,
     height: 640,
     notes: [
@@ -282,7 +284,7 @@ export const content: Record<string, Content> = {
       "When your server does the work, pass `rowCount` and load what `onQueryChange` asks for.",
     ],
   },
-  stat: { onPage: true, height: 260 },
+  stat: { large: true, height: 260 },
   "line-chart": {
     lead: "How something changes over time. Point at it, drag a finger over it or use the arrow keys to see the number of a moment.",
     height: 340,
@@ -485,14 +487,14 @@ export const content: Record<string, Content> = {
     ],
   },
   "side-cards": {
-    onPage: true,
+    large: true,
     screen: true,
     bare: true,
     picture: { width: 1024, height: 740 },
     height: 640,
   },
   "top-nav": {
-    onPage: true,
+    large: true,
     screen: true,
     bare: true,
     height: 440,
@@ -502,7 +504,7 @@ export const content: Record<string, Content> = {
     ],
   },
   sidebar: {
-    onPage: true,
+    large: true,
     screen: true,
     bare: true,
     picture: { width: 1024, height: 740 },
@@ -600,7 +602,7 @@ export const content: Record<string, Content> = {
     ],
   },
   chat: {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "It has sample answers. `answer` is where your model goes: a function that gives the parts of an answer as they arrive.",
@@ -608,7 +610,7 @@ export const content: Record<string, Content> = {
     ],
   },
   "sign-in": {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "`actions` is where your server goes. Each one gives nothing back when it worked, or a sentence to show.",
@@ -617,7 +619,7 @@ export const content: Record<string, Content> = {
     ],
   },
   settings: {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "The profile is saved with the bar at the end. Switches save themselves, and go back when that fails.",
@@ -625,16 +627,16 @@ export const content: Record<string, Content> = {
       "Plan and payments is an empty page for your own.",
     ],
   },
-  dashboard: { onPage: true, bare: true },
+  dashboard: { large: true, bare: true },
   send: {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "`SendPage` is a page of its own for phones, and `SendDialog` shows the same steps in a window, for websites.",
     ],
   },
   swap: {
-    onPage: true,
+    large: true,
     bare: true,
     lead: "Changes one token for another, with a live rate, slippage and a warning for bad prices.",
     notes: [
@@ -642,17 +644,17 @@ export const content: Record<string, Content> = {
       "A rate that costs more than 5% opens the costs, says what is lost in dollars, and turns the button red.",
     ],
   },
-  "wallet-home": { onPage: true, bare: true },
-  "transaction-history": { onPage: true },
+  "wallet-home": { large: true, bare: true },
+  "transaction-history": { large: true },
   "connect-wallet": {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "It does not talk to the network itself. `connect` is where the TON Connect SDK goes.",
     ],
   },
   "wallet-requests": {
-    onPage: true,
+    large: true,
     bare: true,
     notes: [
       "Confirm stays off until `preview`, a test run of the transaction, is there.",

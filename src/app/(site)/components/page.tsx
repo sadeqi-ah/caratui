@@ -15,19 +15,12 @@ export const metadata: Metadata = {
 
 async function Sample({ name, title, content }: DocsPage) {
   const { default: Example } = await import(`@/examples/${name}`)
-  // Large ones are made smaller, so more of them shows at once.
-  const isLarge = content.onPage || (content.height ?? 0) > 400
-  // Windows have the color of a card, so they would not stand out on one.
-  const onPage = content.onPage || openPictures.includes(name)
+  const isLarge = content.large || (content.height ?? 0) > 400
 
   return (
     <div
-      data-surface={onPage ? undefined : "card"}
-      className={cn(
-        // The transform keeps what is fixed to the screen inside.
-        "flex h-72 translate-0 justify-center overflow-hidden rounded-3xl",
-        onPage ? "bg-primary-tint" : "bg-card"
-      )}
+      // The transform keeps what is fixed to the screen inside.
+      className="example-surface flex h-72 translate-0 justify-center overflow-hidden rounded-3xl"
     >
       {content.picture ? (
         <div className="size-full self-start px-4 pt-4">
@@ -48,7 +41,8 @@ async function Sample({ name, title, content }: DocsPage) {
                 <Example />
               </OpenOnPress>
             ) : content.bare ? (
-              <div className="w-full overflow-hidden rounded-3xl bg-background">
+              // A bar has the edge of the screen on its page, and the middle here.
+              <div className="w-full *:data-[slot=bottom-bar]:static">
                 <Example />
               </div>
             ) : (
