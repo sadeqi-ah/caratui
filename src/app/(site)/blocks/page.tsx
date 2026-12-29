@@ -49,7 +49,7 @@ export default function BlocksPage() {
       <header className="flex flex-col gap-3">
         <h1 className="text-[2.5rem]/12 font-extrabold">Blocks</h1>
         <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">
-          Whole pages with sample data. Add one, then make it yours.
+          Whole pages with sample data. Try them here, add one, then make it yours.
         </p>
       </header>
       {groups.map(({ title, names, className }) => (
@@ -77,11 +77,8 @@ function BlockCard({ name }: { name: string }) {
   if (!block) throw new Error(`There is no block ${name}`)
 
   return (
-    <li className="group/card relative flex min-w-0 flex-col gap-4">
-      <div
-        aria-hidden
-        className="overflow-hidden rounded-[32px] bg-primary-tint sm:rounded-[40px]"
-      >
+    <li className="flex min-w-0 flex-col gap-4">
+      <div className="overflow-hidden rounded-[32px] bg-primary-tint sm:rounded-[40px]">
         {name === "wallet-home" ? (
           <WalletStage />
         ) : name === "dashboard" || name === "chat" ? (
@@ -98,7 +95,7 @@ function BlockCard({ name }: { name: string }) {
         <h3 className="text-xl/7 font-extrabold">
           <Link
             href={block.href}
-            className="outline-hidden transition-colors duration-150 group-hover/card:text-link after:absolute after:inset-0 after:rounded-[32px] after:inset-ring-ring focus-visible:after:inset-ring-2 sm:after:rounded-[40px]"
+            className="rounded-lg outline-offset-4 outline-ring transition-colors duration-150 hover:text-link focus-visible:outline-2"
           >
             {block.title}
           </Link>

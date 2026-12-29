@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { Moon } from "@/components/example-icons"
 import { Logo } from "@/components/site/logo"
 import { SiteSearch } from "@/components/site/site-search"
+import { groupLinks } from "@/docs/group-links"
 import type { PageLink } from "@/docs/pages"
 import { useDarkTheme } from "@/lib/theme"
 import { Button } from "@/registry/carat/ui/button"
@@ -43,24 +44,22 @@ export function SiteHeader({ links }: { links: PageLink[] }) {
           </TopNavLink>
         ))}
         <TopNavMore>
-          {(["Start", "Base", "AI", "Wallet", "Blocks"] as const).map((group) => (
+          {groupLinks(links).map(([group, links]) => (
             <li key={group}>
-              <h2 className="px-3 pt-6 pb-1 text-[13px]/[18px] font-bold text-muted-foreground">
+              <h2 className="px-3 pt-8 pb-1 text-xl/7 font-extrabold">
                 {group}
               </h2>
               <ul>
-                {links
-                  .filter((link) => link.group === group)
-                  .map((link) => (
+                {links.map((link) => (
                     <TopNavLink
                       key={link.href}
                       asChild
                       active={pathname === link.href}
-                      className="text-base/5 font-medium"
+                      className="text-base/5 font-medium text-muted-foreground"
                     >
                       <Link href={link.href}>{link.title}</Link>
                     </TopNavLink>
-                  ))}
+                ))}
               </ul>
             </li>
           ))}

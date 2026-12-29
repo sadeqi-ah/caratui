@@ -43,7 +43,6 @@ export default function HomePage() {
           </div>
         </header>
         <div
-          aria-hidden
           className="flex justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-8 pt-8 max-sm:h-100 sm:rounded-[40px] sm:py-8"
         >
           <Phone name="wallet-home" />
@@ -140,8 +139,6 @@ export default function HomePage() {
           </Button>
         </div>
         <div
-          inert
-          aria-hidden
           className="flex h-110 justify-center gap-6 overflow-hidden rounded-[32px] bg-primary-tint px-5 pt-8 sm:h-140 sm:rounded-[40px] sm:px-10 sm:pt-12"
         >
           {(["en", "fa"] as const).map((language) => (
@@ -179,7 +176,6 @@ export default function HomePage() {
           </Button>
         </div>
         <div
-          aria-hidden
           className="overflow-hidden rounded-[32px] bg-primary-tint ps-5 pt-5 sm:ps-10 sm:pt-10"
         >
           <BlockPicture

@@ -18,6 +18,7 @@ export function PreviewFrame({
   rtl = false,
   decorative = false,
   running = false,
+  onReady,
   className,
   ...props
 }: Omit<React.ComponentProps<"iframe">, "ref" | "src" | "name"> & {
@@ -32,6 +33,8 @@ export function PreviewFrame({
   decorative?: boolean
   /** Runs its code even if it is decorative, for a window that opens itself. */
   running?: boolean
+  /** Once the page is there, in its theme. */
+  onReady?: () => void
 }) {
   const ref = React.useRef<HTMLIFrameElement>(null)
   const isStill = decorative && !running
@@ -61,7 +64,10 @@ export function PreviewFrame({
       data-preview
       {...(isStill ? { srcDoc: still } : { src: `${basePath}/preview/${name}` })}
       title={title}
-      onLoad={update}
+      onLoad={() => {
+        update()
+        onReady?.()
+      }}
       {...(decorative && {
         inert: true,
         "aria-hidden": true,

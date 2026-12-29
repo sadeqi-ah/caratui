@@ -4,7 +4,7 @@
 // focus, close with the page's keys and hide the rest from screen readers. These
 // only borrow its classes, so they follow every change of its look.
 
-import { Copy, Pencil, Share, Trash } from "@/components/example-icons"
+import { Copy, Pencil, Trash } from "@/components/example-icons"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 import ModelPickerExample from "@/examples/model-picker"
 import SelectExample from "@/examples/select"
@@ -13,7 +13,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
 } from "@/registry/carat/ui/alert-dialog"
-import { Avatar, AvatarFallback } from "@/registry/carat/ui/avatar"
 import { Button } from "@/registry/carat/ui/button"
 import { Calendar } from "@/registry/carat/ui/calendar"
 import { Combobox } from "@/registry/carat/ui/combobox"
@@ -91,13 +90,11 @@ function Menu({
 }
 
 function Row({
-  highlighted = false,
   destructive = false,
   detail,
   checked,
   children,
 }: {
-  highlighted?: boolean
   destructive?: boolean
   detail?: string
   /** Leave it out where nothing can be picked. */
@@ -108,7 +105,6 @@ function Row({
     <div
       className={cn(
         menuItemClasses,
-        highlighted && "bg-[var(--surface-accent,var(--accent))]",
         destructive &&
           "text-[color:var(--danger,var(--destructive))] [&>svg]:text-current!"
       )}
@@ -132,32 +128,13 @@ function Row({
 export function MenuPicture() {
   return (
     <Menu>
-      <Row highlighted>
+      <Row>
         <Copy />
         Copy address
       </Row>
       <Row>
         <Pencil />
         Rename
-      </Row>
-      <Row destructive>
-        <Trash />
-        Remove
-      </Row>
-    </Menu>
-  )
-}
-
-export function ContextMenuPicture() {
-  return (
-    <Menu className="min-w-60">
-      <Row highlighted>
-        <Copy />
-        Copy address
-      </Row>
-      <Row>
-        <Share />
-        Share
       </Row>
       <Row destructive>
         <Trash />
@@ -175,7 +152,7 @@ export function SelectPicture() {
         <Row detail="1,204.5" checked>
           Gram
         </Row>
-        <Row detail="540" checked={false} highlighted>
+        <Row detail="540" checked={false}>
           Tether
         </Row>
         <Row detail="12,000" checked={false}>
@@ -199,7 +176,7 @@ export function ComboboxPicture() {
       <Menu className="w-full">
         <Row checked={false}>Germany</Row>
         <Row checked={false}>Iran</Row>
-        <Row checked highlighted>
+        <Row checked>
           Türkiye
         </Row>
       </Menu>
@@ -238,36 +215,6 @@ export function PopoverPicture() {
   )
 }
 
-export function HoverCardPicture() {
-  return (
-    <>
-      <p className="font-bold text-link underline underline-offset-2">
-        Nova Shop
-      </p>
-      <div
-        className={cn(
-          menuWindowClasses,
-          popoverColors,
-          "flex w-70 items-center gap-3 p-4"
-        )}
-      >
-        <Avatar>
-          <AvatarFallback>N</AvatarFallback>
-        </Avatar>
-        <div className="min-w-0 flex-1">
-          <p className="text-base/5 font-semibold">Nova Shop</p>
-          <p className="text-[13px]/[18px] font-medium text-muted-foreground">
-            since 2024
-          </p>
-        </div>
-        <Button size="sm" variant="soft">
-          Follow
-        </Button>
-      </div>
-    </>
-  )
-}
-
 export function SheetPicture() {
   return (
     <div className="flex h-52 w-full justify-end rounded-[24px] bg-accent p-2">
@@ -282,20 +229,6 @@ export function SheetPicture() {
         </Button>
       </div>
     </div>
-  )
-}
-
-export function TooltipPicture() {
-  return (
-    <>
-      <div className="relative rounded-[12px] bg-foreground px-3 py-2 text-[13px]/[18px] font-semibold text-background">
-        Copy <span className="ps-1 font-medium opacity-60">⌘C</span>
-        <span className="absolute top-full left-1/2 -translate-x-1/2 border-x-6 border-t-6 border-x-transparent border-t-foreground" />
-      </div>
-      <Button size="icon" variant="secondary" aria-label="Copy">
-        <Copy />
-      </Button>
-    </>
   )
 }
 

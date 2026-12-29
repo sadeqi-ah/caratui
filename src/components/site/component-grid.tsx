@@ -3,24 +3,32 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { cn } from "@/lib/utils"
+import { Chevron } from "@/components/example-icons"
+import type { Kind } from "@/docs/categories"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/carat/ui/tabs"
 
 export type Card = {
   href: string
   title: string
-  group: string
   sample: React.ReactNode
 }
 
+export type CardGroup = { title: string; kind: Kind; cards: Card[] }
+
 const filters = ["All", "Base", "AI", "Wallet"]
 
-/** Every component as a card, with the title of the page above it. */
+/** Examples link to places that this page does not have. */
+function stayHere(event: React.MouseEvent) {
+  const link = (event.target as Element).closest("a")
+  if (link?.getAttribute("href")?.startsWith("#")) event.preventDefault()
+}
+
+/** Every component as a card to try, with the title of the page above it. */
 export function ComponentGrid({
-  cards,
+  groups,
   children,
 }: {
-  cards: Card[]
+  groups: CardGroup[]
   children: React.ReactNode
 }) {
   const [filter, setFilter] = React.useState("All")
@@ -39,35 +47,36 @@ export function ComponentGrid({
           </TabsList>
         </Tabs>
       </div>
-      {filters.slice(1).map((group) => (
+      {groups.map(({ title, kind, cards }) => (
         <section
-          key={group}
-          aria-label={group}
-          hidden={filter !== "All" && filter !== group}
+          key={title}
+          aria-label={title}
+          hidden={filter !== "All" && filter !== kind}
           className="flex flex-col gap-6 [&[hidden]]:hidden"
         >
-          <h2 className="text-[26px]/8.5 font-extrabold">{group}</h2>
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-8 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {cards
-              .filter((card) => card.group === group)
-              .map((card) => (
-                <li
-                  key={card.href}
-                  className="group/card relative flex min-w-0 flex-col gap-3 [contain-intrinsic-size:auto_15rem] [content-visibility:auto]"
+          <h2 className="text-[26px]/8.5 font-extrabold">{title}</h2>
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((card) => (
+              <li
+                key={card.href}
+                className="flex min-w-0 flex-col gap-2 [contain-intrinsic-size:auto_21rem] [content-visibility:auto]"
+              >
+                <div
+                  role="group"
+                  aria-label={`${card.title}, an example`}
+                  onClickCapture={stayHere}
                 >
                   {card.sample}
-                  <Link
-                    href={card.href}
-                    className={cn(
-                      "ps-2 text-[17px]/5 font-semibold outline-hidden transition-colors duration-150 group-hover/card:text-link",
-                      // The whole card is the link.
-                      "after:absolute after:inset-0 after:rounded-3xl after:inset-ring-ring focus-visible:after:inset-ring-2"
-                    )}
-                  >
-                    {card.title}
-                  </Link>
-                </li>
-              ))}
+                </div>
+                <Link
+                  href={card.href}
+                  className="flex items-center gap-1 self-start rounded-full px-2 py-1.5 text-[17px]/5 font-semibold outline-hidden transition-colors duration-150 inset-ring-ring hover:text-link focus-visible:inset-ring-2 [&_svg]:size-4 [&_svg]:text-muted-foreground"
+                >
+                  {card.title}
+                  <Chevron />
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       ))}

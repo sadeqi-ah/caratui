@@ -18,10 +18,10 @@ import {
   CommandShortcut,
 } from "@/registry/carat/ui/command"
 
-/** Finds any page. ⌘K or Ctrl K opens it from anywhere. */
 const isComponent = (link: PageLink) =>
-  ["Base", "AI", "Wallet"].includes(link.group)
+  ["Base", "AI", "Wallet"].includes(link.kind)
 
+/** Finds any page. ⌘K or Ctrl K opens it from anywhere. */
 export function SiteSearch({ links }: { links: PageLink[] }) {
   const [open, setOpen] = React.useState(false)
   const [search, setSearch] = React.useState("")
@@ -38,7 +38,11 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
         <CommandItem
           key={link.href}
           value={link.title}
-          keywords={isTitle ? [link.name] : [link.name, link.description]}
+          keywords={
+            isTitle
+              ? [link.name]
+              : [link.name, link.group, link.description]
+          }
           onSelect={() => {
             setOpen(false)
             router.push(link.href)
@@ -90,17 +94,15 @@ export function SiteSearch({ links }: { links: PageLink[] }) {
           <CommandList>
             {group(
               "Start",
-              links.filter((link) => link.group === "Start")
+              links.filter((link) => link.kind === "Start")
             )}
             {group(
               "Components",
-              links.filter(
-                isComponent
-              )
+              links.filter(isComponent)
             )}
             {group(
               "Blocks",
-              links.filter((link) => link.group === "Blocks")
+              links.filter((link) => link.kind === "Blocks")
             )}
           </CommandList>
           <CommandEmpty>
