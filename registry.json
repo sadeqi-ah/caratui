@@ -8,6 +8,14 @@
       "type": "registry:theme",
       "title": "Carat theme",
       "description": "Carat colors for light and dark.",
+      "css": {
+        "@layer base": {
+          "*": {
+            "scrollbar-width": "thin",
+            "scrollbar-color": "color-mix(in srgb, var(--foreground) 25%, transparent) transparent"
+          }
+        }
+      },
       "cssVars": {
         "light": {
           "background": "#F3F4F5",
@@ -884,20 +892,10 @@
       "registryDependencies": ["utils"],
       "css": {
         "@keyframes accordion-open": {
-          "from": {
-            "height": "0"
-          },
-          "to": {
-            "height": "var(--radix-accordion-content-height)"
-          }
+          "from": { "grid-template-rows": "0fr", "opacity": "0" }
         },
         "@keyframes accordion-close": {
-          "from": {
-            "height": "var(--radix-accordion-content-height)"
-          },
-          "to": {
-            "height": "0"
-          }
+          "to": { "grid-template-rows": "0fr", "opacity": "0" }
         }
       },
       "files": [
@@ -922,6 +920,28 @@
       "registryDependencies": ["utils"],
       "files": [
         { "path": "src/registry/carat/ui/blob-indicator.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "Scrolls with a thin bar that looks the same in every browser.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes scroll-bar-in": {
+          "from": { "opacity": "0" }
+        },
+        "@keyframes scroll-bar-out": {
+          "to": { "opacity": "0" }
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/carat/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -1155,9 +1175,12 @@
       "type": "registry:ui",
       "title": "Number input",
       "description": "A small number, with a button for less and one for more.",
-      "registryDependencies": ["utils", "@carat/input"],
+      "registryDependencies": ["utils", "@carat/input", "@carat/text-swap"],
       "files": [
-        { "path": "src/registry/carat/ui/number-input.tsx", "type": "registry:ui" },
+        {
+          "path": "src/registry/carat/ui/number-input.tsx",
+          "type": "registry:ui"
+        },
         { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
       ]
     },
@@ -1176,9 +1199,18 @@
       "type": "registry:ui",
       "title": "File upload",
       "description": "Takes files that are dropped, pasted or chosen, and lists them.",
-      "registryDependencies": ["utils", "@carat/button", "@carat/input", "@carat/progress"],
+      "registryDependencies": [
+        "utils",
+        "@carat/button",
+        "@carat/input",
+        "@carat/progress",
+        "@carat/reveal"
+      ],
       "files": [
-        { "path": "src/registry/carat/ui/file-upload.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/carat/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -1245,24 +1277,53 @@
       ]
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "Makes room for its content, and takes it away again.",
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/carat/ui/reveal.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "text-swap",
+      "type": "registry:ui",
+      "title": "Text swap",
+      "description": "A short text that moves when it changes.",
+      "registryDependencies": ["utils"],
+      "css": {
+        "@keyframes text-swap-in": {
+          "from": {
+            "opacity": "0",
+            "translate": "0 var(--swap-shift)",
+            "filter": "blur(2px)"
+          }
+        },
+        "@keyframes text-swap-out": {
+          "to": {
+            "opacity": "0",
+            "translate": "0 calc(var(--swap-shift) * -1)",
+            "filter": "blur(2px)"
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/carat/ui/text-swap.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "Hides what few people need behind a line of text.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
-      "css": {
-        "@keyframes collapsible-open": {
-          "from": { "height": "0" },
-          "to": { "height": "var(--radix-collapsible-content-height)" }
-        },
-        "@keyframes collapsible-close": {
-          "from": { "height": "var(--radix-collapsible-content-height)" },
-          "to": { "height": "0" }
-        }
-      },
+      "registryDependencies": ["utils", "@carat/reveal", "@carat/text-swap"],
       "files": [
-        { "path": "src/registry/carat/ui/collapsible.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/carat/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -1280,7 +1341,7 @@
       "type": "registry:ui",
       "title": "Tree",
       "description": "Folders in folders, also with the keyboard.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["utils", "@carat/reveal"],
       "files": [
         { "path": "src/registry/carat/ui/tree.tsx", "type": "registry:ui" }
       ]

@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Reveal } from "@/registry/carat/ui/reveal"
 
 type TreeItem = {
   id: string
@@ -94,8 +95,10 @@ function Tree({
   }
 
   const goTo = (index: number) => {
-    const next = listRef.current?.children[index] as HTMLElement | undefined
-    next?.focus()
+    // Without those in a folder that is closing.
+    listRef.current
+      ?.querySelectorAll<HTMLElement>("[role=treeitem]:not([inert] *)")
+      [index]?.focus()
   }
 
   const onKeyDown = (
@@ -136,22 +139,19 @@ function Tree({
     event.preventDefault()
   }
 
-  return (
-    <ul
-      ref={listRef}
-      role="tree"
-      data-slot="tree"
-      className={cn("flex w-full min-w-0 flex-col gap-0.5", className)}
-      {...props}
-    >
-      {rows.map((row, index) => {
-        const { item, level } = row
-        const isFolder = item.children !== undefined
-        const isOpen = isFolder && expanded.includes(item.id)
-        const isPicked = item.id === value
-        return (
-          <li
-            key={item.id}
+  const renderItems = (
+    items: TreeItem[],
+    level: number,
+    parent: string | null
+  ): React.ReactNode =>
+    items.map((item, i) => {
+      const row = { item, level, parent, place: i + 1, count: items.length }
+      const isFolder = item.children !== undefined
+      const isOpen = isFolder && expanded.includes(item.id)
+      const isPicked = item.id === value
+      return (
+        <li key={item.id} role="none" className="flex min-w-0 flex-col">
+          <div
             role="treeitem"
             data-slot="tree-item"
             aria-level={level}
@@ -162,7 +162,7 @@ function Tree({
             tabIndex={item.id === current ? 0 : -1}
             onFocus={() => setFocused(item.id)}
             onClick={() => press(item)}
-            onKeyDown={(event) => onKeyDown(event, row, index)}
+            onKeyDown={(event) => onKeyDown(event, row, rows.findIndex((other) => other.item === item))}
             style={{ paddingInlineStart: `${0.5 + (level - 1) * 1.5}rem` }}
             className={cn(
               "flex min-h-9 min-w-0 cursor-pointer items-center gap-2 rounded-[14px] pe-3 text-base/5 font-semibold inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2 pointer-coarse:min-h-11",
@@ -210,9 +210,27 @@ function Tree({
             <span dir="auto" className="min-w-0 truncate">
               {item.label}
             </span>
-          </li>
-        )
-      })}
+          </div>
+          {item.children && item.children.length > 0 && (
+            <Reveal open={isOpen}>
+              <ul role="group" className="flex min-w-0 flex-col gap-0.5 pt-0.5">
+                {renderItems(item.children, level + 1, item.id)}
+              </ul>
+            </Reveal>
+          )}
+        </li>
+      )
+    })
+
+  return (
+    <ul
+      ref={listRef}
+      role="tree"
+      data-slot="tree"
+      className={cn("flex w-full min-w-0 flex-col gap-0.5", className)}
+      {...props}
+    >
+      {renderItems(items, 1, null)}
     </ul>
   )
 }

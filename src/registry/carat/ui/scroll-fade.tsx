@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils"
 
 function getScroller(element: HTMLElement | null): HTMLElement | null {
   if (!element || element === document.body) return null
+  // It only says that it scrolls once its bar is there.
+  if (element.matches("[data-slot=scroll-area-viewport]")) return element
   const { overflowY } = getComputedStyle(element)
   return overflowY === "auto" || overflowY === "scroll"
     ? element

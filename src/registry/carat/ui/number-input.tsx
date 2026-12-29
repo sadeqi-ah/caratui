@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 import { latinDigits } from "@/registry/carat/lib/digits"
 import { inputFill } from "@/registry/carat/ui/input"
+import { TextSwap } from "@/registry/carat/ui/text-swap"
 
 const countDecimals = (value: number) =>
   String(value).split(".")[1]?.length ?? 0
@@ -17,6 +18,44 @@ function readNumber(text: string) {
     .replace(/[٫,]/g, ".")
     .replace(/\s/g, "")
   return /^-?(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null
+}
+
+/** From the first digit to the last, with its sign. A unit may stand around it. */
+const numberPart = /^(\P{Nd}*?)([-−]?\p{Nd}(?:.*\p{Nd})?)(\P{Nd}*)$/u
+
+/** The number over the field, where only the digits that change move. */
+function MovingNumber({ value, text }: { value: number | null; text: string }) {
+  const [, before, number, after] = numberPart.exec(text) ?? ["", text]
+  const digits = [...(number ?? "")].reverse()
+  const [last, setLast] = React.useState({
+    value,
+    direction: 1 as 1 | -1,
+    // A place that is empty now, so that its digit can still leave.
+    places: digits.length,
+  })
+  if (value !== last.value || digits.length > last.places)
+    setLast({
+      value,
+      direction: (value ?? 0) < (last.value ?? 0) ? -1 : 1,
+      places: Math.max(last.places, digits.length),
+    })
+
+  return (
+    <>
+      {before}
+      {number !== undefined && (
+        // Digits go from left to right in every language.
+        <span dir="ltr" className="flex flex-row-reverse">
+          {Array.from({ length: last.places }, (_, place) => (
+            <TextSwap key={place} direction={last.direction}>
+              {digits[place] ?? ""}
+            </TextSwap>
+          ))}
+        </span>
+      )}
+      {after}
+    </>
+  )
 }
 
 /**
@@ -98,6 +137,9 @@ function NumberInput({
   }
 
   const isOff = disabled || readOnly
+  const text = value === null ? "" : formatValue(value)
+  const textSize =
+    size === "sm" ? "text-[17px]/5 font-bold" : "text-[22px]/7 font-bold"
 
   return (
     <div
@@ -118,60 +160,72 @@ function NumberInput({
         label={lessLabel}
         off={isOff || (value !== null && value <= min)}
       />
-      <input
-        role="spinbutton"
-        type="text"
-        inputMode={
-          min < 0 ? "text" : Number.isInteger(step) ? "numeric" : "decimal"
-        }
-        autoComplete="off"
-        data-slot="number-input-control"
-        disabled={disabled}
-        readOnly={readOnly}
-        aria-valuenow={value ?? undefined}
-        aria-valuemin={Number.isFinite(min) ? min : undefined}
-        aria-valuemax={Number.isFinite(max) ? max : undefined}
-        aria-valuetext={value === null ? undefined : formatValue(value)}
-        value={draft ?? (value === null ? "" : formatValue(value))}
-        onChange={(event) => {
-          const text = event.target.value
-          setDraft(text)
-          const next = readNumber(text)
-          if (text.trim() === "") change(null)
-          // Out of reach may still be on the way to a number that is not.
-          else if (next !== null && next === clamp(next)) change(next)
-        }}
-        onFocus={(event) => {
-          onFocus?.(event)
-          event.currentTarget.select()
-        }}
-        onBlur={(event) => {
-          onBlur?.(event)
-          const next = draft === null ? null : readNumber(draft)
-          if (next !== null) change(clamp(next))
-          setDraft(null)
-        }}
-        onKeyDown={(event) => {
-          onKeyDown?.(event)
-          const steps = {
-            ArrowUp: 1,
-            ArrowDown: -1,
-            PageUp: 10,
-            PageDown: -10,
-          }[event.key]
-          if (event.defaultPrevented || !steps) return
-          event.preventDefault()
-          add(steps)
-        }}
-        className={cn(
-          "h-full w-0 min-w-0 flex-1 bg-transparent text-center font-semibold text-foreground tabular-nums caret-primary outline-hidden placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed",
-          // 16px text keeps iOS from zooming in on focus.
-          size === "sm"
-            ? "text-[15px]/5 pointer-coarse:text-base"
-            : "text-base/5"
-        )}
-        {...props}
-      />
+      <div className="relative h-full min-w-0 flex-1">
+        <input
+          role="spinbutton"
+          type="text"
+          inputMode={
+            min < 0 ? "text" : Number.isInteger(step) ? "numeric" : "decimal"
+          }
+          autoComplete="off"
+          data-slot="number-input-control"
+          disabled={disabled}
+          readOnly={readOnly}
+          aria-valuenow={value ?? undefined}
+          aria-valuemin={Number.isFinite(min) ? min : undefined}
+          aria-valuemax={Number.isFinite(max) ? max : undefined}
+          aria-valuetext={text || undefined}
+          value={draft ?? text}
+          onChange={(event) => {
+            const text = event.target.value
+            setDraft(text)
+            const next = readNumber(text)
+            if (text.trim() === "") change(null)
+            // Out of reach may still be on the way to a number that is not.
+            else if (next !== null && next === clamp(next)) change(next)
+          }}
+          onFocus={(event) => {
+            onFocus?.(event)
+            event.currentTarget.select()
+          }}
+          onBlur={(event) => {
+            onBlur?.(event)
+            const next = draft === null ? null : readNumber(draft)
+            if (next !== null) change(clamp(next))
+            setDraft(null)
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event)
+            const steps = {
+              ArrowUp: 1,
+              ArrowDown: -1,
+              PageUp: 10,
+              PageDown: -10,
+            }[event.key]
+            if (event.defaultPrevented || !steps) return
+            event.preventDefault()
+            add(steps)
+          }}
+          className={cn(
+            "size-full min-w-0 bg-transparent text-center text-foreground tabular-nums caret-primary outline-hidden placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed",
+            textSize,
+            // The moving number is in its place, until someone types.
+            draft === null &&
+              "text-transparent selection:text-transparent forced-colors:text-[FieldText]"
+          )}
+          {...props}
+        />
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden whitespace-pre text-foreground tabular-nums forced-colors:hidden",
+            textSize,
+            draft !== null && "invisible"
+          )}
+        >
+          <MovingNumber value={value} text={text} />
+        </span>
+      </div>
       <StepButton
         size={size}
         onPress={add}

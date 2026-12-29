@@ -7,6 +7,7 @@ import { IconPlaceholder } from "@/components/icon-placeholder"
 import { Button } from "@/registry/carat/ui/button"
 import { inputFill } from "@/registry/carat/ui/input"
 import { Progress } from "@/registry/carat/ui/progress"
+import { Reveal, RevealItem, RevealList } from "@/registry/carat/ui/reveal"
 
 type RejectedFile = {
   file: File
@@ -264,14 +265,20 @@ function FileUploadButton({
   )
 }
 
-/** The files, one FileUploadItem for each. */
-function FileUploadList({ className, ...props }: React.ComponentProps<"ul">) {
+/** The files, one FileUploadItem with a key for each. */
+function FileUploadList({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="file-upload-list"
       className={cn("flex w-full min-w-0 flex-col", className)}
       {...props}
-    />
+    >
+      <RevealList>{children}</RevealList>
+    </ul>
   )
 }
 
@@ -287,7 +294,10 @@ function FileUploadItem({
   removeLabel = "Remove",
   retryLabel = "Try again",
   ...props
-}: Omit<React.ComponentProps<"li">, "children"> & {
+}: Omit<
+  React.ComponentProps<typeof RevealItem>,
+  "as" | "appear" | "children"
+> & {
   name: string
   /** Such as its size, or how much of it is sent. */
   detail?: React.ReactNode
@@ -311,109 +321,108 @@ function FileUploadItem({
     "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full outline-hidden transition-colors duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:after:absolute pointer-coarse:after:-inset-x-0.5 pointer-coarse:after:-inset-y-1.5 [&_svg]:size-5"
 
   return (
-    <li
-      data-slot="file-upload-item"
-      className={cn("flex min-w-0 items-center gap-3 py-2", className)}
-      {...props}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          "flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] [&_svg]:size-5",
-          hasError
-            ? "bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] text-[color:var(--danger,var(--destructive))]"
-            : "bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] text-[color:var(--primary-tint-foreground,var(--primary))]"
-        )}
-      >
-        {src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" className="size-full object-cover" />
-        ) : isImage ? (
-          <IconPlaceholder
-            hugeicons="Image02Icon"
-            lucide="ImageIcon"
-            tabler="IconPhoto"
-            phosphor="ImageIcon"
-            remixicon="RiImageLine"
-          />
-        ) : (
-          <IconPlaceholder
-            hugeicons="File02Icon"
-            lucide="FileTextIcon"
-            tabler="IconFileText"
-            phosphor="FileTextIcon"
-            remixicon="RiFileTextLine"
-          />
-        )}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+    <RevealItem as="li" data-slot="file-upload-item" {...props}>
+      <div className={cn("flex min-w-0 items-center gap-3 py-2", className)}>
         <span
-          id={nameId}
-          dir="auto"
-          className="max-w-full self-start truncate text-base/5 font-semibold"
+          aria-hidden
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] [&_svg]:size-5",
+            hasError
+              ? "bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] text-[color:var(--danger,var(--destructive))]"
+              : "bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] text-[color:var(--primary-tint-foreground,var(--primary))]"
+          )}
         >
-          {name}
+          {src ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={src} alt="" className="size-full object-cover" />
+          ) : isImage ? (
+            <IconPlaceholder
+              hugeicons="Image02Icon"
+              lucide="ImageIcon"
+              tabler="IconPhoto"
+              phosphor="ImageIcon"
+              remixicon="RiImageLine"
+            />
+          ) : (
+            <IconPlaceholder
+              hugeicons="File02Icon"
+              lucide="FileTextIcon"
+              tabler="IconFileText"
+              phosphor="FileTextIcon"
+              remixicon="RiFileTextLine"
+            />
+          )}
         </span>
-        {(hasError || detail) && (
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
-            role={hasError ? "alert" : undefined}
-            className={cn(
-              "text-[13px]/[18px] font-medium tabular-nums",
-              hasError
-                ? "text-[color:var(--danger,var(--destructive))]"
-                : "text-muted-foreground"
-            )}
+            id={nameId}
+            dir="auto"
+            className="max-w-full self-start truncate text-base/5 font-semibold"
           >
-            {hasError ? error : detail}
+            {name}
+          </span>
+          {(hasError || detail) && (
+            <span
+              role={hasError ? "alert" : undefined}
+              className={cn(
+                "text-[13px]/[18px] font-medium tabular-nums",
+                hasError
+                  ? "text-[color:var(--danger,var(--destructive))]"
+                  : "text-muted-foreground"
+              )}
+            >
+              {hasError ? error : detail}
+            </span>
+          )}
+          <Reveal open={progress !== undefined && !hasError}>
+            <Progress
+              // Full while it leaves, since it is done then.
+              value={progress === undefined ? 100 : progress}
+              aria-labelledby={nameId}
+              className="mt-0.5 h-1"
+            />
+          </Reveal>
+        </div>
+        {(onRetry || onRemove) && (
+          <span className="-me-1.5 flex shrink-0">
+            {onRetry && hasError && (
+              <button
+                type="button"
+                aria-label={`${retryLabel}: ${name}`}
+                onClick={onRetry}
+                className={buttonClasses}
+              >
+                <IconPlaceholder
+                  hugeicons="RefreshIcon"
+                  lucide="RotateCwIcon"
+                  tabler="IconRefresh"
+                  phosphor="ArrowClockwiseIcon"
+                  remixicon="RiRefreshLine"
+                  aria-hidden
+                />
+              </button>
+            )}
+            {onRemove && (
+              <button
+                type="button"
+                aria-label={`${removeLabel}: ${name}`}
+                onClick={onRemove}
+                className={cn(buttonClasses, "text-muted-foreground")}
+              >
+                <IconPlaceholder
+                  hugeicons="Cancel01Icon"
+                  lucide="XIcon"
+                  tabler="IconX"
+                  phosphor="XIcon"
+                  remixicon="RiCloseLine"
+                  aria-hidden
+                />
+              </button>
+            )}
           </span>
         )}
-        {progress !== undefined && !hasError && (
-          <Progress
-            value={progress}
-            aria-labelledby={nameId}
-            className="mt-0.5 h-1"
-          />
-        )}
-      </span>
-      {(onRetry || onRemove) && (
-        <span className="-me-1.5 flex shrink-0">
-          {onRetry && hasError && (
-            <button
-              type="button"
-              aria-label={`${retryLabel}: ${name}`}
-              onClick={onRetry}
-              className={buttonClasses}
-            >
-              <IconPlaceholder
-                hugeicons="RefreshIcon"
-                lucide="RotateCwIcon"
-                tabler="IconRefresh"
-                phosphor="ArrowClockwiseIcon"
-                remixicon="RiRefreshLine"
-                aria-hidden
-              />
-            </button>
-          )}
-          {onRemove && (
-            <button
-              type="button"
-              aria-label={`${removeLabel}: ${name}`}
-              onClick={onRemove}
-              className={cn(buttonClasses, "text-muted-foreground")}
-            >
-              <IconPlaceholder
-                hugeicons="Cancel01Icon"
-                lucide="XIcon"
-                tabler="IconX"
-                phosphor="XIcon"
-                remixicon="RiCloseLine"
-                aria-hidden
-              />
-            </button>
-          )}
-        </span>
-      )}
-    </li>
+      </div>
+    </RevealItem>
   )
 }
 

@@ -5,18 +5,35 @@ import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import { Reveal } from "@/registry/carat/ui/reveal"
+import { TextSwap } from "@/registry/carat/ui/text-swap"
+
+const OpenContext = React.createContext(false)
 
 /** Hides what few people need. For a list of questions, use an Accordion. */
 function Collapsible({
   className,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
+  const [ownOpen, setOwnOpen] = React.useState(defaultOpen)
+  const open = openProp ?? ownOpen
+
   return (
-    <CollapsiblePrimitive.Root
-      data-slot="collapsible"
-      className={cn("flex w-full min-w-0 flex-col items-start", className)}
-      {...props}
-    />
+    <OpenContext value={open}>
+      <CollapsiblePrimitive.Root
+        data-slot="collapsible"
+        open={open}
+        onOpenChange={(next) => {
+          setOwnOpen(next)
+          onOpenChange?.(next)
+        }}
+        className={cn("flex w-full min-w-0 flex-col items-start", className)}
+        {...props}
+      />
+    </OpenContext>
   )
 }
 
@@ -31,6 +48,8 @@ function CollapsibleTrigger({
   /** What it says while it is open, such as "Fewer details". */
   openLabel?: React.ReactNode
 }) {
+  const open = React.useContext(OpenContext)
+
   if (asChild)
     return (
       <CollapsiblePrimitive.Trigger
@@ -56,6 +75,10 @@ function CollapsibleTrigger({
     >
       {openLabel === undefined ? (
         children
+      ) : typeof children === "string" && typeof openLabel === "string" ? (
+        <TextSwap direction={open ? 1 : -1}>
+          {open ? openLabel : children}
+        </TextSwap>
       ) : (
         <>
           <span className="group-data-[state=open]/collapsible-trigger:hidden">
@@ -83,14 +106,23 @@ function CollapsibleContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.Content>) {
+}: Omit<
+  React.ComponentProps<typeof CollapsiblePrimitive.Content>,
+  "asChild" | "forceMount"
+>) {
+  const open = React.useContext(OpenContext)
+
   return (
     <CollapsiblePrimitive.Content
+      // Reveal takes it out of the page, once it has closed.
+      forceMount
       data-slot="collapsible-content"
-      className="w-full overflow-hidden motion-safe:data-[state=closed]:animate-[collapsible-close_200ms_cubic-bezier(0.25,1,0.5,1)_forwards] motion-safe:data-[state=open]:animate-[collapsible-open_250ms_cubic-bezier(0.25,1,0.5,1)]"
+      className="w-full"
       {...props}
     >
-      <div className={cn("pt-1.5", className)}>{children}</div>
+      <Reveal open={open}>
+        <div className={cn("pt-1.5", className)}>{children}</div>
+      </Reveal>
     </CollapsiblePrimitive.Content>
   )
 }

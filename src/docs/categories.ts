@@ -61,6 +61,7 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
       "badge",
       "qr-code",
       "kbd",
+      "text-swap",
     ],
   },
   {
@@ -102,6 +103,7 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
       "collapsible",
       "carousel",
       "resizable",
+      "scroll-area",
       "scroll-fade",
     ],
   },

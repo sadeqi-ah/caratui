@@ -1,8 +1,9 @@
+import { ScrollArea } from "@/registry/carat/ui/scroll-area"
 import { ScrollFade } from "@/registry/carat/ui/scroll-fade"
 
 export default function ScrollFadeExample() {
   return (
-    <div className="h-64 w-full max-w-sm overflow-y-auto rounded-3xl">
+    <ScrollArea className="h-64 w-full max-w-sm">
       <div className="sticky top-0 z-10 bg-background p-4 font-bold">
         Activity
         <ScrollFade />
@@ -12,6 +13,6 @@ export default function ScrollFadeExample() {
           Transfer {index + 1}
         </p>
       ))}
-    </div>
+    </ScrollArea>
   )
 }

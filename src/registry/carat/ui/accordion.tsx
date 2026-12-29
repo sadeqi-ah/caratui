@@ -81,16 +81,18 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden motion-safe:data-[state=closed]:animate-[accordion-close_200ms_cubic-bezier(0.25,1,0.5,1)_forwards] motion-safe:data-[state=open]:animate-[accordion-open_250ms_cubic-bezier(0.25,1,0.5,1)]"
+      className="grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr] motion-safe:data-[state=closed]:animate-[accordion-close_250ms_cubic-bezier(0.32,0.72,0,1)_forwards] motion-safe:data-[state=open]:animate-[accordion-open_300ms_cubic-bezier(0.32,0.72,0,1)]"
       {...props}
     >
-      <div
-        className={cn(
-          "px-2.5 pt-0.5 pb-3.5 text-[15px]/5 font-medium text-pretty text-muted-foreground",
-          className
-        )}
-      >
-        {children}
+      <div className="min-h-0 overflow-y-clip">
+        <div
+          className={cn(
+            "px-2.5 pt-0.5 pb-3.5 text-[15px]/5 font-medium text-pretty text-muted-foreground",
+            className
+          )}
+        >
+          {children}
+        </div>
       </div>
     </AccordionPrimitive.Content>
   )
