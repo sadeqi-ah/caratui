@@ -1,5 +1,5 @@
-// Writes src/app/theme.css from registry.json, so the site and the published
-// items always use the same colors and keyframes.
+// Writes src/app/theme.css and src/lib/styles.json from registry.json, so the
+// site and the published items always use the same colors and keyframes.
 import { readFile, writeFile } from "node:fs/promises"
 
 const { items } = JSON.parse(await readFile("registry.json", "utf8"))
@@ -20,8 +20,12 @@ const rules = (css, indent = "") =>
     )
     .join("")
 
+// The rest are corners and the glass of a style, which have no utilities.
+const isColor = (name) => !/^(radius|glass)/.test(name)
 const mapped = Object.fromEntries(
-  Object.keys(light).map((name) => [`color-${name}`, `var(--${name})`])
+  Object.keys(light)
+    .filter(isColor)
+    .map((name) => [`color-${name}`, `var(--${name})`])
 )
 
 await writeFile(
@@ -34,3 +38,15 @@ await writeFile(
     ...items.map((item) => rules(item.css ?? {})).filter(Boolean),
   ].join("\n")
 )
+
+const styles = items
+  .filter((item) => item.type === "registry:theme")
+  .map(({ name, title, description, css, cssVars }) => ({
+    name: title.toLowerCase(),
+    item: name,
+    title,
+    description,
+    css,
+    cssVars,
+  }))
+await writeFile("src/lib/styles.json", `${JSON.stringify(styles, null, 2)}\n`)

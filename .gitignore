@@ -44,3 +44,7 @@ next-env.d.ts
 /public/r/
 /src/app/theme.css
 /src/docs/props.json
+/src/lib/styles.json
+
+# cloudflare
+/.wrangler/
