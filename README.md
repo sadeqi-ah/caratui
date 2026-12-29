@@ -8,20 +8,12 @@ Soft, precise components for wallets, mini apps and websites. Carat is a [shadcn
 
 ## Get started
 
-The registry has no public address yet, so run it from this repository:
-
-```bash
-pnpm install
-pnpm registry:build
-pnpm dev
-```
-
 In a project made with `shadcn init --base radix`, add Carat to `components.json`:
 
 ```json
 "iconLibrary": "hugeicons",
 "registries": {
-  "@carat": "http://localhost:3000/r/{name}.json"
+  "@carat": "https://sadeqi-ah.github.io/caratui/r/{name}.json"
 }
 ```
 
@@ -34,14 +26,20 @@ pnpm dlx shadcn@latest add @carat/theme @carat/font-nunito-sans @carat/button
 
 ## Documentation
 
-With the site running, open [localhost:3000](http://localhost:3000). It has the full install guide, and a page with a live example, code and props for every component.
+[sadeqi-ah.github.io/caratui](https://sadeqi-ah.github.io/caratui) has the full install guide, and a page with a live example, code and props for every component.
 
 ## Development
+
+```bash
+pnpm install
+pnpm dev
+```
 
 - `src/registry/carat` holds the components and blocks.
 - `src/examples` holds the example of each one.
 - `registry.json` lists every item and the theme colors.
 - `/showcase` shows every state of every component on one page.
+- `pnpm build` writes the site and the registry to `out`. Set `NEXT_PUBLIC_SITE_URL` to the address it will have.
 
 ## License
 
