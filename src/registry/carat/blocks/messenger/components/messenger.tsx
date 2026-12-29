@@ -249,7 +249,7 @@ export function Messenger({
         </h1>
         <InputGroup className="h-10 shrink-0 px-3">
           <InputGroupAddon>
-            <SearchIcon />
+            <SearchGlyph />
           </InputGroupAddon>
           <InputGroupInput
             type="search"
@@ -816,7 +816,7 @@ function HeaderButton({
   )
 }
 
-function SearchIcon() {
+function SearchGlyph() {
   return (
     <IconPlaceholder
       hugeicons="Search01Icon"
