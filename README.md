@@ -1,4 +1,4 @@
-# Carat
+# CaratUI
 
 Soft, precise components for wallets, mini apps and websites. Carat is a [shadcn](https://ui.shadcn.com) registry: the code is copied into your project and is yours to edit.
 

@@ -12,7 +12,7 @@ export function Logo() {
         height={28}
         className="size-7"
       />
-      Carat
+      CaratUI
     </>
   )
 }

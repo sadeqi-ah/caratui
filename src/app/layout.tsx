@@ -33,7 +33,7 @@ const jetBrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: "Carat", template: "%s · Carat" },
+  title: { default: "CaratUI", template: "%s · CaratUI" },
   description:
     "Soft, precise components for wallets, mini apps and websites. A shadcn registry.",
 }
