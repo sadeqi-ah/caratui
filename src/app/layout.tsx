@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Nunito_Sans, Vazirmatn } from "next/font/google"
 
+import { siteDescription, siteName, siteUrl } from "@/lib/site"
 import { themeScript } from "@/lib/theme-script"
 
 import "./globals.css"
@@ -33,9 +34,20 @@ const jetBrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: "CaratUI", template: "%s · CaratUI" },
-  description:
-    "Soft, precise components for wallets, mini apps and websites. A shadcn registry.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: { default: siteName, template: `%s · ${siteName}` },
+  description: siteDescription,
+  keywords: [
+    "shadcn registry",
+    "React components",
+    "Tailwind CSS",
+    "TON Connect",
+    "Telegram mini apps",
+    "crypto wallet UI",
+  ],
+  // Amounts and addresses in the examples are not phone numbers.
+  formatDetection: { telephone: false, email: false, address: false },
 }
 
 export default function RootLayout({

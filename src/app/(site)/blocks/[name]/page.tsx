@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { BreadcrumbData } from "@/components/site/json-ld"
 import { Prose } from "@/components/site/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { BlockPreview } from "@/components/site/preview"
@@ -9,6 +10,7 @@ import { PropsTable } from "@/components/site/props-table"
 import { blocks, pages } from "@/docs/pages"
 import { parts } from "@/docs/props"
 import { getExampleSource } from "@/docs/source"
+import { pageMetadata } from "@/lib/site"
 import { Button } from "@/registry/carat/ui/button"
 
 export function generateStaticParams() {
@@ -20,7 +22,13 @@ export async function generateMetadata({
 }: PageProps<"/blocks/[name]">): Promise<Metadata> {
   const { name } = await params
   const page = blocks.find((page) => page.name === name)
-  return page ? { title: page.title, description: page.description } : {}
+  if (!page) return {}
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: page.href,
+    image: page.name,
+  })
 }
 
 export default async function BlockPage({
@@ -34,6 +42,7 @@ export default async function BlockPage({
 
   return (
     <main className="animate-page-in mx-auto flex w-full max-w-7xl flex-col gap-14 px-4 pt-10 pb-24 sm:px-6 sm:pt-14">
+      <BreadcrumbData page={page} parent={{ title: "Blocks", path: "/blocks" }} />
       <header className="flex flex-col gap-3">
         <h1 className="text-[2.5rem]/12 font-extrabold">{page.title}</h1>
         <p className="text-[19px]/7 font-medium text-pretty text-muted-foreground">

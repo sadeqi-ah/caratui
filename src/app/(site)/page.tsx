@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { preload } from "react-dom"
 
@@ -6,6 +7,7 @@ import { BlockPicture } from "@/components/site/block-picture"
 import { CodeBlock } from "@/components/site/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { ColorCard, IconCard } from "@/components/site/make-it-yours"
+import { JsonLd } from "@/components/site/json-ld"
 import { TabsTour } from "@/components/site/tabs-tour"
 import { registryUrl } from "@/docs/pages"
 import { basePath } from "@/lib/base-path"
@@ -20,8 +22,23 @@ import SliderExample from "@/examples/slider"
 import ToggleExample from "@/examples/toggle-group"
 import TabsExample from "@/examples/tabs"
 import TokensExample from "@/examples/assets"
+import {
+  pageMetadata,
+  repositoryUrl,
+  siteDescription,
+  siteName,
+  urlOf,
+} from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/carat/ui/button"
+
+const title = `${siteName}: components for wallets, mini apps and websites`
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title, description: siteDescription, path: "/", image: "home" }),
+  // It has the name of the site already.
+  title: { absolute: title },
+}
 
 export default function HomePage() {
   // The first things to see, which their frames only ask for much later.
@@ -33,6 +50,28 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32">
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: siteName,
+              url: urlOf("/"),
+              description: siteDescription,
+            },
+            {
+              "@type": "SoftwareSourceCode",
+              name: siteName,
+              description: siteDescription,
+              url: urlOf("/"),
+              codeRepository: repositoryUrl,
+              programmingLanguage: "TypeScript",
+              runtimePlatform: "React",
+              license: `${repositoryUrl}/blob/main/LICENSE`,
+            },
+          ],
+        }}
+      />
       <div className="grid grid-cols-1 items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:pt-6">
         <header className="flex flex-col items-start gap-6">
           <h1 className="animate-rise text-[2.5rem]/12 font-extrabold text-balance sm:text-6xl/16 lg:text-5xl/14 xl:text-6xl/16">

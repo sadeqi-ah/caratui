@@ -6,12 +6,15 @@ import { OpenOnPress } from "@/components/site/open-on-press"
 import { OpenPicture, openPictures } from "@/components/site/open-picture"
 import { categories } from "@/docs/categories"
 import { components, type DocsPage } from "@/docs/pages"
+import { pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Components",
   description: "Every part of Carat, for any app and for wallets.",
-}
+  path: "/components",
+  image: "components",
+})
 
 async function Sample({ name, title, content }: DocsPage) {
   const { default: Example } = await import(`@/examples/${name}`)

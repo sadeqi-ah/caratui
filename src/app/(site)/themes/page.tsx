@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 
 import { ThemeBuilder } from "@/components/site/theme-builder"
+import { pageMetadata } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Themes",
   description: "Pick a color, a font and icons, and take them with you.",
-}
+  path: "/themes",
+  image: "themes",
+})
 
 export default function ThemesPage() {
   return (

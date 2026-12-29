@@ -4,12 +4,15 @@ import Link from "next/link"
 import { Appear } from "@/components/site/appear"
 import { BlockPicture } from "@/components/site/block-picture"
 import { blocks } from "@/docs/pages"
+import { pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blocks",
   description: "Whole pages with sample data, for wallets, assistants, shops and other apps.",
-}
+  path: "/blocks",
+  image: "blocks",
+})
 
 const groups = [
   {

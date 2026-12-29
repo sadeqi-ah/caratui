@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { Chevron } from "@/components/example-icons"
+import { BreadcrumbData } from "@/components/site/json-ld"
 import { Prose } from "@/components/site/code-block"
 import { Contents, ContentsMenu } from "@/components/site/contents"
 import { DocsSection, PageCard } from "@/components/site/docs-section"
@@ -14,6 +15,7 @@ import { PropsTable } from "@/components/site/props-table"
 import { components } from "@/docs/pages"
 import { parts } from "@/docs/props"
 import { getExampleSource } from "@/docs/source"
+import { pageMetadata } from "@/lib/site"
 import { Button } from "@/registry/carat/ui/button"
 
 export function generateStaticParams() {
@@ -25,7 +27,13 @@ export async function generateMetadata({
 }: PageProps<"/components/[name]">): Promise<Metadata> {
   const { name } = await params
   const page = components.find((page) => page.name === name)
-  return page ? { title: page.title, description: page.description } : {}
+  if (!page) return {}
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: page.href,
+    image: page.name,
+  })
 }
 
 export default async function ComponentPage({
@@ -57,6 +65,7 @@ export default async function ComponentPage({
   return (
     <>
       <main className="animate-page-in mx-auto flex w-full max-w-180 min-w-0 flex-col gap-14 pt-6 pb-16 lg:pt-10">
+        <BreadcrumbData page={page} parent={{ title: "Components", path: "/components" }} />
         <header className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-4">
             <h1 className="text-[2.5rem]/12 font-extrabold text-balance">

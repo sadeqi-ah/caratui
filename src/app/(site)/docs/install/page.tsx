@@ -7,12 +7,15 @@ import { DocsSection, PageCard } from "@/components/site/docs-section"
 import { IconSteps } from "@/components/site/icon-steps"
 import { Command, ManagerTabs } from "@/components/site/install-command"
 import { registryUrl } from "@/docs/pages"
+import { pageMetadata } from "@/lib/site"
 import { Button } from "@/registry/carat/ui/button"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Install",
   description: "From an empty folder to the first button, in five steps.",
-}
+  path: "/docs/install",
+  image: "install",
+})
 
 const sections = [
   { id: "project", title: "1. Project" },
