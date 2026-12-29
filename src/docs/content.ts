@@ -609,6 +609,92 @@ export const content: Record<string, Content> = {
       "On phones the list of chats opens from the menu.",
     ],
   },
+  "chat-bubble": {
+    height: 520,
+    examples: [
+      {
+        file: "chat-bubble-group",
+        title: "In a group",
+        text: "The name is on the first message of someone, and the picture beside the last.",
+      },
+      {
+        file: "chat-bubble-media",
+        title: "Photo and file",
+        text: "A photo takes its time from the caption, or shows it on itself.",
+      },
+      { file: "chat-bubble-persian", title: "Right to left" },
+    ],
+    notes: [
+      "Set `joined` on a message when the one before it is from the same person.",
+      "The time takes the free end of the last line. When there is no room it gets a line of its own.",
+      "For questions to a model and its answers, use `Message`.",
+    ],
+  },
+  "chat-list": {
+    height: 480,
+    notes: [
+      "Rows move to their new place when you change their order, so put the chat with the newest message first.",
+      "The tint of the open chat only shows from 768px, where the chat is beside the list.",
+    ],
+  },
+  conversation: {
+    height: 560,
+    notes: [
+      "It scrolls on its own, so what is around it needs a height.",
+      "It stays at the end when a message is added, unless people scrolled up. Pass `count` for the button that brings them back, and use `onEndChange` to mark messages as read.",
+      "Give `jumpKey` the id of the last message people sent, and it goes to the end for each one.",
+    ],
+  },
+  "chat-input": {
+    height: 360,
+    examples: [
+      {
+        file: "chat-input-reply",
+        title: "Answer or change a message",
+        text: "Keep the ChatInputReply in place and close it with open, so it can move away.",
+      },
+    ],
+    notes: [
+      "`useVoiceRecorder` comes with it. It asks for the microphone, and gives the sound with its loudness for a `VoiceMessage`.",
+      "Browsers only allow the microphone on https and on localhost.",
+      "On touch screens Enter starts a new line, and the button for emojis is not there, as the keyboard has them.",
+    ],
+  },
+  "message-menu": {
+    height: 460,
+    notes: [
+      "It is a `ContextMenu` with a row of emojis, so the other parts of that one also work here.",
+      "With a keyboard, Enter on the message opens it.",
+    ],
+  },
+  reactions: {
+    notes: [
+      "`toggleReaction` gives the new list after someone pressed an emoji.",
+    ],
+  },
+  "voice-message": {
+    height: 300,
+    notes: [
+      "`src` can be a function, for sounds that need a key from your server. It is called at the first play.",
+      "Only one voice message plays at a time.",
+    ],
+  },
+  "chat-money": {
+    height: 460,
+    notes: [
+      "It moves no money. Ask people once more before you do, with an `AlertDialog` or in their wallet.",
+    ],
+  },
+  messenger: {
+    large: true,
+    bare: true,
+    notes: [
+      "It has sample chats. `send` is where your server goes: a function that sends a message, and gives what happens after it.",
+      "Write a message with the word `offline` to see one that is not sent.",
+      "On phones the list and the chat are two pages, one over the other.",
+      "Photos and recordings only live in the browser until your `send` stores them.",
+    ],
+  },
   "sign-in": {
     large: true,
     bare: true,

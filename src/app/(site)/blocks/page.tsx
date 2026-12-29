@@ -26,6 +26,7 @@ const groups = [
     className: "md:grid-cols-2",
   },
   { title: "For an assistant", names: ["chat"], className: "" },
+  { title: "For messages", names: ["messenger"], className: "" },
   { title: "For a shop", names: ["dashboard"], className: "" },
   {
     title: "For any app",
@@ -91,7 +92,7 @@ function BlockCard({ name }: { name: string }) {
       <div className="overflow-hidden rounded-[32px] bg-primary-tint sm:rounded-[40px]">
         {name === "wallet-home" ? (
           <WalletStage />
-        ) : name === "dashboard" || name === "chat" ? (
+        ) : name === "dashboard" || name === "chat" || name === "messenger" ? (
           <DashboardStage name={name} />
         ) : (
           <PhoneStage
@@ -168,14 +169,15 @@ function DashboardStage({ name }: { name: string }) {
       <div
         className={cn(
           "px-8 pt-8 max-md:hidden lg:px-14 lg:pt-12",
-          // The chat has its prompt at the end, so all of it has to show.
-          name !== "chat" && "h-110 lg:h-150"
+          // Chats have their field at the end, so all of it has to show.
+          name === "dashboard" && "h-110 lg:h-150"
         )}
       >
         <BlockPicture
           name={name}
           width={1120}
-          height={name === "chat" ? 600 : 820}
+          // It is a still picture, so messages that scroll away stay hidden.
+          height={{ dashboard: 820, messenger: 720 }[name] ?? 600}
           className="rounded-t-[32px]"
         />
       </div>

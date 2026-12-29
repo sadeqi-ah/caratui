@@ -19,7 +19,7 @@ import {
 } from "@/registry/carat/ui/command"
 
 const isComponent = (link: PageLink) =>
-  ["Base", "AI", "Wallet"].includes(link.kind)
+  ["Base", "AI", "Messaging", "Wallet"].includes(link.kind)
 
 /** Finds any page. ⌘K or Ctrl K opens it from anywhere. */
 export function SiteSearch({ links }: { links: PageLink[] }) {

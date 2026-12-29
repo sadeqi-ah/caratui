@@ -16,7 +16,7 @@ export type Card = {
 
 export type CardGroup = { title: string; kind: Kind; cards: Card[] }
 
-const filters = ["All", "Base", "AI", "Wallet"]
+const filters = ["All", "Base", "AI", "Messaging", "Wallet"]
 
 /** Examples link to places that this page does not have. */
 function stayHere(event: React.MouseEvent) {

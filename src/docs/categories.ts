@@ -1,4 +1,4 @@
-export type Kind = "Start" | "Base" | "AI" | "Wallet" | "Blocks"
+export type Kind = "Start" | "Base" | "AI" | "Messaging" | "Wallet" | "Blocks"
 
 /**
  * What the components are for, in the order of the menus. A new component needs
@@ -125,6 +125,21 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
       "tool-call",
       "approval",
       "sources",
+    ],
+  },
+  {
+    title: "Messaging",
+    kind: "Messaging",
+    names: [
+      "chat-list",
+      "conversation",
+      "chat-bubble",
+      "chat-input",
+      "message-menu",
+      "reactions",
+      "voice-message",
+      "chat-money",
+      "typing",
     ],
   },
   {
