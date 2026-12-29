@@ -129,7 +129,7 @@ function ColorPicker({
         style={{
           background: `linear-gradient(transparent, #000), linear-gradient(to right, #fff, transparent), hsl(${hsv.h} 100% 50%)`,
         }}
-        className="h-37.5 rounded-[16px]"
+        className="h-37.5 rounded-[calc(var(--radius-card,24px)-8px)]"
       />
       <Area
         role="slider"

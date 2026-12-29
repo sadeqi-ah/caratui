@@ -173,7 +173,7 @@ function RecipientSelected({
     <div
       data-slot="recipient-selected"
       className={cn(
-        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-[28px] ps-2.5 pe-3 text-foreground",
+        "flex min-h-14 w-full min-w-0 items-center gap-3 rounded-[calc(var(--radius-card,24px)+4px)] ps-2.5 pe-3 text-foreground",
         inputFill,
         className
       )}
@@ -224,7 +224,7 @@ function RecipientList({
           {label}
         </h3>
       )}
-      <div className="relative flex min-w-0 flex-col rounded-[24px] bg-card p-1.5 text-card-foreground">
+      <div className="relative flex min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card p-1.5 text-card-foreground">
         <RowHighlight />
         {children}
       </div>
@@ -249,7 +249,7 @@ function Recipient({
       data-slot="recipient"
       data-highlighted={highlighted ? "" : undefined}
       className={cn(
-        "relative flex min-h-15 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[18px] px-2.5 py-2 text-start outline-offset-[-2px] outline-ring select-none focus-visible:outline-2 active:bg-accent",
+        "relative flex min-h-15 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-2.5 py-2 text-start outline-offset-[-2px] outline-ring select-none focus-visible:outline-2 active:bg-accent",
         className
       )}
       onPointerMove={(event: React.PointerEvent<HTMLButtonElement>) => {

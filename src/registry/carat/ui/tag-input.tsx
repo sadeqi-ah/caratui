@@ -123,7 +123,7 @@ function TagInput({
           aria-label={props["aria-label"]}
           aria-labelledby={props["aria-labelledby"]}
           className={cn(
-            "flex min-h-12 w-full min-w-0 cursor-text flex-wrap items-center gap-1.5 rounded-[24px] p-2",
+            "flex min-h-12 w-full min-w-0 cursor-text flex-wrap items-center gap-1.5 rounded-[var(--radius-card,24px)] p-2",
             "inset-ring-ring transition-shadow duration-150 ease-linear has-[input:focus]:inset-ring-2",
             "has-[input[aria-invalid=true]]:inset-ring-[color:var(--danger,var(--destructive))] has-[input[aria-invalid=true]:not(:focus)]:inset-ring",
             disabled && "cursor-not-allowed opacity-40",

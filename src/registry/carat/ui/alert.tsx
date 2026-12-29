@@ -6,7 +6,7 @@ import { IconPlaceholder } from "@/components/icon-placeholder"
 
 // Themes without the status colors show those alerts in the neutral ones.
 const alertVariants = cva(
-  "flex w-full min-w-0 items-start gap-3 rounded-[24px] bg-(--alert-fill) p-4 text-start text-[15px]/5 text-foreground",
+  "flex w-full min-w-0 items-start gap-3 rounded-[var(--radius-card,24px)] bg-(--alert-fill) p-4 text-start text-[15px]/5 text-foreground",
   {
     variants: {
       variant: {

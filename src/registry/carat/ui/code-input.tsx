@@ -98,7 +98,7 @@ function CodeInput({
           data-slot="code-input-box"
           data-active={isActive || undefined}
           className={cn(
-            "flex h-14 w-12 min-w-0 items-center justify-center rounded-[16px] text-[26px]/8 font-extrabold tabular-nums",
+            "flex h-14 w-12 min-w-0 items-center justify-center rounded-[min(var(--radius-field,16px),16px)] text-[26px]/8 font-extrabold tabular-nums",
             "inset-ring-ring transition-shadow duration-150 ease-linear data-active:inset-ring-2",
             "group-has-[[aria-invalid=true]]/code:inset-ring-[color:var(--danger,var(--destructive))] group-has-[[aria-invalid=true]]/code:not-data-active:inset-ring",
             inputFill

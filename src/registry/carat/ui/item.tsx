@@ -48,7 +48,7 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="item-group"
       data-surface="card"
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-[24px] bg-card text-card-foreground",
+        "flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card,24px)] bg-card text-card-foreground",
         "in-data-[slot=card]:rounded-none in-data-[slot=card]:bg-transparent in-data-[slot=card-content]:-mx-(--card-space)",
         className
       )}
@@ -73,7 +73,7 @@ function Item({
         "relative flex min-h-12 w-full items-center gap-3 overflow-x-clip px-[var(--card-space,1rem)] py-2 text-start has-data-[slot=item-description]:min-h-16",
         "[&:is(a,button,label)]:cursor-pointer [&:is(a,button,label)]:transition-colors [&:is(a,button,label)]:duration-200 [&:is(a,button,label)]:hover:bg-accent/35 [&:is(a,button,label)]:active:bg-accent [&:is(a,button,label)]:active:duration-0",
         // The ring sits inside, because the group clips its corners.
-        "outline-hidden focus-visible:before:pointer-events-none focus-visible:before:absolute focus-visible:before:inset-1 focus-visible:before:rounded-[20px] focus-visible:before:border-2 focus-visible:before:border-ring",
+        "outline-hidden focus-visible:before:pointer-events-none focus-visible:before:absolute focus-visible:before:inset-1 focus-visible:before:rounded-[calc(var(--radius-card,24px)-4px)] focus-visible:before:border-2 focus-visible:before:border-ring",
         "disabled:pointer-events-none aria-disabled:pointer-events-none [&:is(:disabled,[aria-disabled=true])>:not([data-slot=item-content])]:opacity-40 [&:is(:disabled,[aria-disabled=true])>[data-slot=item-content]>*]:opacity-40",
         // A disabled checkbox or radio in the row turns the row off, and dims itself.
         "has-[>:is([role=checkbox],[role=radio]):disabled]:pointer-events-none has-[>:is([role=checkbox],[role=radio]):disabled]:[&>[data-slot=item-content]>*]:opacity-40",

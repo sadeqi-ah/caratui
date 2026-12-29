@@ -764,7 +764,7 @@ function Talk({
                       name={file?.name ?? ""}
                       detail={file?.detail}
                       onRemove={remove}
-                      className="me-1.5 mb-1.5 h-16 rounded-[18px]"
+                      className="me-1.5 mb-1.5 h-16 rounded-[var(--radius-row,18px)]"
                     />
                   )
                 })}

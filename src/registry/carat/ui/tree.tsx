@@ -165,7 +165,7 @@ function Tree({
             onKeyDown={(event) => onKeyDown(event, row, rows.findIndex((other) => other.item === item))}
             style={{ paddingInlineStart: `${0.5 + (level - 1) * 1.5}rem` }}
             className={cn(
-              "flex min-h-9 min-w-0 cursor-pointer items-center gap-2 rounded-[14px] pe-3 text-base/5 font-semibold inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2 pointer-coarse:min-h-11",
+              "flex min-h-9 min-w-0 cursor-pointer items-center gap-2 rounded-[calc(var(--radius-row,18px)-4px)] pe-3 text-base/5 font-semibold inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2 pointer-coarse:min-h-11",
               "[&_svg]:size-5 [&_svg]:shrink-0",
               isPicked
                 ? "bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] text-[color:var(--primary-tint-foreground,var(--primary))]"

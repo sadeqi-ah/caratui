@@ -615,13 +615,13 @@ function TalkList({
             <li
               key={id}
               data-active={id === talkId || undefined}
-              className="group/talk flex min-w-0 items-center rounded-[14px] transition-colors duration-150 hover:bg-accent data-active:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] data-active:text-[color:var(--primary-tint-foreground,var(--primary))]"
+              className="group/talk flex min-w-0 items-center rounded-[calc(var(--radius-row,18px)-4px)] transition-colors duration-150 hover:bg-accent data-active:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] data-active:text-[color:var(--primary-tint-foreground,var(--primary))]"
             >
               <button
                 type="button"
                 aria-current={id === talkId ? "page" : undefined}
                 onClick={() => onOpen(id)}
-                className="min-w-0 flex-1 cursor-pointer truncate rounded-[14px] py-2.5 ps-3 text-start text-[15px]/5 font-bold -outline-offset-2 outline-ring focus-visible:outline-2"
+                className="min-w-0 flex-1 cursor-pointer truncate rounded-[calc(var(--radius-row,18px)-4px)] py-2.5 ps-3 text-start text-[15px]/5 font-bold -outline-offset-2 outline-ring focus-visible:outline-2"
               >
                 {title}
               </button>

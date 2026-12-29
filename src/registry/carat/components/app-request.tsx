@@ -40,7 +40,7 @@ function useRequestFocus(step: string) {
   }
 }
 
-const cardClasses = "rounded-[24px] bg-card text-card-foreground"
+const cardClasses = "rounded-[var(--radius-card,24px)] bg-card text-card-foreground"
 
 /**
  * An app that wants to connect, on top of the dialog. Show the site your wallet

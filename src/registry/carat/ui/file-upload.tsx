@@ -136,7 +136,7 @@ function FileUpload({
       }}
       onPaste={(event) => take(event.clipboardData.files)}
       className={cn(
-        "relative flex min-h-44 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-3 rounded-[24px] px-6 py-8 text-center transition-colors duration-150",
+        "relative flex min-h-44 w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--radius-card,24px)] px-6 py-8 text-center transition-colors duration-150",
         "inset-ring-ring has-focus-visible:inset-ring-2 has-aria-invalid:inset-ring has-aria-invalid:inset-ring-[color:var(--danger,var(--destructive))]",
         "has-disabled:cursor-not-allowed has-disabled:opacity-40",
         inputFill,
@@ -326,7 +326,7 @@ function FileUploadItem({
         <span
           aria-hidden
           className={cn(
-            "flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] [&_svg]:size-5",
+            "flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--radius-row,18px)-4px)] [&_svg]:size-5",
             hasError
               ? "bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] text-[color:var(--danger,var(--destructive))]"
               : "bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] text-[color:var(--primary-tint-foreground,var(--primary))]"

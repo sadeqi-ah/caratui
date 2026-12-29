@@ -57,7 +57,7 @@ function SideCards({
       )}
       {...props}
     >
-      <div className="contents @min-[60rem]/side-cards:flex @min-[60rem]/side-cards:min-h-0 @min-[60rem]/side-cards:flex-1 @min-[60rem]/side-cards:flex-col @min-[60rem]/side-cards:gap-4 @min-[60rem]/side-cards:overflow-y-auto @min-[60rem]/side-cards:overscroll-contain @min-[60rem]/side-cards:rounded-[26px] @min-[60rem]/side-cards:[--side-top:0px] @min-[60rem]/side-cards:[scrollbar-width:none]">
+      <div className="contents @min-[60rem]/side-cards:flex @min-[60rem]/side-cards:min-h-0 @min-[60rem]/side-cards:flex-1 @min-[60rem]/side-cards:flex-col @min-[60rem]/side-cards:gap-4 @min-[60rem]/side-cards:overflow-y-auto @min-[60rem]/side-cards:overscroll-contain @min-[60rem]/side-cards:rounded-[calc(var(--radius-card,24px)+2px)] @min-[60rem]/side-cards:[--side-top:0px] @min-[60rem]/side-cards:[scrollbar-width:none]">
         {children}
       </div>
       {footer}
@@ -172,7 +172,7 @@ function SummaryCard({
     >
       <div
         className={cn(
-          "flex flex-col gap-1 rounded-[26px] bg-primary p-4 text-primary-foreground [--cut:0px] [--fold:0]",
+          "flex flex-col gap-1 rounded-[calc(var(--radius-card,24px)+2px)] bg-primary p-4 text-primary-foreground [--cut:0px] [--fold:0]",
           "[clip-path:inset(var(--cut)_0_0_round_26px)] *:not-data-[slot=summary-card-picker]:opacity-[calc(1-1.5*var(--fold))]"
         )}
       >
@@ -276,11 +276,11 @@ function SummaryCardPicker({
     <button
       type="button"
       className={cn(
-        "relative flex h-12 w-full shrink-0 cursor-pointer items-center gap-3 rounded-[18px] ps-1.5 pe-3 text-start text-base/5 font-semibold outline-hidden",
+        "relative flex h-12 w-full shrink-0 cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] ps-1.5 pe-3 text-start text-base/5 font-semibold outline-hidden",
         // Moves to the middle of the row that is left.
         "translate-y-[calc(0.5rem*var(--fold))]",
-        "before:absolute before:inset-0 before:rounded-[18px] before:bg-white/18 before:opacity-[calc(1-var(--fold))] before:transition-[background-color] before:duration-150 hover:before:bg-white/26",
-        "focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:rounded-[18px] focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-white",
+        "before:absolute before:inset-0 before:rounded-[var(--radius-row,18px)] before:bg-white/18 before:opacity-[calc(1-var(--fold))] before:transition-[background-color] before:duration-150 hover:before:bg-white/26",
+        "focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:rounded-[var(--radius-row,18px)] focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-white",
         className
       )}
       {...props}
@@ -319,9 +319,9 @@ function SideMenu({
       data-surface="card"
       aria-label="Main"
       className={cn(
-        "relative z-20 min-w-0 flex-1 bg-card text-card-foreground @min-[60rem]/side-cards:shrink-0 @min-[60rem]/side-cards:grow-0 @min-[60rem]/side-cards:basis-auto @min-[60rem]/side-cards:rounded-[26px] @min-[60rem]/side-cards:p-2",
+        "relative z-20 min-w-0 flex-1 bg-card text-card-foreground @min-[60rem]/side-cards:shrink-0 @min-[60rem]/side-cards:grow-0 @min-[60rem]/side-cards:basis-auto @min-[60rem]/side-cards:rounded-[calc(var(--radius-card,24px)+2px)] @min-[60rem]/side-cards:p-2",
         barClasses,
-        "@max-[60rem]/side-cards:rounded-s-[26px] @max-[60rem]/side-cards:ps-2 @max-[60rem]/side-cards:rounded-e-[var(--bar-end,26px)]",
+        "@max-[60rem]/side-cards:rounded-s-[calc(var(--radius-card,24px)+2px)] @max-[60rem]/side-cards:ps-2 @max-[60rem]/side-cards:rounded-e-[var(--bar-end,calc(var(--radius-card,24px)+2px))]",
         className
       )}
       {...props}
@@ -332,12 +332,12 @@ function SideMenu({
             as="li"
             active="[aria-current=page]"
             items="[data-slot=side-menu-item]"
-            className="rounded-[18px]"
+            className="rounded-[var(--radius-row,18px)]"
           />
           <HoverHighlight
             as="li"
             items="[data-slot=side-menu-item]:not([aria-current=page])"
-            className="rounded-[18px]"
+            className="rounded-[var(--radius-row,18px)]"
           />
           {children}
         </ul>
@@ -377,7 +377,7 @@ function SideMenuItem({
         data-slot="side-menu-item"
         aria-current={active ? "page" : undefined}
         className={cn(
-          "group/item relative flex h-12 cursor-pointer items-center gap-3 rounded-[18px] px-3 text-base/5 font-semibold whitespace-nowrap inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2",
+          "group/item relative flex h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-3 text-base/5 font-semibold whitespace-nowrap inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2",
           "@max-[60rem]/side-cards:h-9 @max-[60rem]/side-cards:text-[15px]/5 @max-[60rem]/side-cards:not-aria-[current=page]:not-hover:text-muted-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1",
           "aria-[current=page]:text-[color:var(--primary-tint-foreground,var(--primary))]",
           "group-not-data-indicator/side-menu:aria-[current=page]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
@@ -430,9 +430,9 @@ function AccountCard({
       aria-label={name}
       className={cn(
         "group/account relative z-20 flex shrink-0 cursor-pointer items-center gap-3 bg-card text-start text-card-foreground outline-hidden",
-        "@min-[60rem]/side-cards:h-16 @min-[60rem]/side-cards:rounded-[26px] @min-[60rem]/side-cards:ps-3.5 @min-[60rem]/side-cards:pe-4 @min-[60rem]/side-cards:transition-colors @min-[60rem]/side-cards:duration-150 @min-[60rem]/side-cards:hover:bg-accent @min-[60rem]/side-cards:focus-visible:inset-ring-2 @min-[60rem]/side-cards:focus-visible:inset-ring-ring",
+        "@min-[60rem]/side-cards:h-16 @min-[60rem]/side-cards:rounded-[calc(var(--radius-card,24px)+2px)] @min-[60rem]/side-cards:ps-3.5 @min-[60rem]/side-cards:pe-4 @min-[60rem]/side-cards:transition-colors @min-[60rem]/side-cards:duration-150 @min-[60rem]/side-cards:hover:bg-accent @min-[60rem]/side-cards:focus-visible:inset-ring-2 @min-[60rem]/side-cards:focus-visible:inset-ring-ring",
         barClasses,
-        "@max-[60rem]/side-cards:rounded-e-[26px] @max-[60rem]/side-cards:px-2",
+        "@max-[60rem]/side-cards:rounded-e-[calc(var(--radius-card,24px)+2px)] @max-[60rem]/side-cards:px-2",
         className
       )}
       {...props}

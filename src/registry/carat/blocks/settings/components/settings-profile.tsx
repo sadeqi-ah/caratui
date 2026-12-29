@@ -232,7 +232,7 @@ export function SettingsProfile({
         {(isUnsaved || isJustSaved) && (
           <div
             data-surface="card"
-            className="flex min-h-14 items-center gap-2 rounded-[28px] bg-card py-3 ps-5 pe-3 text-card-foreground shadow-[0_4px_24px_rgb(0_0_0/0.08)] duration-300 ease-out motion-safe:transition-[opacity,translate] motion-safe:starting:translate-y-3 motion-safe:starting:opacity-0"
+            className="flex min-h-14 items-center gap-2 rounded-[calc(var(--radius-card,24px)+4px)] bg-card py-3 ps-5 pe-3 text-card-foreground shadow-[0_4px_24px_rgb(0_0_0/0.08)] duration-300 ease-out motion-safe:transition-[opacity,translate] motion-safe:starting:translate-y-3 motion-safe:starting:opacity-0"
           >
             <span className="min-w-0 flex-1 text-[15px]/5 font-bold">
               {isUnsaved

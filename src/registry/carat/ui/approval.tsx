@@ -22,7 +22,7 @@ function Approval({ className, ...props }: React.ComponentProps<"div">) {
         role="group"
         aria-labelledby={titleId}
         className={cn(
-          "flex w-full min-w-0 flex-col gap-4 rounded-[24px] p-4 text-foreground",
+          "flex w-full min-w-0 flex-col gap-4 rounded-[var(--radius-card,24px)] p-4 text-foreground",
           inputFill,
           onFieldColors,
           className

@@ -12,9 +12,9 @@ import { Spinner } from "@/registry/carat/ui/spinner"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 
 const panelClasses =
-  "relative flex min-w-0 flex-col rounded-[24px] bg-card p-1.5 text-card-foreground"
+  "relative flex min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card p-1.5 text-card-foreground"
 const rowClasses =
-  "relative flex w-full min-w-0 items-start gap-3 rounded-[18px] px-2.5 py-3 text-start"
+  "relative flex w-full min-w-0 items-start gap-3 rounded-[var(--radius-row,18px)] px-2.5 py-3 text-start"
 
 function TransactionList({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -445,7 +445,7 @@ function TransactionReason({
     <p
       data-slot="transaction-reason"
       className={cn(
-        "rounded-[24px] bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] px-4 py-3 text-[13px]/4 font-medium text-[color:var(--danger,var(--destructive))]",
+        "rounded-[var(--radius-card,24px)] bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] px-4 py-3 text-[13px]/4 font-medium text-[color:var(--danger,var(--destructive))]",
         className
       )}
       {...props}
@@ -461,7 +461,7 @@ function TransactionDetails({
     <dl
       data-slot="transaction-details"
       className={cn(
-        "flex w-full flex-col rounded-[24px] bg-card py-1.5 text-[15px]/5 font-medium text-card-foreground",
+        "flex w-full flex-col rounded-[var(--radius-card,24px)] bg-card py-1.5 text-[15px]/5 font-medium text-card-foreground",
         className
       )}
       {...props}

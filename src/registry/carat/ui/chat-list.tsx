@@ -56,13 +56,13 @@ function ChatList({
       <HoverHighlight
         as="li"
         items="[data-slot=chat-row]:not([aria-current=true])"
-        className="rounded-[20px]"
+        className="rounded-[calc(var(--radius-card,24px)-4px)]"
       />
       <BlobIndicator
         as="li"
         active="[aria-current=true]"
         items="[data-slot=chat-row]"
-        className="rounded-[20px] max-md:hidden"
+        className="rounded-[calc(var(--radius-card,24px)-4px)] max-md:hidden"
       />
       {children}
     </ul>
@@ -120,7 +120,7 @@ function ChatRow({
         data-slot="chat-row"
         aria-current={active || undefined}
         className={cn(
-          "relative flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[20px] px-2.5 py-2 text-start -outline-offset-2 outline-ring focus-visible:outline-2",
+          "relative flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[calc(var(--radius-card,24px)-4px)] px-2.5 py-2 text-start -outline-offset-2 outline-ring focus-visible:outline-2",
           // Until the slider of the list is there.
           "md:group-not-data-indicator/chat-list:aria-[current=true]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
           className

@@ -60,7 +60,7 @@ function ChatBubble({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="chat-bubble"
       className={cn(
-        "flex max-w-[min(85%,28rem)] min-w-0 flex-col gap-1 rounded-[20px] px-3.5 py-2 text-[15px]/5 font-medium wrap-anywhere text-foreground",
+        "flex max-w-[min(85%,28rem)] min-w-0 flex-col gap-1 rounded-[calc(var(--radius-card,24px)-4px)] px-3.5 py-2 text-[15px]/5 font-medium wrap-anywhere text-foreground",
         "in-data-[from=me]:rounded-ee-lg in-data-[from=them]:rounded-es-lg",
         "in-data-joined:in-data-[from=me]:rounded-se-lg in-data-joined:in-data-[from=them]:rounded-ss-lg",
         inputFill,
@@ -357,7 +357,7 @@ function ChatFile({
       <a
         download={name}
         className={cn(
-          "flex min-w-0 flex-1 items-center gap-2.5 rounded-[14px] outline-ring transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2",
+          "flex min-w-0 flex-1 items-center gap-2.5 rounded-[calc(var(--radius-row,18px)-4px)] outline-ring transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2",
           className
         )}
         {...props}
@@ -366,7 +366,7 @@ function ChatFile({
           aria-hidden
           className={cn(
             tint,
-            "flex size-10 shrink-0 items-center justify-center rounded-[14px] text-[color:var(--primary-tint-foreground,var(--primary))] [&_svg]:size-5"
+            "flex size-10 shrink-0 items-center justify-center rounded-[calc(var(--radius-row,18px)-4px)] text-[color:var(--primary-tint-foreground,var(--primary))] [&_svg]:size-5"
           )}
         >
           <IconPlaceholder

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 const toggleVariants = cva(
   [
-    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-secondary font-bold whitespace-nowrap text-secondary-foreground select-none",
+    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control,9999px)] bg-secondary font-bold whitespace-nowrap text-secondary-foreground select-none",
     "transition-[background-color,color,scale] duration-150 ease-linear active:duration-100",
     "hover:bg-[var(--secondary-hover,color-mix(in_oklab,var(--secondary)_94%,var(--foreground)))]",
     "data-[state=on]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] data-[state=on]:text-[color:var(--primary-tint-foreground,var(--primary))]",

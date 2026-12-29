@@ -140,7 +140,7 @@ function RowHighlight({ className, ...props }: React.ComponentProps<"span">) {
       aria-hidden
       data-slot="row-highlight"
       className={cn(
-        "pointer-events-none absolute inset-x-1.5 top-0 rounded-[18px] bg-accent opacity-0 transition-opacity duration-120 ease-linear",
+        "pointer-events-none absolute inset-x-1.5 top-0 rounded-[var(--radius-row,18px)] bg-accent opacity-0 transition-opacity duration-120 ease-linear",
         className
       )}
       {...props}

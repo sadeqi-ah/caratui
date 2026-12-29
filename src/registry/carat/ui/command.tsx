@@ -143,7 +143,7 @@ function Command({ className, ...props }: React.ComponentProps<"div">) {
       <div
         data-slot="command"
         className={cn(
-          "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-[30px] bg-popover text-popover-foreground",
+          "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-[calc(var(--radius-card,24px)+6px)] bg-popover text-popover-foreground",
           className
         )}
         {...props}
@@ -428,9 +428,9 @@ function CommandDialog({
         showGrabber={false}
         aria-describedby={undefined}
         className={cn(
-          "max-sm:-mt-12 max-sm:h-[calc(100%+3rem)] max-sm:shrink-0 max-sm:rounded-none max-sm:bg-background max-sm:pt-[var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px))] sm:max-w-140 sm:self-center sm:rounded-[30px] sm:bg-popover",
+          "max-sm:-mt-12 max-sm:h-[calc(100%+3rem)] max-sm:shrink-0 max-sm:rounded-none max-sm:bg-background max-sm:pt-[var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px))] sm:max-w-140 sm:self-center sm:rounded-[calc(var(--radius-card,24px)+6px)] sm:bg-popover sm:[backdrop-filter:var(--glass,none)]",
           "max-sm:[&_[data-slot=command]]:flex-1 max-sm:[&_[data-slot=command]]:rounded-none max-sm:[&_[data-slot=command]]:bg-transparent max-sm:[&_[data-slot=command-list]]:max-h-none",
-          "max-sm:[&_[data-slot=command-input]]:m-3 max-sm:[&_[data-slot=command-input]]:me-22 max-sm:[&_[data-slot=command-input]]:rounded-full max-sm:[&_[data-slot=command-input]]:bg-[var(--field-page,var(--muted))]",
+          "max-sm:[&_[data-slot=command-input]]:m-3 max-sm:[&_[data-slot=command-input]]:me-22 max-sm:[&_[data-slot=command-input]]:rounded-[var(--radius-field,9999px)] max-sm:[&_[data-slot=command-input]]:bg-[var(--field-page,var(--muted))]",
           className
         )}
       >

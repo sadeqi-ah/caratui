@@ -76,7 +76,7 @@ export const strengthLabels: Record<Strength, string> = {
 export function SamplePicture() {
   return (
     <div className="flex w-full max-w-76 flex-col gap-5 text-foreground">
-      <div className="flex flex-col rounded-[24px] bg-card p-5">
+      <div className="flex flex-col rounded-[var(--radius-card,24px)] bg-card p-5">
         <span className="text-[13px]/[18px] font-medium text-muted-foreground">
           Received today
         </span>

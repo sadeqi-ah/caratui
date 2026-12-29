@@ -35,7 +35,7 @@ export function SettingsLook({
             value={name}
             className="group/theme flex min-w-0 cursor-pointer flex-col items-center gap-2 text-[15px]/5 font-bold outline-hidden data-[state=checked]:text-[color:var(--link,var(--primary))]"
           >
-            <span className="relative flex h-24 w-full overflow-hidden rounded-[18px] outline-offset-2 outline-ring group-focus-visible/theme:outline-2 after:absolute after:inset-0 after:rounded-[18px] after:inset-ring after:inset-ring-border after:transition-shadow after:duration-150 group-data-[state=checked]/theme:after:inset-ring-2 group-data-[state=checked]/theme:after:inset-ring-ring">
+            <span className="relative flex h-24 w-full overflow-hidden rounded-[var(--radius-row,18px)] outline-offset-2 outline-ring group-focus-visible/theme:outline-2 after:absolute after:inset-0 after:rounded-[var(--radius-row,18px)] after:inset-ring after:inset-ring-border after:transition-shadow after:duration-150 group-data-[state=checked]/theme:after:inset-ring-2 group-data-[state=checked]/theme:after:inset-ring-ring">
               {name !== "dark" && <ThemePicture />}
               {name !== "light" && <ThemePicture isDark />}
             </span>

@@ -17,7 +17,7 @@ function TokenAmount({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="token-amount"
       role="group"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2 rounded-[24px] p-4 text-foreground transition-shadow duration-150 ease-linear",
+        "flex w-full min-w-0 flex-col gap-2 rounded-[var(--radius-card,24px)] p-4 text-foreground transition-shadow duration-150 ease-linear",
         "inset-ring-ring has-[[data-slot=amount-input-control]:focus]:inset-ring-2",
         "has-[[data-slot=amount-input-control][aria-invalid=true]]:inset-ring-[color:var(--danger,var(--destructive))] has-[[data-slot=amount-input-control][aria-invalid=true]:not(:focus)]:inset-ring",
         // The whole side is dimmed at once, not its parts on top of that.

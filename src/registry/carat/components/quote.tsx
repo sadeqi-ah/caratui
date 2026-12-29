@@ -67,7 +67,7 @@ function Quote({
     </>
   )
   const lineClasses =
-    "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-[24px] px-4 py-3 text-start text-[15px]/5 font-semibold"
+    "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-[var(--radius-card,24px)] px-4 py-3 text-start text-[15px]/5 font-semibold"
 
   return (
     <div
@@ -76,7 +76,7 @@ function Quote({
       data-open={open || undefined}
       aria-busy={loading || undefined}
       className={cn(
-        "group/quote flex w-full min-w-0 flex-col rounded-[24px] bg-card text-card-foreground",
+        "group/quote flex w-full min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card text-card-foreground",
         className
       )}
       {...props}

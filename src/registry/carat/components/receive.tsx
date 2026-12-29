@@ -84,7 +84,7 @@ function CopyField({
     <div
       data-slot="copy-field"
       className={cn(
-        "flex w-full items-center gap-3 rounded-[24px] px-4 py-3.5",
+        "flex w-full items-center gap-3 rounded-[var(--radius-card,24px)] px-4 py-3.5",
         inputFill,
         className
       )}

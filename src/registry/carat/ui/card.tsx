@@ -21,7 +21,7 @@ function Card({
       data-variant={variant}
       className={cn(
         "[--card-space:1rem] data-[size=sm]:[--card-space:0.75rem]",
-        "flex flex-col gap-(--card-space) overflow-hidden rounded-[24px] bg-card py-(--card-space) text-card-foreground",
+        "flex flex-col gap-(--card-space) overflow-hidden rounded-[var(--radius-card,24px)] bg-card py-(--card-space) text-card-foreground",
         // An outline is painted above the rows, so their hover fill never hides it.
         "data-[variant=outline]:outline data-[variant=outline]:-outline-offset-1 data-[variant=outline]:outline-border",
         // Lists go edge to edge.

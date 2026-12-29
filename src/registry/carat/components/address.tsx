@@ -27,7 +27,7 @@ function Address({
       data-slot="address"
       aria-busy={!address || undefined}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-[24px] p-4",
+        "flex w-full flex-col gap-2 rounded-[var(--radius-card,24px)] p-4",
         inputFill,
         className
       )}

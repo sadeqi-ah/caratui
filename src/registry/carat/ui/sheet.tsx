@@ -46,7 +46,7 @@ function SheetContent({
         overlayClassName
       )}
       className={cn(
-        "bg-[var(--surface-card,var(--card))] sm:h-full sm:max-w-95 sm:rounded-[28px] dark:bg-[var(--surface,var(--background))]",
+        "bg-[var(--surface-card,var(--card))] sm:h-full sm:max-w-95 sm:rounded-[calc(var(--radius-card,24px)+4px)] dark:bg-[var(--surface,var(--background))]",
         className
       )}
       {...props}

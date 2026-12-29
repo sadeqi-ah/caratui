@@ -12,7 +12,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "flex h-12 w-full min-w-0 items-center gap-2 rounded-full px-4 has-[>[data-align=inline-end]>button]:pe-2 has-[>[data-align=inline-start]>button]:ps-2",
+        "flex h-12 w-full min-w-0 items-center gap-2 rounded-[var(--radius-field,9999px)] px-4 has-[>[data-align=inline-end]>button]:pe-2 has-[>[data-align=inline-start]>button]:ps-2",
         "inset-ring-ring transition-shadow duration-150 ease-linear has-[>input:focus]:inset-ring-2",
         "has-[>input[aria-invalid=true]]:inset-ring-[color:var(--danger,var(--destructive))] has-[>input[aria-invalid=true]:not(:focus)]:inset-ring",
         "has-[>input:disabled]:opacity-40",

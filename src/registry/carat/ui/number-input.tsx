@@ -145,7 +145,7 @@ function NumberInput({
     <div
       data-slot="number-input"
       className={cn(
-        "flex shrink-0 items-center rounded-full",
+        "flex shrink-0 items-center rounded-[var(--radius-field,9999px)]",
         "inset-ring-ring transition-shadow duration-150 ease-linear has-[input:focus]:inset-ring-2",
         "has-[input[aria-invalid=true]]:inset-ring-[color:var(--danger,var(--destructive))] has-[input[aria-invalid=true]:not(:focus)]:inset-ring has-[input:disabled]:opacity-40",
         size === "sm" ? "h-8 w-26 px-1" : "h-12 w-42 px-1.5",

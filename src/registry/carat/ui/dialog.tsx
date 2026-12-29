@@ -151,8 +151,8 @@ function DialogContent({
             windowClasses,
             // Follows the finger, then returns to its place when let go.
             "transition-[translate] duration-500 ease-[cubic-bezier(0.3,0.8,0.2,1)] motion-reduce:transition-none",
-            "rounded-t-[24px] pb-[max(calc(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))_-_1rem),0px)]",
-            "sm:max-w-[416px] sm:rounded-[24px] sm:pb-0 sm:shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
+            "rounded-t-[var(--radius-card,24px)] pb-[max(calc(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))_-_1rem),0px)]",
+            "sm:max-w-[416px] sm:rounded-[var(--radius-card,24px)] sm:pb-0 sm:shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
             className
           )}
           // Pressing a toast is not leaving the dialog.

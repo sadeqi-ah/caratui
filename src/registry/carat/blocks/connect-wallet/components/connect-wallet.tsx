@@ -392,7 +392,7 @@ function ChooseView({
             ))}
           </WalletOptions>
         </div>
-        <div className="flex min-w-0 flex-col items-center justify-center gap-4 rounded-[24px] bg-card p-6 text-center text-card-foreground">
+        <div className="flex min-w-0 flex-col items-center justify-center gap-4 rounded-[var(--radius-card,24px)] bg-card p-6 text-center text-card-foreground">
           <ConnectCode link={link} appName={appName} />
           <div className="flex flex-col gap-2">
             <h3 className="text-[17px]/5 font-bold">Scan with your phone</h3>
@@ -409,7 +409,7 @@ function ChooseView({
 function ConnectCode({ link, appName }: { link: string; appName: string }) {
   return (
     <QRCode value={link} aria-label="Code to connect a wallet">
-      <AppIcon name={appName} className="size-12 rounded-[14px] text-xl/6" />
+      <AppIcon name={appName} className="size-12 rounded-[calc(var(--radius-row,18px)-4px)] text-xl/6" />
     </QRCode>
   )
 }

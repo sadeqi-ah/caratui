@@ -46,7 +46,7 @@ function BarList({
               width: top > 0 ? `${Math.max(0, item.value / top) * 100}%` : 0,
               animationDelay: `${Math.min(i * 50, 400)}ms`,
             }}
-            className="absolute inset-y-0 start-0 origin-left animate-[chart-stretch_0.6s_cubic-bezier(0.22,1,0.36,1)_backwards] rounded-[14px] bg-(--chart-color)/20 transition-[width] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none rtl:origin-right"
+            className="absolute inset-y-0 start-0 origin-left animate-[chart-stretch_0.6s_cubic-bezier(0.22,1,0.36,1)_backwards] rounded-[calc(var(--radius-row,18px)-4px)] bg-(--chart-color)/20 transition-[width] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none rtl:origin-right"
           />
           <span className="relative min-w-0 truncate">{item.label}</span>
           <span className="relative font-bold tabular-nums">

@@ -255,7 +255,7 @@ const barLinkClasses =
   "relative flex h-10 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[15px]/5 font-bold whitespace-nowrap text-muted-foreground inset-ring-ring outline-hidden transition-colors duration-150 select-none hover:text-foreground focus-visible:inset-ring-2"
 
 const pageLinkClasses =
-  "flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[18px] px-3 text-start text-[17px]/5 font-bold inset-ring-ring outline-hidden transition-colors duration-150 active:bg-accent focus-visible:inset-ring-2"
+  "flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-3 text-start text-[17px]/5 font-bold inset-ring-ring outline-hidden transition-colors duration-150 active:bg-accent focus-visible:inset-ring-2"
 
 type LinkProps = React.ComponentProps<"a"> & {
   /** Use the link of your router. */
@@ -391,7 +391,7 @@ function TopNavMenu({
           <HoverHighlight
             as="li"
             items="[data-slot=top-nav-menu-item]"
-            className="rounded-[18px] bg-[var(--surface-accent,var(--accent))]"
+            className="rounded-[var(--radius-row,18px)] bg-[var(--surface-accent,var(--accent))]"
           />
           {children}
         </ul>
@@ -456,7 +456,7 @@ function TopNavMenuItem({
         <Slot.Root
           data-slot="top-nav-menu-item"
           className={cn(
-            "relative flex min-h-16 items-center gap-3 rounded-[18px] px-3 py-2 inset-ring-ring outline-hidden focus-visible:inset-ring-2",
+            "relative flex min-h-16 items-center gap-3 rounded-[var(--radius-row,18px)] px-3 py-2 inset-ring-ring outline-hidden focus-visible:inset-ring-2",
             className
           )}
           {...props}

@@ -518,7 +518,7 @@ export function SignIn({
         {picture && (
           <div
             aria-hidden
-            className="hidden w-[46%] shrink-0 items-center justify-center rounded-[24px] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] p-7 @3xl/sign-in:flex"
+            className="hidden w-[46%] shrink-0 items-center justify-center rounded-[var(--radius-card,24px)] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] p-7 @3xl/sign-in:flex"
           >
             {picture}
           </div>
@@ -807,7 +807,7 @@ function RoundGlyph({
 // Your logo goes here.
 function SampleLogo() {
   return (
-    <span className="flex size-14 items-center justify-center rounded-[18px] bg-primary text-primary-foreground">
+    <span className="flex size-14 items-center justify-center rounded-[var(--radius-row,18px)] bg-primary text-primary-foreground">
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"

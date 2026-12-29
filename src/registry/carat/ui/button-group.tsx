@@ -21,7 +21,7 @@ function ButtonGroup({
         // leave a gap, so none of them does.
         orientation === "horizontal"
           ? "items-stretch [&>*]:active:scale-100 [&>:not(:first-child)]:rounded-s-[6px] [&>:not(:last-child)]:rounded-e-[6px]"
-          : "flex-col [&>*]:active:scale-100 [&>:first-child]:rounded-t-[24px] [&>:last-child]:rounded-b-[24px] [&>:not(:first-child)]:rounded-t-[6px] [&>:not(:last-child)]:rounded-b-[6px]",
+          : "flex-col [&>*]:active:scale-100 [&>:first-child]:rounded-t-[var(--radius-card,24px)] [&>:last-child]:rounded-b-[var(--radius-card,24px)] [&>:not(:first-child)]:rounded-t-[6px] [&>:not(:last-child)]:rounded-b-[6px]",
         className
       )}
       {...props}
@@ -35,7 +35,7 @@ function ButtonGroupText({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="button-group-text"
       className={cn(
-        "flex min-w-0 items-center justify-center gap-2 rounded-full bg-secondary px-4 text-[15px]/5 font-bold whitespace-nowrap text-secondary-foreground tabular-nums [&_svg:not([class*='size-'])]:size-4",
+        "flex min-w-0 items-center justify-center gap-2 rounded-[var(--radius-control,9999px)] bg-secondary px-4 text-[15px]/5 font-bold whitespace-nowrap text-secondary-foreground tabular-nums [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

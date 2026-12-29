@@ -1105,13 +1105,13 @@ function ListRow({
   const stop = () => clearTimeout(timer.current)
   const showsMedia = Boolean(item.media) && !isSelecting
   const overlay =
-    "absolute inset-0 cursor-pointer rounded-[18px] outline-hidden inset-ring-ring transition-colors duration-200 focus-visible:inset-ring-2 active:bg-accent/50 active:duration-0"
+    "absolute inset-0 cursor-pointer rounded-[var(--radius-row,18px)] outline-hidden inset-ring-ring transition-colors duration-200 focus-visible:inset-ring-2 active:bg-accent/50 active:duration-0"
 
   return (
     <li
       data-slot="data-table-item"
       className={cn(
-        "relative flex h-15 items-center gap-3 rounded-[18px] px-3 transition-colors duration-150 select-none [-webkit-touch-callout:none]",
+        "relative flex h-15 items-center gap-3 rounded-[var(--radius-row,18px)] px-3 transition-colors duration-150 select-none [-webkit-touch-callout:none]",
         selected && tint
       )}
       onPointerDown={(event) => {
@@ -1234,7 +1234,7 @@ function SelectionBar({
         inert={!isOpen}
         className={cn(
           popoverColors,
-          "flex h-14 w-full items-center gap-1 rounded-full bg-popover px-3 text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] @2xl/data-table:max-w-140 @2xl/data-table:gap-2",
+          "flex h-14 w-full items-center gap-1 rounded-full bg-popover px-3 text-popover-foreground [backdrop-filter:var(--glass,none)] shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12)),inset_0_1px_0_var(--glass-edge,transparent),inset_0_0_0_1px_var(--glass-rim,transparent)] @2xl/data-table:max-w-140 @2xl/data-table:gap-2",
           "transition-[opacity,translate,visibility] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-data-[state=closed]/selection:invisible group-data-[state=closed]/selection:translate-y-3 group-data-[state=closed]/selection:opacity-0 group-data-[state=closed]/selection:duration-150 motion-reduce:translate-y-0!"
         )}
       >

@@ -52,7 +52,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "relative flex min-w-0 items-center rounded-full whitespace-nowrap select-none",
+        "relative flex min-w-0 items-center rounded-[var(--radius-field,9999px)] whitespace-nowrap select-none",
         "inset-ring-ring outline-hidden transition-[box-shadow,background-color] duration-150 ease-linear focus-visible:inset-ring-2 data-[state=open]:inset-ring-2",
         "aria-invalid:inset-ring-[color:var(--danger,var(--destructive))] aria-invalid:not-focus-visible:not-data-[state=open]:inset-ring",
         "disabled:cursor-not-allowed disabled:opacity-40",

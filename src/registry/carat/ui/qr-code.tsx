@@ -38,7 +38,7 @@ function QRCode({
       data-slot="qr-code"
       aria-busy={!code || undefined}
       className={cn(
-        "relative size-60 shrink-0 rounded-[32px] p-5",
+        "relative size-60 shrink-0 rounded-[calc(var(--radius-card,24px)+8px)] p-5",
         code ? tileClasses : "bg-card",
         className
       )}

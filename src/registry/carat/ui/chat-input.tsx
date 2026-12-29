@@ -138,7 +138,7 @@ function ChatInput({
         event.currentTarget.querySelector("textarea")?.focus()
       }}
       className={cn(
-        "flex w-full min-w-0 cursor-text flex-col rounded-[24px] p-1.5 inset-ring-ring transition-shadow duration-150 ease-linear has-[textarea:focus]:inset-ring-2",
+        "flex w-full min-w-0 cursor-text flex-col rounded-[var(--radius-card,24px)] p-1.5 inset-ring-ring transition-shadow duration-150 ease-linear has-[textarea:focus]:inset-ring-2",
         inputFill,
         onFieldColors,
         className
@@ -400,7 +400,7 @@ function ChatInputReply({
       <div
         data-slot="chat-input-reply"
         className={cn(
-          "mb-1.5 flex min-w-0 items-center gap-2 rounded-[18px] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] py-1.5 ps-3 pe-1.5 text-[13px]",
+          "mb-1.5 flex min-w-0 items-center gap-2 rounded-[var(--radius-row,18px)] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] py-1.5 ps-3 pe-1.5 text-[13px]",
           className
         )}
       >
@@ -483,7 +483,7 @@ function ChatInputPhoto({
     <div
       data-slot="chat-input-photo"
       className={cn(
-        "relative me-1.5 mb-1.5 size-16 shrink-0 overflow-hidden rounded-[18px] bg-secondary",
+        "relative me-1.5 mb-1.5 size-16 shrink-0 overflow-hidden rounded-[var(--radius-row,18px)] bg-secondary",
         className
       )}
     >

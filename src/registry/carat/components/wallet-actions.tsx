@@ -35,7 +35,7 @@ function WalletAction({
       data-slot="wallet-action"
       {...(!asChild && { type: "button" as const })}
       className={cn(
-        "flex h-18 min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-[24px] bg-card px-1 text-center text-[13px]/[18px] font-bold text-card-foreground select-none",
+        "flex h-18 min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-card,24px)] bg-card px-1 text-center text-[13px]/[18px] font-bold text-card-foreground select-none",
         "transition-[background-color,scale] duration-150 ease-linear hover:bg-accent active:duration-100 motion-safe:active:scale-[0.98]",
         "outline-offset-2 outline-ring focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50",
         className

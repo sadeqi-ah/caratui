@@ -161,7 +161,7 @@ function Sources({
           <HoverHighlight
             as="li"
             items="a"
-            className="-z-1 rounded-[18px] bg-[var(--surface-accent,var(--accent))]"
+            className="-z-1 rounded-[var(--radius-row,18px)] bg-[var(--surface-accent,var(--accent))]"
           />
           {sources.map((source, index) => (
             <li key={source.href}>
@@ -169,7 +169,7 @@ function Sources({
                 href={source.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-w-0 items-center gap-3 rounded-[18px] px-3 py-2 -outline-offset-2 outline-ring focus-visible:outline-2"
+                className="flex min-w-0 items-center gap-3 rounded-[var(--radius-row,18px)] px-3 py-2 -outline-offset-2 outline-ring focus-visible:outline-2"
               >
                 <span aria-hidden className={numberClasses}>
                   {index + 1}

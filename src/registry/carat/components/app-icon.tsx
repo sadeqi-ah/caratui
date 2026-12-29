@@ -12,7 +12,7 @@ const appIconVariants = cva(
     variants: {
       size: {
         default: "size-9 rounded-[10px] text-base/5 font-semibold",
-        lg: "size-16 rounded-[18px] text-3xl/9 font-extrabold",
+        lg: "size-16 rounded-[var(--radius-row,18px)] text-3xl/9 font-extrabold",
       },
     },
     defaultVariants: { size: "default" },

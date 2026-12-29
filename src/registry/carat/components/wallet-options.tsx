@@ -33,7 +33,7 @@ function WalletOptions({
           {label}
         </h3>
       )}
-      <div className="relative flex min-w-0 flex-col rounded-[24px] bg-card p-1.5 text-card-foreground">
+      <div className="relative flex min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card p-1.5 text-card-foreground">
         <RowHighlight />
         {children}
       </div>
@@ -78,7 +78,7 @@ function WalletOption({
       data-highlighted={highlighted && !inactive ? "" : undefined}
       aria-busy={opening || undefined}
       className={cn(
-        "relative flex min-h-15 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[18px] px-2.5 py-2 text-start outline-offset-[-2px] outline-ring select-none focus-visible:outline-2 active:bg-accent",
+        "relative flex min-h-15 w-full min-w-0 cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-2.5 py-2 text-start outline-offset-[-2px] outline-ring select-none focus-visible:outline-2 active:bg-accent",
         "disabled:pointer-events-none aria-disabled:pointer-events-none not-aria-busy:disabled:opacity-40 not-aria-busy:aria-disabled:opacity-40",
         className
       )}

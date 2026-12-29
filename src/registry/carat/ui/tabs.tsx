@@ -25,7 +25,7 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "flex w-fit max-w-full shrink-0 rounded-[17px]",
+  "flex w-fit max-w-full shrink-0 rounded-[min(var(--radius-field,17px),17px)]",
   {
     variants: {
       variant: {
@@ -55,7 +55,7 @@ function TabsList({
     >
       <div
         data-slot="tabs-scroller"
-        className="col-span-full min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto rounded-[14px] pointer-coarse:-my-2 pointer-coarse:py-2 [&::-webkit-scrollbar]:hidden"
+        className="col-span-full min-w-0 flex-1 [scrollbar-width:none] overflow-x-auto rounded-[calc(min(var(--radius-field,17px),17px)-3px)] pointer-coarse:-my-2 pointer-coarse:py-2 [&::-webkit-scrollbar]:hidden"
       >
         <TabsPrimitive.List
           data-slot="tabs-list"
@@ -65,6 +65,7 @@ function TabsList({
           <BlobIndicator
             active="[role=tab][data-state=active]"
             items="[role=tab]"
+            className="rounded-[calc(min(var(--radius-field,17px),17px)-3px)]"
           />
           {children}
         </TabsPrimitive.List>
@@ -101,7 +102,7 @@ function TabsTrigger({
         onBlur?.(event)
       }}
       className={cn(
-        "relative inline-flex h-7 flex-1 items-center data-[orientation=vertical]:flex-none justify-center gap-1 rounded-full px-3 text-[15px]/5 font-semibold whitespace-nowrap text-muted-foreground select-none",
+        "relative inline-flex h-7 flex-1 items-center data-[orientation=vertical]:flex-none justify-center gap-1 rounded-[calc(min(var(--radius-field,17px),17px)-3px)] px-3 text-[15px]/5 font-semibold whitespace-nowrap text-muted-foreground select-none",
         "transition-[color] duration-150 ease-linear hover:text-foreground",
         "data-[state=active]:text-[color:var(--primary-tint-foreground,var(--primary))]",
         "[[data-slot=tabs-list]:not([data-indicator])_&]:data-[state=active]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",

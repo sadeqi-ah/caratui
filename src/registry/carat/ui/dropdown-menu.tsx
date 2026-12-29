@@ -11,12 +11,12 @@ import { RowHighlight } from "@/registry/carat/ui/row-highlight"
 // The floating window of a menu, also used by the select. It grows out of the
 // side it opens from, and only fades when reduced motion is on.
 const menuWindowClasses = [
-  "z-50 rounded-[24px] bg-popover text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] outline-hidden",
+  "z-50 rounded-[var(--radius-card,24px)] bg-popover text-popover-foreground [backdrop-filter:var(--glass,none)] shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12)),inset_0_1px_0_var(--glass-edge,transparent),inset_0_0_0_1px_var(--glass-rim,transparent)] outline-hidden",
   "[--menu-scale:0.95] motion-reduce:[--menu-scale:1] data-[state=closed]:animate-[menu-out_100ms_ease-in_forwards] data-[state=open]:animate-[menu-in_150ms_cubic-bezier(0.25,1,0.5,1)]",
 ]
 
 const menuItemClasses = [
-  "relative flex min-h-11 w-full cursor-default items-center gap-3 rounded-[18px] px-3 py-2.5 text-start text-base/5 font-semibold outline-hidden select-none",
+  "relative flex min-h-11 w-full cursor-default items-center gap-3 rounded-[var(--radius-row,18px)] px-3 py-2.5 text-start text-base/5 font-semibold outline-hidden select-none",
   "data-highlighted:not-data-[variant=destructive]:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-40",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg]:not-[[class*='size-']]:size-5 [&>svg]:not-[[class*='text-']]:text-muted-foreground",
 ]

@@ -151,7 +151,7 @@ function ChartTooltip({
           : { insetInlineStart: `${x}%`, top: 0 }
       }
       className={cn(
-        "pointer-events-none absolute z-1 flex flex-col gap-0.5 rounded-[14px] bg-popover px-3 py-2 whitespace-nowrap shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))]",
+        "pointer-events-none absolute z-1 flex flex-col gap-0.5 rounded-[calc(var(--radius-row,18px)-4px)] bg-popover px-3 py-2 whitespace-nowrap [backdrop-filter:var(--glass,none)] shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12)),inset_0_1px_0_var(--glass-edge,transparent),inset_0_0_0_1px_var(--glass-rim,transparent)]",
         "transition-[inset-inline-start,bottom,opacity,translate] duration-150 ease-out motion-reduce:transition-none",
         isAbove
           ? "translate-x-[calc(-50%*var(--chart-side,1))]"

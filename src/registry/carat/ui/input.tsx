@@ -24,7 +24,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-12 w-full min-w-0 rounded-full px-4 text-base/5 font-semibold text-foreground caret-primary",
+        "h-12 w-full min-w-0 rounded-[var(--radius-field,9999px)] px-4 text-base/5 font-semibold text-foreground caret-primary",
         "inset-ring-ring outline-hidden transition-shadow duration-150 ease-linear focus:inset-ring-2",
         "aria-invalid:inset-ring-[color:var(--danger,var(--destructive))] not-focus:aria-invalid:inset-ring",
         "placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed disabled:opacity-40",

@@ -29,7 +29,7 @@ function Attachment({
     <div
       data-slot="attachment"
       className={cn(
-        "flex max-w-full min-w-0 items-center gap-2.5 rounded-[20px] bg-secondary p-2 text-foreground",
+        "flex max-w-full min-w-0 items-center gap-2.5 rounded-[calc(var(--radius-card,24px)-4px)] bg-secondary p-2 text-foreground",
         !onRemove && "pe-4",
         className
       )}

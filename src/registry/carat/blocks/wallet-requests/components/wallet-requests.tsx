@@ -189,7 +189,7 @@ export function ConnectRequest({
                 <h3 className="px-4 pt-1 text-[13px]/[18px] font-bold text-muted-foreground">
                   With this wallet
                 </h3>
-                <div className="flex min-w-0 items-center gap-3 rounded-[24px] bg-card px-4 py-3 text-card-foreground">
+                <div className="flex min-w-0 items-center gap-3 rounded-[var(--radius-card,24px)] bg-card px-4 py-3 text-card-foreground">
                   <Avatar aria-hidden>
                     <AvatarFallback>{account.name[0]}</AvatarFallback>
                   </Avatar>
@@ -495,7 +495,7 @@ function Preview({
           <h3 className="px-4 pt-1 text-[13px]/[18px] font-bold text-muted-foreground">
             {transfers.length} transfers, all or none
           </h3>
-          <ul className="flex flex-col rounded-[24px] bg-card py-1.5 text-card-foreground">
+          <ul className="flex flex-col rounded-[var(--radius-card,24px)] bg-card py-1.5 text-card-foreground">
             {transfers.map(({ name, address, amount, isNew }) => (
               <li
                 key={address}
@@ -658,7 +658,7 @@ export function ConnectedApps({
           </Empty>
         ) : (
           <>
-            <ul className="flex flex-col rounded-[24px] bg-card py-1.5 text-card-foreground">
+            <ul className="flex flex-col rounded-[var(--radius-card,24px)] bg-card py-1.5 text-card-foreground">
               {apps.map((app) => (
                 <li
                   key={app.site}

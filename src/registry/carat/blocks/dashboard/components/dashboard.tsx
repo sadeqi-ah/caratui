@@ -123,7 +123,7 @@ export function Dashboard({
     <SideCardsLayout>
       <SideCards footer={<Account container={container} />}>
         {isWorkspace ? (
-          <Card className="w-full shrink-0 rounded-[26px] px-4">
+          <Card className="w-full shrink-0 rounded-[calc(var(--radius-card,24px)+2px)] px-4">
             <div className="flex items-center gap-3">
               <Avatar size="lg">
                 <AvatarFallback>S</AvatarFallback>
@@ -395,7 +395,7 @@ function Account({ container }: { container?: Container }) {
 }
 
 const rowClasses =
-  "relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[18px] px-3 py-2 text-start text-base/5 font-semibold outline-hidden inset-ring-ring focus-visible:inset-ring-2 [&_svg]:size-5 [&_svg]:shrink-0"
+  "relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-3 py-2 text-start text-base/5 font-semibold outline-hidden inset-ring-ring focus-visible:inset-ring-2 [&_svg]:size-5 [&_svg]:shrink-0"
 
 const labelClasses =
   "px-3 pt-2 pb-1 text-[13px]/[18px] font-bold text-muted-foreground"
@@ -407,7 +407,7 @@ function AccountPanel({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="relative flex flex-col gap-0.5">
-      <HoverHighlight items="[data-row]" className="rounded-[18px]" />
+      <HoverHighlight items="[data-row]" className="rounded-[var(--radius-row,18px)]" />
       <h3 className={labelClasses}>Workspaces</h3>
       {workspaces.map(({ name, role }) => (
         <button

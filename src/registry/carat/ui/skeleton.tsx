@@ -21,7 +21,7 @@ function Skeleton({
         "animate-pulse motion-reduce:animate-none",
         variant === "text"
           ? "flex h-lh max-w-full items-center before:h-[0.75em] before:w-full before:rounded-full before:bg-[var(--skeleton,var(--accent))]"
-          : "block shrink-0 rounded-[24px] bg-[var(--skeleton,var(--accent))]",
+          : "block shrink-0 rounded-[var(--radius-card,24px)] bg-[var(--skeleton,var(--accent))]",
         className
       )}
       {...props}

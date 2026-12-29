@@ -9,7 +9,7 @@ function Stat({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="stat"
       data-surface="card"
       className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-[24px] bg-card px-5 py-4 text-[13px]/[18px] font-medium text-card-foreground",
+        "flex min-w-0 flex-col gap-1 rounded-[var(--radius-card,24px)] bg-card px-5 py-4 text-[13px]/[18px] font-medium text-card-foreground",
         className
       )}
       {...props}

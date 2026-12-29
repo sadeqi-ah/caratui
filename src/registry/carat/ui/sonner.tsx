@@ -16,8 +16,8 @@ const top =
 // to be important. The colors come from where the toaster is, not from a theme
 // prop.
 const toastClasses = [
-  "pointer-events-auto inset-x-0 mx-auto flex min-h-13 w-fit! max-w-[min(23rem,calc(100%-2rem))] items-center gap-3 rounded-[24px] px-4 py-2.5 has-data-button:pe-2.5 data-[x-position=left]:ml-0 data-[x-position=right]:mr-0",
-  "bg-popover text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))]!",
+  "pointer-events-auto inset-x-0 mx-auto flex min-h-13 w-fit! max-w-[min(23rem,calc(100%-2rem))] items-center gap-3 rounded-[var(--radius-card,24px)] px-4 py-2.5 has-data-button:pe-2.5 data-[x-position=left]:ml-0 data-[x-position=right]:mr-0",
+  "bg-popover text-popover-foreground [backdrop-filter:var(--glass,none)] shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12)),inset_0_1px_0_var(--glass-edge,transparent),inset_0_0_0_1px_var(--glass-rim,transparent)]!",
   "duration-300! ease-[cubic-bezier(0.25,1,0.5,1)]! data-[removed=true]:duration-200!",
   // Behind the front toast only an edge shows, as wide as the front one. What is
   // in it hides at once, before it wraps to that width, and fades back in.

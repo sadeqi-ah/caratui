@@ -144,7 +144,7 @@ function MessageList({
           listRef.current?.focus({ preventScroll: true })
         }}
         className={cn(
-          "absolute inset-x-0 bottom-3 mx-auto h-9 w-fit min-w-9 bg-popover text-popover-foreground shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12))] transition-[opacity,scale,visibility] duration-200 hover:bg-[var(--surface-accent,var(--accent))]",
+          "absolute inset-x-0 bottom-3 mx-auto h-9 w-fit min-w-9 bg-popover text-popover-foreground [backdrop-filter:var(--glass,none)] shadow-[0_0_20px_var(--popover-shadow,rgb(0_0_0/0.12)),inset_0_1px_0_var(--glass-edge,transparent),inset_0_0_0_1px_var(--glass-rim,transparent)] transition-[opacity,scale,visibility] duration-200 hover:bg-[var(--surface-accent,var(--accent))]",
           count > 0 && "gap-1.5 ps-2.5 pe-2",
           !isAway && "invisible scale-75 opacity-0"
         )}
@@ -209,7 +209,7 @@ function MessageBubble({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-bubble"
       dir="auto"
       className={cn(
-        "max-w-full min-w-0 rounded-[22px] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] px-4 py-2.5 text-[15px]/5 font-medium wrap-anywhere whitespace-pre-wrap text-foreground in-data-[from=user]:rounded-ee-lg",
+        "max-w-full min-w-0 rounded-[calc(var(--radius-card,24px)-2px)] bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] px-4 py-2.5 text-[15px]/5 font-medium wrap-anywhere whitespace-pre-wrap text-foreground in-data-[from=user]:rounded-ee-lg",
         className
       )}
       {...props}
@@ -335,7 +335,7 @@ function MessageError({
       data-slot="message-error"
       role="alert"
       className={cn(
-        "flex w-full min-w-0 items-center gap-3 rounded-[20px] bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] px-4 py-3 text-[15px]/5 font-medium text-[color:var(--danger,var(--destructive))]",
+        "flex w-full min-w-0 items-center gap-3 rounded-[calc(var(--radius-card,24px)-4px)] bg-[var(--danger-soft,color-mix(in_srgb,var(--destructive)_12%,transparent))] px-4 py-3 text-[15px]/5 font-medium text-[color:var(--danger,var(--destructive))]",
         className
       )}
       {...props}

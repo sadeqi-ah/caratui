@@ -52,7 +52,7 @@ function ToolCall({
 }) {
   const hasFailed = status === "failed"
   const rowClasses =
-    "flex min-w-0 flex-1 items-center gap-3 rounded-[20px] px-3 py-2.5 text-start"
+    "flex min-w-0 flex-1 items-center gap-3 rounded-[calc(var(--radius-card,24px)-4px)] px-3 py-2.5 text-start"
   const row = (
     <>
       <span
@@ -118,7 +118,7 @@ function ToolCall({
       data-slot="tool-call"
       data-status={status}
       className={cn(
-        "items-stretch rounded-[20px] text-foreground",
+        "items-stretch rounded-[calc(var(--radius-card,24px)-4px)] text-foreground",
         inputFill,
         onFieldColors,
         className

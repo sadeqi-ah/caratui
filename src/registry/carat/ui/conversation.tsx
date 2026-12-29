@@ -144,7 +144,7 @@ function PinnedMessage({
       data-slot="pinned-message"
       className={cn(
         inputFill,
-        "flex w-full min-w-0 items-center gap-1 rounded-[18px] pe-2",
+        "flex w-full min-w-0 items-center gap-1 rounded-[var(--radius-row,18px)] pe-2",
         className
       )}
       {...props}
@@ -153,7 +153,7 @@ function PinnedMessage({
         type="button"
         disabled={!onOpen}
         onClick={onOpen}
-        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[18px] py-2 ps-3 text-start -outline-offset-2 outline-ring focus-visible:outline-2 enabled:cursor-pointer"
+        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[var(--radius-row,18px)] py-2 ps-3 text-start -outline-offset-2 outline-ring focus-visible:outline-2 enabled:cursor-pointer"
       >
         <IconPlaceholder
           hugeicons="PinIcon"

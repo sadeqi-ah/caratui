@@ -9,9 +9,9 @@ import { RowHighlight } from "@/registry/carat/ui/row-highlight"
 import { Skeleton } from "@/registry/carat/ui/skeleton"
 
 const panelClasses =
-  "relative flex min-w-0 flex-col rounded-[24px] bg-card p-1.5 text-card-foreground"
+  "relative flex min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card p-1.5 text-card-foreground"
 const rowClasses =
-  "relative flex min-h-15.5 w-full min-w-0 items-center gap-3 rounded-[18px] px-2.5 py-2 text-start"
+  "relative flex min-h-15.5 w-full min-w-0 items-center gap-3 rounded-[var(--radius-row,18px)] px-2.5 py-2 text-start"
 
 /** The tokens someone has. To pick one of them, use a TokenList. */
 function AssetList({

@@ -27,7 +27,7 @@ function Suggestion({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="suggestion"
       className={cn(
-        "relative min-h-9 max-w-full cursor-pointer rounded-[18px] bg-[var(--primary-soft,color-mix(in_oklab,var(--primary)_12%,transparent))] px-4 py-2 text-start text-[15px]/5 font-bold text-[color:var(--primary-soft-foreground,var(--primary))] outline-offset-2 outline-ring select-none",
+        "relative min-h-9 max-w-full cursor-pointer rounded-[var(--radius-row,18px)] bg-[var(--primary-soft,color-mix(in_oklab,var(--primary)_12%,transparent))] px-4 py-2 text-start text-[15px]/5 font-bold text-[color:var(--primary-soft-foreground,var(--primary))] outline-offset-2 outline-ring select-none",
         "transition-[background-color,scale] duration-150 hover:bg-[var(--primary-soft-hover,color-mix(in_oklab,var(--primary)_20%,transparent))] focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 motion-safe:active:scale-97 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1",
         className
       )}
@@ -52,7 +52,7 @@ function SuggestionCard({
       type="button"
       data-slot="suggestion-card"
       className={cn(
-        "flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[20px] px-3 py-2.5 text-start text-foreground outline-offset-2 outline-ring select-none",
+        "flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[calc(var(--radius-card,24px)-4px)] px-3 py-2.5 text-start text-foreground outline-offset-2 outline-ring select-none",
         "transition-[scale] duration-150 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 motion-safe:active:scale-98",
         inputFill,
         onFieldColors,

@@ -108,7 +108,7 @@ function PromptInput({
           event.currentTarget.querySelector("textarea")?.focus()
         }}
         className={cn(
-          "flex w-full min-w-0 cursor-text flex-col gap-2.5 rounded-[26px] p-2 inset-ring-ring transition-shadow duration-150 ease-linear has-[textarea:focus]:inset-ring-2",
+          "flex w-full min-w-0 cursor-text flex-col gap-2.5 rounded-[calc(var(--radius-card,24px)+2px)] p-2 inset-ring-ring transition-shadow duration-150 ease-linear has-[textarea:focus]:inset-ring-2",
           inputFill,
           onFieldColors,
           className
@@ -195,7 +195,7 @@ function PromptInputFile({
   return (
     <Attachment
       className={cn(
-        "gap-2 rounded-[18px] p-1.5 *:first:size-7 *:first:rounded-[10px] *:first:[&_svg]:size-4",
+        "gap-2 rounded-[var(--radius-row,18px)] p-1.5 *:first:size-7 *:first:rounded-[10px] *:first:[&_svg]:size-4",
         className
       )}
       {...props}

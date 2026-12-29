@@ -138,7 +138,7 @@ function Sidebar({
               aria-describedby={undefined}
               className={cn(
                 panelClasses,
-                "relative h-full w-69 max-w-[calc(100%-3rem)] rounded-e-[24px] outline-hidden",
+                "relative h-full w-69 max-w-[calc(100%-3rem)] rounded-e-[var(--radius-card,24px)] outline-hidden",
                 "pt-[var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px))] pb-[var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))]",
                 "motion-safe:data-[state=closed]:animate-[window-out_var(--window-time)_var(--window-ease)_forwards] motion-safe:data-[state=open]:animate-[window-in_var(--window-time)_var(--window-ease)]",
                 "motion-reduce:data-[state=closed]:animate-[window-fade-out_var(--window-time)_ease-out_forwards] motion-reduce:data-[state=open]:animate-[window-fade-in_var(--window-time)_ease-out]"
@@ -246,11 +246,11 @@ function SidebarContent({
         <BlobIndicator
           active="[aria-current=page]"
           items="[data-slot=sidebar-item]"
-          className="rounded-[18px]"
+          className="rounded-[var(--radius-row,18px)]"
         />
         <HoverHighlight
           items="[data-slot=sidebar-item]:not([aria-current=page])"
-          className="rounded-[18px]"
+          className="rounded-[var(--radius-row,18px)]"
         />
         {children}
       </div>
@@ -333,7 +333,7 @@ function SidebarItem({
               if (isInDrawer) setDrawerOpen(false)
             }}
             className={cn(
-              "relative flex h-11 cursor-pointer items-center gap-3 rounded-[18px] px-3 text-[15px]/5 font-bold whitespace-nowrap text-muted-foreground inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2",
+              "relative flex h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-3 text-[15px]/5 font-bold whitespace-nowrap text-muted-foreground inset-ring-ring outline-hidden transition-colors duration-150 select-none focus-visible:inset-ring-2",
               "not-aria-[current=page]:hover:text-foreground",
               "aria-[current=page]:text-[color:var(--primary-tint-foreground,var(--primary))]",
               "group-not-data-indicator/sidebar-list:aria-[current=page]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",

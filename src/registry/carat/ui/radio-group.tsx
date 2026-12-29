@@ -66,7 +66,7 @@ function RadioGroupCard({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-card"
       className={cn(
-        "group/radio-card flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[24px] p-4 text-start text-foreground transition-colors duration-150 ease-out",
+        "group/radio-card flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[var(--radius-card,24px)] p-4 text-start text-foreground transition-colors duration-150 ease-out",
         inputFill,
         "data-[state=checked]:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",

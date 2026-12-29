@@ -173,7 +173,7 @@ function DatePicker({
       data-state={open ? "open" : "closed"}
       disabled={disabled}
       className={cn(
-        "relative flex h-12 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-full ps-4 pe-3.5 text-base/5 font-semibold text-foreground select-none",
+        "relative flex h-12 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[var(--radius-field,9999px)] ps-4 pe-3.5 text-base/5 font-semibold text-foreground select-none",
         "inset-ring-ring outline-hidden transition-[box-shadow,background-color] duration-150 ease-linear focus-visible:inset-ring-2 data-[state=open]:inset-ring-2",
         "aria-invalid:inset-ring-[color:var(--danger,var(--destructive))] aria-invalid:not-focus-visible:not-data-[state=open]:inset-ring",
         "disabled:cursor-not-allowed disabled:opacity-40",

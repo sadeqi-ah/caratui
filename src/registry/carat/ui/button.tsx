@@ -9,7 +9,7 @@ import { Spinner } from "@/registry/carat/ui/spinner"
 // do, so the button also works without the Carat theme.
 const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center rounded-full font-bold whitespace-nowrap select-none",
+    "relative inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control,9999px)] font-bold whitespace-nowrap select-none",
     "transition-[background-color,color,opacity,scale] duration-150 ease-linear active:duration-100",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "disabled:pointer-events-none aria-disabled:pointer-events-none",
@@ -20,12 +20,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-[var(--primary-hover,color-mix(in_oklab,var(--primary)_88%,black))]",
+          "shadow-[inset_0_1px_0_var(--glass-edge,transparent)] bg-primary text-primary-foreground hover:bg-[var(--primary-hover,color-mix(in_oklab,var(--primary)_88%,black))]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[var(--secondary-hover,color-mix(in_oklab,var(--secondary)_94%,var(--foreground)))]",
+          "shadow-[inset_0_1px_0_var(--glass-edge,transparent)] bg-secondary text-secondary-foreground hover:bg-[var(--secondary-hover,color-mix(in_oklab,var(--secondary)_94%,var(--foreground)))]",
         soft: "bg-[var(--primary-soft,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[color:var(--primary-soft-foreground,var(--primary))] hover:bg-[var(--primary-soft-hover,color-mix(in_oklab,var(--primary)_20%,transparent))]",
         destructive:
-          "bg-destructive text-[color:var(--destructive-foreground,white)] hover:bg-[var(--destructive-hover,color-mix(in_oklab,var(--destructive)_88%,black))]",
+          "shadow-[inset_0_1px_0_var(--glass-edge,transparent)] bg-destructive text-[color:var(--destructive-foreground,white)] hover:bg-[var(--destructive-hover,color-mix(in_oklab,var(--destructive)_88%,black))]",
         // An inset ring instead of a border, so the size matches other variants.
         outline:
           "bg-card text-card-foreground inset-ring inset-ring-border hover:bg-accent hover:text-accent-foreground",

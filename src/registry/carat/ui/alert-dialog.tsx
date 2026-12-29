@@ -75,7 +75,7 @@ function AlertDialogContent({
           data-slot="alert-dialog-content"
           className={cn(
             windowClasses,
-            "max-w-80 gap-6 rounded-[24px] px-4 pt-6 pb-4 shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
+            "max-w-80 gap-6 rounded-[var(--radius-card,24px)] px-4 pt-6 pb-4 shadow-[0_8px_32px_rgb(0_0_0/0.08)]",
             className
           )}
           {...returnFocus}

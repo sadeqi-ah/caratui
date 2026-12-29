@@ -16,7 +16,7 @@ function Accordion({
       data-slot="accordion"
       data-surface="card"
       className={cn(
-        "flex w-full min-w-0 flex-col rounded-[24px] bg-card p-1.5 text-card-foreground",
+        "flex w-full min-w-0 flex-col rounded-[var(--radius-card,24px)] bg-card p-1.5 text-card-foreground",
         "in-data-[slot=card]:bg-transparent in-data-[slot=card]:px-1.5 in-data-[slot=card]:py-0",
         className
       )}
@@ -48,7 +48,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[18px] px-2.5 py-3 text-start text-base/5 font-semibold",
+          "group/accordion-trigger flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[var(--radius-row,18px)] px-2.5 py-3 text-start text-base/5 font-semibold",
           "transition-colors duration-200 hover:bg-accent/50 active:bg-accent active:duration-0",
           "inset-ring-ring outline-hidden focus-visible:inset-ring-2 disabled:pointer-events-none",
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",

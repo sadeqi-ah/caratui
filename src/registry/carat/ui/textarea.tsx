@@ -33,7 +33,7 @@ function Textarea({
         fit(event.currentTarget)
       }}
       className={cn(
-        "block field-sizing-content max-h-47 min-h-22 w-full min-w-0 resize-none rounded-[24px] px-4 py-3.5 text-base/5 font-semibold text-foreground caret-primary",
+        "block field-sizing-content max-h-47 min-h-22 w-full min-w-0 resize-none rounded-[var(--radius-card,24px)] px-4 py-3.5 text-base/5 font-semibold text-foreground caret-primary",
         "inset-ring-ring outline-hidden transition-shadow duration-150 ease-linear focus:inset-ring-2",
         "aria-invalid:inset-ring-[color:var(--danger,var(--destructive))] not-focus:aria-invalid:inset-ring",
         "placeholder:text-muted-foreground placeholder:opacity-100 disabled:cursor-not-allowed disabled:opacity-40",
