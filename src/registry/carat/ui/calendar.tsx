@@ -117,7 +117,14 @@ function Calendar({
   const [chosenMonth, setChosenMonth] = React.useState<Date | null>(
     defaultMonth ?? picked?.to ?? picked?.from ?? null
   )
-  const known = chosenMonth ?? (todayKey ? fromDayKey(todayKey) : null)
+  // Today, or the nearest day that is not outside of min and max.
+  const startKey =
+    todayKey &&
+    Math.max(
+      Math.min(todayKey, max ? dayKey(max) : Infinity),
+      min ? dayKey(min) : -Infinity
+    )
+  const known = chosenMonth ?? (startKey ? fromDayKey(startKey) : null)
   const month = startOfMonth(known ?? new Date(2000, 0))
 
   const [showsMonths, setShowsMonths] = React.useState(false)
@@ -132,9 +139,7 @@ function Calendar({
   React.useEffect(() => {
     if (!movesFocusRef.current) return
     movesFocusRef.current = false
-    gridRef.current
-      ?.querySelector<HTMLElement>("button[tabindex='0']")
-      ?.focus()
+    gridRef.current?.querySelector<HTMLElement>("button[tabindex='0']")?.focus()
   }, [cursor])
 
   const minKey = min ? dayKey(min) : -Infinity
@@ -228,7 +233,7 @@ function Calendar({
   const wanted = [
     cursor && dayKey(cursor),
     picked && dayKey(picked.from),
-    todayKey,
+    startKey,
   ]
   const tabDay =
     wanted
@@ -389,11 +394,12 @@ function Calendar({
 
                   const isFirst = ends?.[0] === key
                   const isLast = ends?.[1] === key
-                  const isWithin = ends !== null && key > ends[0] && key < ends[1]
+                  const isWithin =
+                    ends !== null && key > ends[0] && key < ends[1]
                   const isPicked =
                     (picked && dayKey(picked.from) === key) ||
                     (picked?.to && dayKey(picked.to) === key)
-                  const isBand = isWithin || (isFirst !== isLast)
+                  const isBand = isWithin || isFirst !== isLast
 
                   return (
                     <td

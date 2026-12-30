@@ -19,7 +19,15 @@ export type Content = {
 }
 
 /** Parts that only work inside other items, so they have no page. */
-export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "date-parts", "shimmer-text", "reveal"]
+export const helpers = [
+  "row-highlight",
+  "hover-highlight",
+  "blob-indicator",
+  "chart-parts",
+  "date-parts",
+  "shimmer-text",
+  "reveal",
+]
 
 export const content: Record<string, Content> = {
   button: {
@@ -235,7 +243,7 @@ export const content: Record<string, Content> = {
   "scroll-area": {
     height: 340,
     notes: [
-      "The bar shows while the pointer is over it. Set `type=\"always\"` to keep it there.",
+      'The bar shows while the pointer is over it. Set `type="always"` to keep it there.',
       'For a row that goes sideways, set `orientation="horizontal"`.',
     ],
   },
@@ -272,6 +280,23 @@ export const content: Record<string, Content> = {
     height: 520,
     notes: [
       "A form gets `2026-12-24`, or `2026-12-18/2026-12-24` for a range.",
+    ],
+  },
+  "date-time-picker": {
+    height: 640,
+    examples: [
+      {
+        file: "date-time-picker-min",
+        title: "Only what is still to come",
+        text: "Pick today and type an hour that is over. The boxes turn red, and the field keeps what it had.",
+      },
+      { file: "date-time-picker-persian", title: "Right to left" },
+    ],
+    notes: [
+      "Type the time without a colon: after the hour the minute is next. The up and down arrow keys change it, and Enter is the same as Done.",
+      "A form gets `2026-12-14T18:30:00+03:30`. It has the time zone of the person, so your server can not read it as another moment.",
+      "You always get a whole time that is allowed. What is not finished when the window closes is forgotten.",
+      "`min` and `max` count to the minute. The time goes on while a page is open, so your server should look again.",
     ],
   },
   table: {

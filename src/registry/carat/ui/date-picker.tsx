@@ -105,9 +105,9 @@ function DatePicker({
 
   const change = (next: Date | DateRange | null) => {
     setOwnValue(next)
-    ;(onValueChange as ((value: Date | DateRange | null) => void) | undefined)?.(
-      next
-    )
+    ;(
+      onValueChange as ((value: Date | DateRange | null) => void) | undefined
+    )?.(next)
   }
 
   const format = new Intl.DateTimeFormat(locale, {

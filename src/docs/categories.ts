@@ -31,6 +31,7 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
       "rating",
       "calendar",
       "date-picker",
+      "date-time-picker",
       "color-picker",
       "file-upload",
     ],

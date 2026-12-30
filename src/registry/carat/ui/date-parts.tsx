@@ -107,6 +107,7 @@ function DateField({
   title,
   locale,
   container,
+  controls,
   footer,
   children,
   ...props
@@ -121,11 +122,14 @@ function DateField({
   title: string
   locale: string
   container?: React.ComponentProps<typeof PopoverContent>["container"]
+  /** What stays in view when the calendar has to scroll in a small window. */
+  controls?: React.ReactNode
   /** The buttons at the end. */
   footer?: React.ReactNode
   children: React.ReactNode
 }) {
   const isWide = useIsWide()
+  const textId = React.useId()
   // The window renders outside the page's own dir, so it takes the field's.
   const fieldRef = React.useRef<HTMLButtonElement>(null)
   const [dir, setDir] = React.useState<Direction>()
@@ -149,8 +153,13 @@ function DateField({
         className
       )}
       {...props}
+      // A label takes the place of the text, so the text comes after it.
+      aria-describedby={[textId, props["aria-describedby"]]
+        .filter(Boolean)
+        .join(" ")}
     >
       <span
+        id={textId}
         className={cn(
           "min-w-0 flex-1 truncate text-start",
           !text && "text-muted-foreground"
@@ -184,12 +193,19 @@ function DateField({
         {...windowProps}
         align="start"
         aria-label={title}
-        className="w-85.5 gap-2 p-3"
+        className="w-85.5 gap-0 overflow-hidden p-0"
       >
-        {children}
-        {footer && (
-          <div className="flex items-center justify-between gap-2 pt-1">
-            {footer}
+        <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-3">
+          {children}
+        </div>
+        {(controls || footer) && (
+          <div className="flex shrink-0 flex-col gap-3 px-3 pb-3">
+            {controls}
+            {footer && (
+              <div className="flex items-center justify-between gap-2">
+                {footer}
+              </div>
+            )}
           </div>
         )}
       </PopoverContent>
@@ -207,6 +223,7 @@ function DateField({
         </DialogHeader>
         <DialogBody className="px-3 [&>[data-slot=date-presets]]:px-1 [&>[data-slot=date-presets]]:pt-1">
           {children}
+          {controls}
         </DialogBody>
         {footer && <DialogFooter>{footer}</DialogFooter>}
       </DialogContent>

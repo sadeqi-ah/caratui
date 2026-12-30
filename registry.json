@@ -1293,6 +1293,18 @@
       ]
     },
     {
+      "name": "date-time-picker",
+      "type": "registry:ui",
+      "title": "Date and time picker",
+      "description": "A field for a day and a time, down to the minute.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/date-parts", "@carat/input", "@carat/popover"],
+      "files": [
+        { "path": "src/registry/carat/ui/date-time-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" },
+        { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
