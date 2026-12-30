@@ -30,12 +30,12 @@ export function DashboardShowcase() {
               <PaymentsTable container={container} />
             </Example>
             <Example title="Loading, and nothing yet" className="max-w-96">
-              <PaymentsTable loading container={container} />
+              <PaymentsTable loading data={none} container={container} />
               <PaymentsTable data={none} container={container} />
             </Example>
           </div>
           <Example title="Loading">
-            <PaymentsTable loading container={container} />
+            <PaymentsTable loading data={none} container={container} />
           </Example>
           <Example title="From right to left">
             <div dir="rtl" lang="fa">

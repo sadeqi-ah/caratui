@@ -5,9 +5,22 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 import { downloadCsv } from "@/registry/carat/lib/csv"
-import { Button, buttonVariants } from "@/registry/carat/ui/button"
+import { Button } from "@/registry/carat/ui/button"
 import { Card } from "@/registry/carat/ui/card"
 import { Checkbox } from "@/registry/carat/ui/checkbox"
+import {
+  CheckRow,
+  ChevronGlyph,
+  CloseGlyph,
+  FilterPill,
+  FilterSection,
+  isFilterOn,
+  keepsRow,
+  pillClasses,
+  SheetSection,
+  tint,
+  type DataTableFilter,
+} from "@/registry/carat/ui/data-table-filters"
 import {
   Dialog,
   DialogBody,
@@ -20,7 +33,6 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -38,7 +50,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/carat/ui/input-group"
-import { Pagination } from "@/registry/carat/ui/pagination"
+import { Pager, Pagination } from "@/registry/carat/ui/pagination"
 import { popoverColors } from "@/registry/carat/ui/popover"
 import { Skeleton } from "@/registry/carat/ui/skeleton"
 import {
@@ -59,7 +71,10 @@ type DataTableColumn<Row> = {
   cell: (row: Row) => React.ReactNode
   /** What to sort by and to export. Without it, the column does neither. */
   value?: (row: Row) => Value
-  /** False keeps the order of the column out of the head. */
+  /**
+   * False keeps the order of the column out of the head. True lets people sort
+   * by a column without a value, when your server does the work.
+   */
   sortable?: boolean
   /** Lines up with the end, and sorts from high to low first. */
   numeric?: boolean
@@ -70,19 +85,9 @@ type DataTableColumn<Row> = {
   skeleton?: React.ReactNode
 }
 
-type DataTableFilter<Row> = {
-  id: string
-  label: string
-  options: { value: string; label: string }[]
-  /** Does this row belong to the option? Not used with rowCount. */
-  test?: (row: Row, option: string) => boolean
-  /** One option at a time, such as for dates. */
-  single?: boolean
-}
-
 type DataTableQuery = {
   search: string
-  /** The picked options of each filter that is on. */
+  /** The picked options of each filter that is on. Days are 2026-12-24. */
   filters: Record<string, string[]>
   sort: { column: string; direction: "asc" | "desc" } | null
   /** From 1. */
@@ -112,12 +117,14 @@ const defaultLabels = {
   rows: "Rows",
   range: (from: string, to: string, total: string) => `${from}–${to} of ${total}`,
   results: (total: string) => `Show ${total}`,
+  showResults: "Show results",
   selected: (count: string) => `${count} selected`,
   clearSelection: "Clear selection",
   selectPage: "Select all on this page",
   selectRow: (row: string) => `Select ${row}`,
   actions: "Actions",
   rowActions: (row: string) => `Actions for ${row}`,
+  openRow: (row: string) => `Open ${row}`,
   loading: "Loading",
   emptyTitle: "Nothing here yet",
   emptyDescription: "",
@@ -128,12 +135,13 @@ const defaultLabels = {
   nextPage: "Next page",
   page: (page: string) => `Page ${page}`,
   pageStatus: (page: string, count: string) => `Page ${page} of ${count}`,
+  pickDates: "Pick dates",
+  done: "Done",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
 }
 
 type DataTableLabels = typeof defaultLabels
-
-const tint =
-  "bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))]"
 
 function compare(a: Value, b: Value, collator: Intl.Collator) {
   if (typeof a === "string" && typeof b === "string")
@@ -146,8 +154,8 @@ const isMissing = (value: Value) => value === null || value === undefined
 /**
  * Rows to search, filter, sort, pick and export. In a narrow place, such as on
  * a phone, it shows them as a list instead. It does all of this itself for rows
- * that are already here. With rowCount your server does it: load the rows that
- * onQueryChange asks for.
+ * that are already here. With rowCount or cursor your server does it: load the
+ * rows that onQueryChange asks for.
  */
 function DataTable<Row>({
   className,
@@ -158,16 +166,28 @@ function DataTable<Row>({
   getRowLabel,
   renderItem,
   getSearchText,
+  searchable = Boolean(getSearchText),
+  searchDelay = 0,
   filters = [],
   rowActions,
   bulkActions,
+  selectedIds,
+  onSelectedIdsChange,
+  hiddenColumns,
+  onHiddenColumnsChange,
+  onRowOpen,
+  getRowHref,
   exportName,
   onExport,
   defaultSort = null,
+  query: queryProp,
+  defaultQuery,
   pageSizes = [10, 25, 50, 100],
   rowCount,
+  cursor,
   onQueryChange,
   loading = false,
+  empty,
   locale = "en-US",
   labels: ownLabels,
   container,
@@ -184,22 +204,46 @@ function DataTable<Row>({
   renderItem: (row: Row) => DataTableItem
   /** Shows the search field, which looks in this text. */
   getSearchText?: (row: Row) => string
+  /** Shows the search field without getSearchText, such as when your server searches. */
+  searchable?: boolean
+  /** How long typing has to stop before it is reported, in milliseconds. */
+  searchDelay?: number
   filters?: DataTableFilter<Row>[]
   /** Items of a dropdown menu. */
   rowActions?: (row: Row) => React.ReactNode
   /** Small buttons for the picked rows. Lets people pick rows. */
   bulkActions?: (rows: Row[], clear: () => void) => React.ReactNode
+  /** The picked rows, if you keep them. They stay picked on other pages. */
+  selectedIds?: string[]
+  /** Lets people pick rows, also without bulkActions. */
+  onSelectedIdsChange?: (ids: string[]) => void
+  /** The ids of hidden columns, if you keep them, such as for the next visit. */
+  hiddenColumns?: string[]
+  onHiddenColumnsChange?: (ids: string[]) => void
+  /** Called when people press a row. Its buttons and links do not open it. */
+  onRowOpen?: (row: Row) => void
+  /** Makes a row a real link, which also opens in a new tab. */
+  getRowHref?: (row: Row) => string
   /** The name of the file. Lets people export the rows. */
   exportName?: string
   /** Exports in your own way, such as on the server. Gets the picked rows, or null for all. */
   onExport?: (rows: Row[] | null, query: DataTableQuery) => void
   defaultSort?: DataTableQuery["sort"]
+  /** What people look for, if you keep it, such as in the address of the page. */
+  query?: DataTableQuery
+  /** What the table starts with. */
+  defaultQuery?: Partial<DataTableQuery>
   /** The first one is the default. */
   pageSizes?: number[]
   /** How many rows the server has for this query. */
   rowCount?: number
+  /** For servers that do not know how many rows there are. Use it or rowCount. */
+  cursor?: { hasPrevious: boolean; hasNext: boolean }
   onQueryChange?: (query: DataTableQuery) => void
+  /** Rows that are there stay, but fainter. Without rows it shows a skeleton. */
   loading?: boolean
+  /** Shown when there are no rows and nothing is filtered, such as with a button to add one. */
+  empty?: React.ReactNode
   /** The language of the numbers and of the order. */
   locale?: string
   labels?: Partial<DataTableLabels>
@@ -208,21 +252,39 @@ function DataTable<Row>({
 }) {
   const labels = { ...defaultLabels, ...ownLabels }
   const numbers = new Intl.NumberFormat(locale)
-  const isRemote = rowCount !== undefined
-  const canSelect = Boolean(bulkActions)
+  const isRemote = rowCount !== undefined || cursor !== undefined
+  const canSelect = Boolean(bulkActions || selectedIds || onSelectedIdsChange)
   const canExport = Boolean(exportName || onExport)
+  const canOpen = Boolean(onRowOpen || getRowHref)
 
-  const [query, setQuery] = React.useState<DataTableQuery>({
+  const [ownQuery, setOwnQuery] = React.useState<DataTableQuery>(() => ({
     search: "",
     filters: {},
     sort: defaultSort,
     page: 1,
     pageSize: pageSizes[0],
-  })
-  const [hidden, setHidden] = React.useState(
-    () => new Set(columns.filter((c) => c.hidden).map((c) => c.id))
+    ...defaultQuery,
+  }))
+  const query = queryProp ?? ownQuery
+  const [ownHidden, setOwnHidden] = React.useState(() =>
+    columns.filter((c) => c.hidden).map((c) => c.id)
   )
-  const [selection, setSelection] = React.useState(() => new Map<string, Row>())
+  const hidden = new Set(hiddenColumns ?? ownHidden)
+  const [ownIds, setOwnIds] = React.useState<string[]>([])
+  const picked = new Set(selectedIds ?? ownIds)
+
+  // Picked rows of other pages, which a server does not send again.
+  const [kept, setKept] = React.useState(() => ({
+    data,
+    rows: new Map<string, Row>(),
+  }))
+  if (isRemote && kept.data !== data) {
+    const known = new Map(
+      [...kept.rows.values(), ...kept.data].map((row) => [getRowId(row), row])
+    )
+    for (const id of known.keys()) if (!picked.has(id)) known.delete(id)
+    setKept({ data, rows: known })
+  }
 
   const found = React.useMemo(() => {
     if (isRemote) return data
@@ -230,15 +292,16 @@ function DataTable<Row>({
     const rows = data.filter(
       (row) =>
         (!words ||
-          !getSearchText ||
-          getSearchText(row).toLocaleLowerCase(locale).includes(words)) &&
-        filters.every((filter) => {
-          const picked = query.filters[filter.id]
-          return (
-            !picked?.length ||
-            picked.some((option) => filter.test?.(row, option) ?? true)
+          !searchable ||
+          (
+            getSearchText?.(row) ??
+            columns.map((c) => c.value?.(row) ?? "").join(" ")
           )
-        })
+            .toLocaleLowerCase(locale)
+            .includes(words)) &&
+        filters.every((filter) =>
+          keepsRow(filter, query.filters[filter.id], row)
+        )
     )
     const getValue = columns.find((c) => c.id === query.sort?.column)?.value
     if (!getValue) return rows
@@ -251,38 +314,115 @@ function DataTable<Row>({
         return Number(isMissing(x)) - Number(isMissing(y))
       return sign * compare(x, y, collator)
     })
-  }, [isRemote, data, query, columns, filters, getSearchText, locale])
+  }, [
+    isRemote,
+    data,
+    query,
+    columns,
+    filters,
+    getSearchText,
+    searchable,
+    locale,
+  ])
 
   const total = rowCount ?? found.length
   const pageCount = Math.max(1, Math.ceil(total / query.pageSize))
-  const page = Math.min(query.page, pageCount)
+  const page = cursor ? query.page : Math.min(query.page, pageCount)
   const start = (page - 1) * query.pageSize
   const rows = isRemote ? data : found.slice(start, start + query.pageSize)
 
   const shown = columns.filter((c, index) => index === 0 || !hidden.has(c.id))
-  const sortable = columns.filter((c) => c.value && c.sortable !== false)
-  const activeFilters = filters.filter((f) => query.filters[f.id]?.length)
+  const sortable = columns.filter((c) => c.sortable ?? Boolean(c.value))
+  const activeFilters = filters.filter((f) =>
+    isFilterOn(f, query.filters[f.id])
+  )
   const isFiltered = activeFilters.length > 0 || query.search.trim() !== ""
 
   // Rows that were removed from the data are not picked any more.
-  const selectedRows = isRemote
-    ? [...selection.values()]
-    : data.filter((row) => selection.has(getRowId(row)))
-  const isSelecting = selectedRows.length > 0
-  const pickedOnPage = rows.filter((row) => selection.has(getRowId(row))).length
+  const onPage = new Map(data.map((row) => [getRowId(row), row]))
+  const selectedRows = [...picked].flatMap(
+    (id) => onPage.get(id) ?? (isRemote ? kept.rows.get(id) : undefined) ?? []
+  )
+  // Your ids may have rows that were never here.
+  const selectedCount = isRemote ? picked.size : selectedRows.length
+  const isSelecting = canSelect && selectedCount > 0
+  const pickedOnPage = rows.filter((row) => picked.has(getRowId(row))).length
 
   const nameRow = (row: Row) =>
     getRowLabel?.(row) ?? String(columns[0].value?.(row) ?? getRowId(row))
 
-  const clearSelection = () => setSelection(new Map())
+  const setPicked = (ids: string[]) => {
+    setOwnIds(ids)
+    onSelectedIdsChange?.(ids)
+  }
+  const clearSelection = () => setPicked([])
+
+  // What people type, until the query has it. With a delay, or when your app
+  // keeps the query, that takes a moment.
+  const [typed, setTyped] = React.useState<{
+    text: string
+    /** The search of the query when this was typed. */
+    from: string
+    /** What was reported since then. */
+    sent: string[]
+  } | null>(null)
+  if (typed && typed.from !== query.search) {
+    const isOwn =
+      typed.sent.includes(query.search) && typed.text !== query.search
+    setTyped(isOwn ? { ...typed, from: query.search } : null)
+  }
+  const timer = React.useRef(0)
+  React.useEffect(() => () => clearTimeout(timer.current), [])
 
   const update = (change: Partial<DataTableQuery>) => {
-    const next = { ...query, page: 1, ...change }
-    setQuery(next)
-    // Nobody should change rows that they can no longer find.
-    if (change.search !== undefined || change.filters) clearSelection()
+    clearTimeout(timer.current)
+    const text = change.search ?? typed?.text ?? query.search
+    const next = { ...query, page: 1, ...change, search: text }
+    // Words that still waited are a new search, which starts on page 1.
+    if (text !== query.search) {
+      next.page = 1
+      setTyped({
+        text,
+        from: query.search,
+        sent: [...(typed?.sent ?? []), text],
+      })
+    } else setTyped(null)
+    setOwnQuery(next)
     onQueryChange?.(next)
   }
+  // After the delay it has to know what the query is then.
+  const updateLater = React.useEffectEvent((text: string) =>
+    update({ search: text })
+  )
+  const [waiting, setWaiting] = React.useState<{ text: string } | null>(null)
+  React.useEffect(() => {
+    if (!waiting) return
+    timer.current = window.setTimeout(
+      () => updateLater(waiting.text),
+      searchDelay
+    )
+    return () => clearTimeout(timer.current)
+  }, [waiting, searchDelay])
+
+  const type = (text: string) => {
+    if (searchDelay <= 0) return update({ search: text })
+    setTyped({ text, from: query.search, sent: typed?.sent ?? [] })
+    setWaiting({ text })
+  }
+
+  // Nobody should change rows that they can no longer find, also when the
+  // search was changed from outside, such as with the back button.
+  const own = filters.map((f) => f.type === "custom" && (f.value ?? f.summary))
+  const scope = JSON.stringify([query.search.trim(), query.filters, own])
+  const ownKey = JSON.stringify(own)
+  const lastScope = React.useRef({ scope, ownKey })
+  const scopeChanged = React.useEffectEvent(() => {
+    const last = lastScope.current
+    lastScope.current = { scope, ownKey }
+    if (last.scope !== scope && picked.size > 0) clearSelection()
+    if (last.ownKey !== ownKey && query.page !== 1) update({})
+  })
+  React.useEffect(() => scopeChanged(), [scope, ownKey])
 
   const setFilter = (id: string, options: string[]) => {
     const next = { ...query.filters, [id]: options }
@@ -290,7 +430,11 @@ function DataTable<Row>({
     update({ filters: next })
   }
 
-  const clearFilters = () => update({ search: "", filters: {} })
+  const clearFilters = () => {
+    for (const filter of activeFilters)
+      if (filter.type === "custom") filter.onClear?.()
+    update({ search: "", filters: {} })
+  }
 
   const sortBy = (column: DataTableColumn<Row>, canStop = true) => {
     const first = column.numeric ? "desc" : "asc"
@@ -300,27 +444,25 @@ function DataTable<Row>({
     update({ sort: stops ? null : { column: column.id, direction } })
   }
 
-  const select = (picked: Row[], isOn: boolean) => {
-    setSelection((selection) => {
-      const next = new Map(selection)
-      for (const row of picked) {
-        if (isOn) next.set(getRowId(row), row)
-        else next.delete(getRowId(row))
-      }
-      return next
-    })
+  const select = (changed: Row[], isOn: boolean) => {
+    const next = new Set(picked)
+    for (const row of changed) {
+      if (isOn) next.add(getRowId(row))
+      else next.delete(getRowId(row))
+    }
+    setPicked([...next])
   }
 
-  const exportRows = (picked: Row[] | null) => {
-    if (onExport) return onExport(picked, query)
+  const exportRows = (only: Row[] | null) => {
+    if (onExport) return onExport(only, query)
     const exported = shown.filter((column) => column.value)
     downloadCsv(exportName ?? label, [
       exported.map((column) => column.header),
-      ...(picked ?? found).map((row) => exported.map((c) => c.value?.(row))),
+      ...(only ?? found).map((row) => exported.map((c) => c.value?.(row))),
     ])
   }
 
-  const search = getSearchText && (
+  const search = searchable && (
     <InputGroup className="h-10 gap-2 px-3 @2xl/data-table:h-8 @2xl/data-table:w-60">
       <InputGroupAddon className="[&>svg:not([class*='size-'])]:size-4">
         <IconPlaceholder
@@ -337,29 +479,63 @@ function DataTable<Row>({
         enterKeyHint="search"
         aria-label={labels.search}
         placeholder={labels.search}
-        value={query.search}
-        onChange={(event) => update({ search: event.target.value })}
+        value={typed?.text ?? query.search}
+        onChange={(event) => type(event.target.value)}
+        onKeyDown={(event) => {
+          // Enter does not wait.
+          if (event.key === "Enter" && typed) update({})
+        }}
         className="font-medium pointer-fine:text-[15px] [&::-webkit-search-cancel-button]:hidden"
       />
     </InputGroup>
   )
 
+  const isFirstLoad = loading && rows.length === 0
   const isEmpty = !loading && rows.length === 0
+  // As many as there were, so the table keeps its height.
+  const [lastCount, setLastCount] = React.useState(rows.length || 5)
+  if (rows.length > 0 && rows.length !== lastCount) setLastCount(rows.length)
   const placeholders = Array.from(
-    { length: Math.min(rows.length || 5, query.pageSize) },
+    { length: Math.min(lastCount, query.pageSize) },
     (_, index) => index
   )
-  const paging = {
+  const canPage = cursor
+    ? !isEmpty || cursor.hasPrevious || cursor.hasNext
+    : !isEmpty
+  const pageLabels = {
     page,
-    count: pageCount,
     locale,
     onPageChange: (next: number) => update({ page: next }),
     previousLabel: labels.previousPage,
     nextLabel: labels.nextPage,
     formatPage: (n: number) => labels.page(numbers.format(n)),
-    formatStatus: (n: number, count: number) =>
-      labels.pageStatus(numbers.format(n), numbers.format(count)),
   }
+  const pages = (className: string, compact = false) =>
+    cursor ? (
+      <Pager {...pageLabels} {...cursor} loading={loading} className={className} />
+    ) : (
+      <Pagination
+        {...pageLabels}
+        count={pageCount}
+        compact={compact}
+        formatStatus={(n, count) =>
+          labels.pageStatus(numbers.format(n), numbers.format(count))
+        }
+        className={className}
+      />
+    )
+  const filterProps = (filter: DataTableFilter<Row>) => ({
+    filter,
+    picked: query.filters[filter.id] ?? [],
+    onChange: (options: string[]) => setFilter(filter.id, options),
+    labels,
+    locale,
+    container,
+  })
+  const faint = cn(
+    "transition-opacity duration-200 motion-reduce:transition-none",
+    loading && !isFirstLoad && "opacity-50 delay-100"
+  )
 
   return (
     <div
@@ -373,15 +549,7 @@ function DataTable<Row>({
       <div className="mb-4 hidden flex-wrap items-center gap-2 @2xl/data-table:flex">
         {search}
         {filters.map((filter) => (
-          <FilterPill
-            key={filter.id}
-            filter={filter}
-            picked={query.filters[filter.id] ?? []}
-            onChange={(options) => setFilter(filter.id, options)}
-            clearLabel={labels.clearFilter(filter.label)}
-            formatCount={numbers.format}
-            container={container}
-          />
+          <FilterPill key={filter.id} {...filterProps(filter)} />
         ))}
         {activeFilters.length > 0 && (
           <Button type="button" size="sm" variant="ghost" onClick={clearFilters}>
@@ -412,10 +580,10 @@ function DataTable<Row>({
                     disabled={index === 0}
                     checked={index === 0 || !hidden.has(column.id)}
                     onCheckedChange={(checked) => {
-                      const next = new Set(hidden)
-                      if (checked) next.delete(column.id)
-                      else next.add(column.id)
-                      setHidden(next)
+                      const next = [...hidden].filter((id) => id !== column.id)
+                      if (!checked) next.push(column.id)
+                      setOwnHidden(next)
+                      onHiddenColumnsChange?.(next)
                     }}
                   >
                     {column.header}
@@ -429,7 +597,7 @@ function DataTable<Row>({
               type="button"
               size="sm"
               variant="secondary"
-              disabled={loading || total === 0}
+              disabled={loading || rows.length === 0}
               onClick={() => exportRows(null)}
             >
               <DownloadGlyph />
@@ -461,83 +629,61 @@ function DataTable<Row>({
                   </Button>
                   <DialogClose asChild>
                     <Button type="button">
-                      {labels.results(numbers.format(total))}
+                      {cursor
+                        ? labels.showResults
+                        : labels.results(numbers.format(total))}
                     </Button>
                   </DialogClose>
                 </>
               }
             >
-              {filters.map((filter) => {
-                const picked = query.filters[filter.id] ?? []
-                const options = filter.options.map((option) => (
-                  <ToggleGroupItem key={option.value} value={option.value}>
-                    {option.label}
-                  </ToggleGroupItem>
-                ))
-                return (
-                  <SheetSection key={filter.id} label={filter.label}>
-                    {filter.single ? (
+              {(close) => (
+                <>
+                  {filters.map((filter) => (
+                    <FilterSection
+                      key={filter.id}
+                      {...filterProps(filter)}
+                      onClose={close}
+                    />
+                  ))}
+                  {sortable.length > 0 && (
+                    <SheetSection label={labels.sort}>
                       <ToggleGroup
                         type="single"
                         size="sm"
-                        aria-label={filter.label}
-                        value={picked[0] ?? ""}
-                        onValueChange={(option) =>
-                          setFilter(filter.id, option ? [option] : [])
-                        }
+                        aria-label={labels.sort}
+                        value={query.sort?.column ?? ""}
+                        // Pressing the one that is on turns the order around.
+                        onValueChange={(id) => {
+                          const column = sortable.find(
+                            (c) => c.id === (id || query.sort?.column)
+                          )
+                          if (column) sortBy(column, false)
+                        }}
                       >
-                        {options}
-                      </ToggleGroup>
-                    ) : (
-                      <ToggleGroup
-                        type="multiple"
-                        size="sm"
-                        aria-label={filter.label}
-                        value={picked}
-                        onValueChange={(next) => setFilter(filter.id, next)}
-                      >
-                        {options}
-                      </ToggleGroup>
-                    )}
-                  </SheetSection>
-                )
-              })}
-              {sortable.length > 0 && (
-                <SheetSection label={labels.sort}>
-                  <ToggleGroup
-                    type="single"
-                    size="sm"
-                    aria-label={labels.sort}
-                    value={query.sort?.column ?? ""}
-                    // Pressing the one that is on turns the order around.
-                    onValueChange={(id) => {
-                      const column = sortable.find(
-                        (c) => c.id === (id || query.sort?.column)
-                      )
-                      if (column) sortBy(column, false)
-                    }}
-                  >
-                    {sortable.map((column) => (
-                      <ToggleGroupItem key={column.id} value={column.id}>
-                        {column.header}
-                        {query.sort?.column === column.id && (
-                          <IconPlaceholder
-                            hugeicons="ArrowUp02Icon"
-                            lucide="ArrowUpIcon"
-                            tabler="IconArrowUp"
-                            phosphor="ArrowUpIcon"
-                            remixicon="RiArrowUpLine"
-                            aria-hidden
-                            className={cn(
-                              "transition-[rotate] duration-200 motion-reduce:transition-none",
-                              query.sort.direction === "desc" && "rotate-180"
+                        {sortable.map((column) => (
+                          <ToggleGroupItem key={column.id} value={column.id}>
+                            {column.header}
+                            {query.sort?.column === column.id && (
+                              <IconPlaceholder
+                                hugeicons="ArrowUp02Icon"
+                                lucide="ArrowUpIcon"
+                                tabler="IconArrowUp"
+                                phosphor="ArrowUpIcon"
+                                remixicon="RiArrowUpLine"
+                                aria-hidden
+                                className={cn(
+                                  "transition-[rotate] duration-200 motion-reduce:transition-none",
+                                  query.sort.direction === "desc" && "rotate-180"
+                                )}
+                              />
                             )}
-                          />
-                        )}
-                      </ToggleGroupItem>
-                    ))}
-                  </ToggleGroup>
-                </SheetSection>
+                          </ToggleGroupItem>
+                        ))}
+                      </ToggleGroup>
+                    </SheetSection>
+                  )}
+                </>
               )}
             </FilterSheet>
           )}
@@ -545,7 +691,9 @@ function DataTable<Row>({
       )}
 
       <Card className="[--card-space:0.5rem]">
-        {isEmpty ? (
+        {isEmpty && !isFiltered && page === 1 && empty !== undefined ? (
+          empty
+        ) : isEmpty ? (
           <Empty className="py-14">
             <EmptyMedia className="size-12 [&_svg:not([class*='size-'])]:size-6">
               <IconPlaceholder
@@ -579,7 +727,9 @@ function DataTable<Row>({
           </Empty>
         ) : (
           <>
-            <div className="hidden min-w-0 @2xl/data-table:block">
+            <div
+              className={cn("hidden min-w-0 @2xl/data-table:block", faint)}
+            >
               <Table aria-label={label} className="border-spacing-y-0.5">
                 <TableHeader>
                   <TableRow>
@@ -587,7 +737,7 @@ function DataTable<Row>({
                       <th scope="col" className="w-px ps-3 pe-1 leading-none">
                         <Checkbox
                           aria-label={labels.selectPage}
-                          disabled={loading}
+                          disabled={isFirstLoad}
                           checked={
                             pickedOnPage === 0
                               ? false
@@ -621,10 +771,11 @@ function DataTable<Row>({
                         <span className="sr-only">{labels.actions}</span>
                       </th>
                     )}
+                    {canOpen && <td className="w-px" />}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {loading
+                  {isFirstLoad
                     ? placeholders.map((index) => (
                         <tr key={index} aria-hidden>
                           {canSelect && (
@@ -651,29 +802,46 @@ function DataTable<Row>({
                             </TableCell>
                           ))}
                           {rowActions && <td className="w-px" />}
+                          {canOpen && <td className="w-px" />}
                         </tr>
                       ))
                     : rows.map((row) => {
                         const id = getRowId(row)
                         return (
-                          <TableRow key={id} selected={selection.has(id)}>
+                          <TableRow
+                            key={id}
+                            selected={picked.has(id)}
+                            {...(canOpen && openProps)}
+                          >
                             {canSelect && (
                               <td className="w-px ps-3 pe-1 leading-none">
                                 <Checkbox
                                   aria-label={labels.selectRow(nameRow(row))}
-                                  checked={selection.has(id)}
+                                  checked={picked.has(id)}
                                   onCheckedChange={(checked) =>
                                     select([row], checked === true)
                                   }
                                 />
                               </td>
                             )}
-                            {shown.map((column) => (
+                            {shown.map((column, index) => (
                               <TableCell
                                 key={column.id}
                                 numeric={column.numeric}
-                                className={cn("h-15", column.className)}
+                                className={cn(
+                                  "h-15",
+                                  canOpen && index === 0 && "relative",
+                                  column.className
+                                )}
                               >
+                                {canOpen && index === 0 && (
+                                  <RowOpener
+                                    label={labels.openRow(nameRow(row))}
+                                    href={getRowHref?.(row)}
+                                    onOpen={onRowOpen && (() => onRowOpen(row))}
+                                    className="pointer-events-none absolute inset-x-1 inset-y-1.5 rounded-[calc(var(--radius-row,18px)-4px)]"
+                                  />
+                                )}
                                 {column.cell(row)}
                               </TableCell>
                             ))}
@@ -689,14 +857,7 @@ function DataTable<Row>({
                                         nameRow(row)
                                       )}
                                     >
-                                      <IconPlaceholder
-                                        hugeicons="MoreHorizontalIcon"
-                                        lucide="EllipsisIcon"
-                                        tabler="IconDots"
-                                        phosphor="DotsThreeIcon"
-                                        remixicon="RiMoreLine"
-                                        aria-hidden
-                                      />
+                                      <MoreGlyph />
                                     </Button>
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent
@@ -708,6 +869,11 @@ function DataTable<Row>({
                                 </DropdownMenu>
                               </td>
                             )}
+                            {canOpen && (
+                              <td className="w-px ps-1 pe-4">
+                                <OpenGlyph className="group-hover/row:text-[color:var(--link,var(--primary))]" />
+                              </td>
+                            )}
                           </TableRow>
                         )
                       })}
@@ -716,9 +882,12 @@ function DataTable<Row>({
             </div>
             <ul
               aria-label={label}
-              className="flex flex-col gap-0.5 px-2 @2xl/data-table:hidden"
+              className={cn(
+                "flex flex-col gap-0.5 px-2 @2xl/data-table:hidden",
+                faint
+              )}
             >
-              {loading
+              {isFirstLoad
                 ? placeholders.map((index) => (
                     <li
                       key={index}
@@ -741,11 +910,18 @@ function DataTable<Row>({
                         item={renderItem(row)}
                         canSelect={canSelect}
                         isSelecting={isSelecting}
-                        selected={selection.has(id)}
+                        selected={picked.has(id)}
                         onSelectedChange={(isOn) => select([row], isOn)}
                         selectLabel={labels.selectRow(nameRow(row))}
                         actions={rowActions?.(row)}
                         actionsLabel={labels.rowActions(nameRow(row))}
+                        opener={
+                          canOpen && {
+                            label: labels.openRow(nameRow(row)),
+                            href: getRowHref?.(row),
+                            onOpen: onRowOpen && (() => onRowOpen(row)),
+                          }
+                        }
                         container={container}
                       />
                     )
@@ -755,10 +931,10 @@ function DataTable<Row>({
         )}
       </Card>
 
-      {!isEmpty && (
+      {canPage && (
         <>
           <div className="mt-4 hidden min-h-10 items-center gap-4 ps-5 text-[13px]/[18px] font-medium text-muted-foreground tabular-nums @2xl/data-table:flex">
-            {!loading && (
+            {!isFirstLoad && !cursor && (
               <span>
                 {labels.range(
                   numbers.format(start + 1),
@@ -795,19 +971,15 @@ function DataTable<Row>({
                 </DropdownMenu>
               </span>
             )}
-            <Pagination className="ms-auto text-foreground" {...paging} />
+            {pages("ms-auto text-foreground")}
           </div>
-          <Pagination
-            className="mt-3 px-2 @2xl/data-table:hidden"
-            compact
-            {...paging}
-          />
+          {pages("mt-3 px-2 @2xl/data-table:hidden", true)}
         </>
       )}
 
       {canSelect && (
         <SelectionBar
-          count={selectedRows.length}
+          count={selectedCount}
           text={(count) => labels.selected(numbers.format(count))}
           clearLabel={labels.clearSelection}
           onClear={clearSelection}
@@ -833,29 +1005,13 @@ function DataTable<Row>({
   )
 }
 
-const pillClasses = cn(
-  buttonVariants({ variant: "secondary", size: "sm" }),
-  "gap-1 ps-3 pe-2 [&_svg:not([class*='size-'])]:text-muted-foreground"
-)
-
-const ChevronGlyph = () => (
+const MoreGlyph = () => (
   <IconPlaceholder
-    hugeicons="ArrowDown01Icon"
-    lucide="ChevronDownIcon"
-    tabler="IconChevronDown"
-    phosphor="CaretDownIcon"
-    remixicon="RiArrowDownSLine"
-    aria-hidden
-  />
-)
-
-const CloseGlyph = () => (
-  <IconPlaceholder
-    hugeicons="Cancel01Icon"
-    lucide="XIcon"
-    tabler="IconX"
-    phosphor="XIcon"
-    remixicon="RiCloseLine"
+    hugeicons="MoreHorizontalIcon"
+    lucide="EllipsisIcon"
+    tabler="IconDots"
+    phosphor="DotsThreeIcon"
+    remixicon="RiMoreLine"
     aria-hidden
   />
 )
@@ -871,121 +1027,92 @@ const DownloadGlyph = () => (
   />
 )
 
-/** Stays open, so people can check more than one. */
-function CheckRow({
-  checked,
-  onCheckedChange,
-  children,
-  ...props
-}: Omit<React.ComponentProps<typeof DropdownMenuItem>, "onSelect"> & {
-  checked: boolean
-  onCheckedChange: (checked: boolean) => void
-}) {
+/** At the end of what opens. */
+const OpenGlyph = ({ className }: { className?: string }) => (
+  <IconPlaceholder
+    hugeicons="ArrowRight01Icon"
+    lucide="ChevronRightIcon"
+    tabler="IconChevronRight"
+    phosphor="CaretRightIcon"
+    remixicon="RiArrowRightSLine"
+    aria-hidden
+    className={cn(
+      "size-4.5 shrink-0 text-muted-foreground transition-colors duration-150 rtl:-scale-x-100",
+      className
+    )}
+  />
+)
+
+type Opener = { label: string; href?: string; onOpen?: () => void }
+
+/** The one part of a row that the keyboard and screen readers open it with. */
+function RowOpener({
+  label,
+  href,
+  onOpen,
+  className,
+}: Opener & { className?: string }) {
+  const Comp = (href ? "a" : "button") as "button"
+
   return (
-    <DropdownMenuItem
-      role="menuitemcheckbox"
-      aria-checked={checked}
-      onSelect={(event) => {
+    <Comp
+      {...(href ? { href, draggable: false } : { type: "button" })}
+      data-slot="data-table-open"
+      aria-label={label}
+      onClick={(event) => {
+        // The browser opens a link in a new tab, or goes there when that is all.
+        const isNewTab = event.metaKey || event.ctrlKey || event.shiftKey
+        if (!onOpen || (href && isNewTab)) return
         event.preventDefault()
-        onCheckedChange(!checked)
+        onOpen()
       }}
-      {...props}
-    >
-      <Checkbox
-        checked={checked}
-        tabIndex={-1}
-        aria-hidden
-        className="pointer-events-none"
-      />
-      {children}
-    </DropdownMenuItem>
+      className={cn(
+        "outline-hidden inset-ring-ring focus-visible:inset-ring-2",
+        className
+      )}
+    />
   )
 }
 
-function FilterPill<Row>({
-  filter,
-  picked,
-  onChange,
-  clearLabel,
-  formatCount,
-  container,
-}: {
-  filter: DataTableFilter<Row>
-  picked: string[]
-  onChange: (options: string[]) => void
-  clearLabel: string
-  formatCount: (count: number) => string
-  container?: React.ComponentProps<typeof DropdownMenuContent>["container"]
-}) {
-  const triggerRef = React.useRef<HTMLButtonElement>(null)
-  const isOn = picked.length > 0
-  const value =
-    picked.length === 1
-      ? filter.options.find((option) => option.value === picked[0])?.label
-      : formatCount(picked.length)
+const controls =
+  "a,button,input,select,textarea,label,summary,[role=button],[contenteditable]"
 
-  return (
-    <div data-slot="data-table-filter" className="relative flex">
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          ref={triggerRef}
-          className={cn(
-            pillClasses,
-            isOn && [
-              tint,
-              "pe-8 text-[color:var(--primary-tint-foreground,var(--primary))] hover:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_26%,transparent))]",
-            ]
-          )}
-        >
-          {isOn ? `${filter.label}: ${value}` : filter.label}
-          {!isOn && <ChevronGlyph />}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent container={container}>
-          {filter.single ? (
-            <DropdownMenuRadioGroup
-              value={picked[0] ?? ""}
-              onValueChange={(option) => onChange([option])}
-            >
-              {filter.options.map((option) => (
-                <DropdownMenuRadioItem key={option.value} value={option.value}>
-                  {option.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          ) : (
-            filter.options.map((option) => (
-              <CheckRow
-                key={option.value}
-                checked={picked.includes(option.value)}
-                onCheckedChange={(checked) =>
-                  onChange(
-                    checked
-                      ? [...picked, option.value]
-                      : picked.filter((value) => value !== option.value)
-                  )
-                }
-              >
-                {option.label}
-              </CheckRow>
-            ))
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
-      {isOn && (
-        <button
-          type="button"
-          aria-label={clearLabel}
-          onClick={() => {
-            onChange([])
-            triggerRef.current?.focus()
-          }}
-          className="absolute end-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-full text-[color:var(--primary-tint-foreground,var(--primary))] outline-ring transition-opacity duration-150 hover:opacity-70 focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-end-2 pointer-coarse:after:start-0 [&_svg]:size-4"
-        >
-          <CloseGlyph />
-        </button>
-      )}
-    </div>
-  )
+/** A press on the row that belongs to nothing in it, and selects no text. */
+function getOpener(event: React.MouseEvent<HTMLElement>) {
+  const row = event.currentTarget
+  const target = event.target as Element
+  // Menus are drawn elsewhere, but their presses come through here too.
+  if (event.defaultPrevented || !row.contains(target)) return null
+  if (target.closest(controls)) return null
+  const selected = getSelection()
+  if (selected && !selected.isCollapsed && selected.containsNode(row, true))
+    return null
+  return row.querySelector<HTMLElement>("[data-slot=data-table-open]")
+}
+
+// The row passes its press on to the button or the link, so the browser knows
+// what to do with it, such as to open a new tab.
+const openProps = {
+  className: "group/row cursor-pointer",
+  onClick: (event: React.MouseEvent<HTMLElement>) => {
+    const { metaKey, ctrlKey, shiftKey } = event
+    getOpener(event)?.dispatchEvent(
+      new MouseEvent("click", {
+        bubbles: true,
+        cancelable: true,
+        view: window,
+        metaKey,
+        ctrlKey,
+        shiftKey,
+      })
+    )
+  },
+  // The wheel of the mouse.
+  onAuxClick: (event: React.MouseEvent<HTMLElement>) => {
+    const opener = event.button === 1 && getOpener(event)
+    if (opener instanceof HTMLAnchorElement)
+      window.open(opener.href, "_blank", "noopener")
+  },
 }
 
 /** The filters and the order, for phones. */
@@ -1004,7 +1131,7 @@ function FilterSheet({
   closeLabel: string
   footer: React.ReactNode
   container?: React.ComponentProps<typeof DropdownMenuContent>["container"]
-  children: React.ReactNode
+  children: (close: () => void) => React.ReactNode
 }) {
   const [open, setOpen] = React.useState(false)
 
@@ -1043,38 +1170,21 @@ function FilterSheet({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        <DialogBody className="gap-6">{children}</DialogBody>
+        <DialogBody className="gap-6">
+          {children(() => setOpen(false))}
+        </DialogBody>
         <DialogFooter>{footer}</DialogFooter>
       </DialogContent>
     </Dialog>
   )
 }
 
-function SheetSection({
-  label,
-  children,
-}: {
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <span
-        aria-hidden
-        className="text-[13px]/[18px] font-bold text-muted-foreground"
-      >
-        {label}
-      </span>
-      {children}
-    </div>
-  )
-}
-
 const longPress = 450 // ms
 
 /**
- * One row on a phone. A tap opens its actions. The picture picks the row, and so
- * does a long press anywhere on it. From then on every tap picks.
+ * One row on a phone. A tap opens the row, or else its actions, which get a
+ * button of their own when the row opens. The picture picks the row, and so does
+ * a long press anywhere on it. From then on every tap picks.
  */
 function ListRow({
   item,
@@ -1085,6 +1195,7 @@ function ListRow({
   selectLabel,
   actions,
   actionsLabel,
+  opener,
   container,
 }: {
   item: DataTableItem
@@ -1095,6 +1206,7 @@ function ListRow({
   selectLabel: string
   actions?: React.ReactNode
   actionsLabel: string
+  opener: Opener | false
   container?: React.ComponentProps<typeof DropdownMenuContent>["container"]
 }) {
   const [isMenuOpen, setMenuOpen] = React.useState(false)
@@ -1142,7 +1254,8 @@ function ListRow({
           onClick={() => onSelectedChange(!selected)}
         />
       ) : (
-        actions && (
+        (opener && <RowOpener {...opener} className={overlay} />) ||
+        (actions && (
           <DropdownMenu open={isMenuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger
               aria-label={actionsLabel}
@@ -1155,7 +1268,7 @@ function ListRow({
               {actions}
             </DropdownMenuContent>
           </DropdownMenu>
-        )
+        ))
       )}
       {(item.media || isSelecting) && (
         <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full outline-offset-2 outline-ring has-focus-visible:outline-2">
@@ -1186,11 +1299,32 @@ function ListRow({
           </span>
         )}
       </span>
-      {(item.value || item.detail) && (
+      {(item.value ?? item.detail) != null && (
         <span className="pointer-events-none relative flex shrink-0 flex-col items-end gap-0.5 text-[15px]/5 font-semibold tabular-nums">
           <span>{item.value}</span>
           {item.detail}
         </span>
+      )}
+      {opener && !isSelecting && actions && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="ghost"
+              aria-label={actionsLabel}
+              className="-me-1.5"
+            >
+              <MoreGlyph />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" container={container}>
+            {actions}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+      {opener && !isSelecting && !actions && (
+        <OpenGlyph className="pointer-events-none relative -me-1" />
       )}
     </li>
   )

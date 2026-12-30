@@ -31,6 +31,14 @@ export const toIsoDay = (date: Date) =>
     String(date.getDate()).padStart(2, "0"),
   ].join("-")
 
+/** Reads 2026-12-24. Gives nothing for text that is no day. */
+export function fromIsoDay(text = "") {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text) ?? []
+  if (!year) return null
+  const date = new Date(Number(year), Number(month) - 1, Number(day))
+  return toIsoDay(date) === text ? date : null
+}
+
 // Browsers do not all know where a week starts, and the server and the browser
 // have to agree, so the places that do not start on Monday are listed here.
 const sunday =

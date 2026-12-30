@@ -19,7 +19,7 @@ export type Content = {
 }
 
 /** Parts that only work inside other items, so they have no page. */
-export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "shimmer-text", "reveal"]
+export const helpers = ["row-highlight", "hover-highlight", "blob-indicator", "chart-parts", "date-parts", "shimmer-text", "reveal"]
 
 export const content: Record<string, Content> = {
   button: {
@@ -285,9 +285,30 @@ export const content: Record<string, Content> = {
     large: true,
     screen: true,
     height: 640,
+    examples: [
+      {
+        file: "data-table-cursor",
+        title: "Pages without a total",
+        text: "Many servers only say what comes next. With `cursor` the table has no count and no page numbers. This one is slow, so you see what loading looks like.",
+      },
+      {
+        file: "data-table-open",
+        title: "Rows that open",
+        text: "Press a row, or reach it with the Tab key. Its checkbox and its menu do not open it.",
+      },
+      {
+        file: "data-table-filters",
+        title: "Days, and your own filter",
+        text: "A range of days opens a calendar. A custom filter opens whatever you give it.",
+      },
+      { file: "data-table-persian", title: "Right to left" },
+    ],
     notes: [
       "It turns into a list when it has less than 672 pixels, wherever you put it.",
-      "When your server does the work, pass `rowCount` and load what `onQueryChange` asks for.",
+      "When your server does the work, pass `rowCount`, or `cursor` when it does not know how many rows there are, and load what `onQueryChange` asks for.",
+      "While it loads, keep passing the rows you have. They stay in their place, only fainter. The skeleton is for when there are none.",
+      "The query has the days of a `date-range` filter as `2026-12-01` and `2026-12-14`. The state of a `custom` filter is yours.",
+      "With `query`, `selectedIds` and `hiddenColumns` you keep the state yourself, such as in the address of the page.",
     ],
   },
   stat: { large: true, height: 260 },
@@ -523,6 +544,13 @@ export const content: Record<string, Content> = {
     notes: ["On phones only the way back to the page above is left."],
   },
   pagination: {
+    examples: [
+      {
+        file: "pagination-pager",
+        title: "Without a count",
+        text: "`Pager` is for lists where the server only says whether more comes.",
+      },
+    ],
     notes: [
       "With `getHref` its pages are links that search engines can follow.",
     ],
