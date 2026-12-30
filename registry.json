@@ -2047,7 +2047,32 @@
       "categories": ["messaging"],
       "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/reveal", "@carat/text-swap"],
       "files": [
-        { "path": "src/registry/carat/ui/voice-message.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/ui/voice-message.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "chat-video",
+      "type": "registry:ui",
+      "title": "Chat video",
+      "description": "A video in a chat: in a bubble, as a round video message, or as a silent loop.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-video.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "media-viewer",
+      "type": "registry:ui",
+      "title": "Media viewer",
+      "description": "Pictures and videos over the whole screen, to zoom, swipe and save.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dialog", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/media-viewer.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
       ]
     },
     {

@@ -679,7 +679,7 @@ export const content: Record<string, Content> = {
       {
         file: "chat-bubble-media",
         title: "Photo and file",
-        text: "A photo takes its time from the caption, or shows it on itself.",
+        text: "A photo takes its time from the caption, or shows it on itself. Without `width` and `height` its place changes to the shape of the picture.",
       },
       { file: "chat-bubble-persian", title: "Right to left" },
     ],
@@ -735,7 +735,59 @@ export const content: Record<string, Content> = {
     height: 300,
     notes: [
       "`src` can be a function, for sounds that need a key from your server. It is called at the first play.",
-      "Only one voice message plays at a time.",
+      "Only one voice message plays at a time, and a video stops it too.",
+      "Without `duration` and `peaks` there is a calm line, and the number comes once the sound has loaded.",
+    ],
+  },
+  "chat-video": {
+    height: 480,
+    examples: [
+      {
+        file: "chat-video-round",
+        title: "Round",
+        text: "A video message, without a bubble. The ring shows how much is left.",
+      },
+      {
+        file: "chat-video-loop",
+        title: "A silent loop",
+        text: "It plays while people see it. For those who want less motion it waits until they press it.",
+      },
+      {
+        file: "chat-video-states",
+        title: "Without a poster, and when it fails",
+        text: "This one takes a moment and does not load the first time. Trying again asks your function once more.",
+      },
+      { file: "chat-video-persian", title: "Right to left" },
+    ],
+    notes: [
+      "Nothing loads before people press play. Only a loop loads by itself, when it is in view.",
+      "`src` can be a function that gives an address or a Blob, for files that need a key from your server.",
+      "With `onOpen` it opens where you want, such as in a `MediaViewer`, instead of playing in the bubble.",
+      "Only one voice message or video is heard at a time.",
+    ],
+  },
+  "media-viewer": {
+    height: 640,
+    examples: [
+      {
+        file: "media-viewer-single",
+        title: "A single picture",
+        text: "It works without a chat too. With one item there are no arrows.",
+      },
+      {
+        file: "media-viewer-states",
+        title: "Loading, and what did not load",
+        text: "Each item waits and fails on its own, so the others can still be seen.",
+      },
+      { file: "media-viewer-persian", title: "Right to left" },
+    ],
+    notes: [
+      "Zoom with the wheel, two fingers, a double click, or the `+`, `-` and `0` keys. Then drag the picture, or move it with Shift and the arrow keys.",
+      "The arrow keys go to the previous and the next item. While a video has the focus, left and right move the video.",
+      "On phones, swipe to the next one, or down to close.",
+      "It loads the item in view and the pictures beside it, and nothing else.",
+      "An item with a `downloadName` can be saved. Browsers only save files from your own address, so use `onDownload` for others.",
+      "It renders at the end of the page. In a part of the page with another direction, give it that `dir`.",
     ],
   },
   "chat-money": {

@@ -70,6 +70,7 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
     kind: "Base",
     names: [
       "dialog",
+      "media-viewer",
       "alert-dialog",
       "sheet",
       "popover",
@@ -139,6 +140,7 @@ export const categories: { title: string; kind: Kind; names: string[] }[] = [
       "message-menu",
       "reactions",
       "voice-message",
+      "chat-video",
       "chat-money",
       "typing",
     ],

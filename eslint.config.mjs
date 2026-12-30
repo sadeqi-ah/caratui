@@ -8,7 +8,7 @@ const eslintConfig = defineConfig([
   // These files go to projects without Next.js, where a comment that turns the
   // rule off would be an error itself.
   {
-    files: ["src/registry/**"],
+    files: ["src/registry/**", "src/examples/**"],
     rules: { "@next/next/no-img-element": "off" },
   },
   // Override default ignores of eslint-config-next.

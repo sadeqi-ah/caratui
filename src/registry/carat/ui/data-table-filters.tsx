@@ -4,7 +4,11 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
-import { fromIsoDay, toIsoDay } from "@/registry/carat/lib/dates"
+import {
+  formatDayRange,
+  fromIsoDay,
+  toIsoDay,
+} from "@/registry/carat/lib/dates"
 import { Button, buttonVariants } from "@/registry/carat/ui/button"
 import { Calendar, type DateRange } from "@/registry/carat/ui/calendar"
 import { Checkbox } from "@/registry/carat/ui/checkbox"
@@ -157,7 +161,7 @@ function formatDays([first, last]: string[], locale: string) {
     month: "short",
     year: isThisYear ? undefined : "numeric",
   })
-  return first === last ? format.format(from) : format.formatRange(from, to)
+  return first === last ? format.format(from) : formatDayRange(format, from, to)
 }
 
 function getSummary<Row>(
@@ -227,8 +231,7 @@ function FilterPill<Row>(props: FilterProps<Row>) {
   const { filter, picked, onChange, labels, locale, container } = props
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const isOn = isFilterOn(filter, picked)
-  const clear =
-    filter.type === "custom" ? filter.onClear : () => onChange([])
+  const clear = filter.type === "custom" ? filter.onClear : () => onChange([])
   const canClear = isOn && Boolean(clear)
 
   const trigger = {

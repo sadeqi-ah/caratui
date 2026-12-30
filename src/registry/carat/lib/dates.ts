@@ -35,6 +35,16 @@ export const toIsoDay = (date: Date) =>
     String(date.getDate()).padStart(2, "0"),
   ].join("-")
 
+/**
+ * Such as "1 – 14 Dec". Servers and browsers put different spaces around the
+ * dash, which React would see as another text.
+ */
+export const formatDayRange = (
+  format: Intl.DateTimeFormat,
+  from: Date,
+  to: Date
+) => format.formatRange(from, to).replace(/[\u2009\u202f\u00a0]/g, " ")
+
 /** Such as 2026-12-24T18:30:00+03:30, which means one moment everywhere. */
 export function toIsoMoment(date: Date) {
   const two = (value: number) => String(value).padStart(2, "0")

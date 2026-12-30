@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { dayKey, toIsoDay } from "@/registry/carat/lib/dates"
+import { dayKey, formatDayRange, toIsoDay } from "@/registry/carat/lib/dates"
 import { Button } from "@/registry/carat/ui/button"
 import {
   Calendar,
@@ -119,7 +119,7 @@ function DatePicker({
   const text = !range
     ? ""
     : range.to && !isSameDay(range.from, range.to)
-      ? format.formatRange(range.from, range.to)
+      ? formatDayRange(format, range.from, range.to)
       : format.format(range.from)
 
   const calendarOptions = {
