@@ -108,7 +108,6 @@ function SiteIcon({ source, index }: { source: Source; index: number }) {
       )}
     >
       {source.icon ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img src={source.icon} alt="" className="size-full object-cover" />
       ) : (
         getSite(source)[0]

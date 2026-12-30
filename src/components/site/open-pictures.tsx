@@ -17,6 +17,7 @@ import { Button } from "@/registry/carat/ui/button"
 import { Calendar } from "@/registry/carat/ui/calendar"
 import { Combobox } from "@/registry/carat/ui/combobox"
 import { DatePicker } from "@/registry/carat/ui/date-picker"
+import { DateTimePicker } from "@/registry/carat/ui/date-time-picker"
 import {
   DialogFooter,
   DialogHeader,
@@ -185,6 +186,7 @@ export function ComboboxPicture() {
 }
 
 const day = new Date(2026, 11, 18)
+const evening = new Date(2026, 11, 18, 18, 30)
 
 export function DatePickerPicture() {
   return (
@@ -194,6 +196,31 @@ export function DatePickerPicture() {
       </div>
       <div className={cn(menuWindowClasses, popoverColors, "w-full p-3")}>
         <Calendar locale="en-GB" defaultValue={day} />
+      </div>
+    </>
+  )
+}
+
+export function DateTimePickerPicture() {
+  const box =
+    "flex h-11 w-16 items-center justify-center rounded-[14px] bg-[var(--field,var(--muted))]"
+  return (
+    <>
+      <div className="w-full">
+        <DateTimePicker
+          aria-label="Day and time"
+          locale="en-GB"
+          defaultValue={evening}
+        />
+      </div>
+      <div className={cn(menuWindowClasses, popoverColors, "w-full p-3")}>
+        <Calendar locale="en-GB" defaultValue={evening} />
+        <div className="mt-2 flex items-center gap-1.5 border-t border-border ps-2 pt-3 text-xl/7 font-extrabold">
+          <span className="me-auto text-[15px]/5 font-bold">Time</span>
+          <span className={box}>18</span>
+          <span className="text-muted-foreground">:</span>
+          <span className={box}>30</span>
+        </div>
       </div>
     </>
   )

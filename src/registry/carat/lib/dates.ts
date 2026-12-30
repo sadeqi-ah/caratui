@@ -21,7 +21,11 @@ export const dayKey = (date: Date) =>
   date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate()
 
 export const fromDayKey = (key: number) =>
-  new Date(Math.floor(key / 10000), (Math.floor(key / 100) % 100) - 1, key % 100)
+  new Date(
+    Math.floor(key / 10000),
+    (Math.floor(key / 100) % 100) - 1,
+    key % 100
+  )
 
 /** Such as 2026-12-24, for forms and servers. */
 export const toIsoDay = (date: Date) =>
@@ -30,6 +34,33 @@ export const toIsoDay = (date: Date) =>
     String(date.getMonth() + 1).padStart(2, "0"),
     String(date.getDate()).padStart(2, "0"),
   ].join("-")
+
+/**
+ * Such as "1 – 14 Dec". Servers and browsers put different spaces around the
+ * dash, which React would see as another text.
+ */
+export const formatDayRange = (
+  format: Intl.DateTimeFormat,
+  from: Date,
+  to: Date
+) => format.formatRange(from, to).replace(/[\u2009\u202f\u00a0]/g, " ")
+
+/** Such as 2026-12-24T18:30:00+03:30, which means one moment everywhere. */
+export function toIsoMoment(date: Date) {
+  const two = (value: number) => String(value).padStart(2, "0")
+  const offset = -date.getTimezoneOffset()
+  const size = Math.abs(offset)
+  const time = [date.getHours(), date.getMinutes(), date.getSeconds()]
+  return `${toIsoDay(date)}T${time.map(two).join(":")}${offset < 0 ? "-" : "+"}${two(Math.floor(size / 60))}:${two(size % 60)}`
+}
+
+/** Reads 2026-12-24. Gives nothing for text that is no day. */
+export function fromIsoDay(text = "") {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text) ?? []
+  if (!year) return null
+  const date = new Date(Number(year), Number(month) - 1, Number(day))
+  return toIsoDay(date) === text ? date : null
+}
 
 // Browsers do not all know where a week starts, and the server and the browser
 // have to agree, so the places that do not start on Monday are listed here.

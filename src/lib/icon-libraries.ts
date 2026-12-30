@@ -19,11 +19,13 @@ import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon"
 import CreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon"
 import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon"
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon"
+import Download01Icon from "@hugeicons/core-free-icons/Download01Icon"
 import Download04Icon from "@hugeicons/core-free-icons/Download04Icon"
 import FaceIdIcon from "@hugeicons/core-free-icons/FaceIdIcon"
 import File02Icon from "@hugeicons/core-free-icons/File02Icon"
 import FilterHorizontalIcon from "@hugeicons/core-free-icons/FilterHorizontalIcon"
 import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon"
+import FullScreenIcon from "@hugeicons/core-free-icons/FullScreenIcon"
 import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon"
 import Image02Icon from "@hugeicons/core-free-icons/Image02Icon"
 import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon"
@@ -31,6 +33,7 @@ import LayoutThreeColumnIcon from "@hugeicons/core-free-icons/LayoutThreeColumnI
 import Loading03Icon from "@hugeicons/core-free-icons/Loading03Icon"
 import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon"
 import Menu01Icon from "@hugeicons/core-free-icons/Menu01Icon"
+import MinimizeScreenIcon from "@hugeicons/core-free-icons/MinimizeScreenIcon"
 import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon"
 import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon"
 import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon"
@@ -59,6 +62,8 @@ import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon"
 import UserIcon from "@hugeicons/core-free-icons/UserIcon"
 import ViewIcon from "@hugeicons/core-free-icons/ViewIcon"
 import ViewOffSlashIcon from "@hugeicons/core-free-icons/ViewOffSlashIcon"
+import VolumeHighIcon from "@hugeicons/core-free-icons/VolumeHighIcon"
+import VolumeOffIcon from "@hugeicons/core-free-icons/VolumeOffIcon"
 import Wallet01Icon from "@hugeicons/core-free-icons/Wallet01Icon"
 import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon"
 import Call02Icon from "@hugeicons/core-free-icons/Call02Icon"
@@ -83,9 +88,12 @@ export type IconLibraryName = keyof typeof iconLibraries
 
 /** Every icon this site renders. Add new ones here and to all four in other-icons. */
 export const hugeicons = {
+  Download01Icon,
   FingerPrintIcon,
+  FullScreenIcon,
   LaptopIcon,
   Mail01Icon,
+  MinimizeScreenIcon,
   SmartPhone01Icon,
   UserIcon,
   Upload04Icon,
@@ -142,6 +150,8 @@ export const hugeicons = {
   SidebarLeftIcon,
   SquareLock02Icon,
   Tick02Icon,
+  VolumeHighIcon,
+  VolumeOffIcon,
   Wallet01Icon,
   ArrowTurnBackwardIcon,
   Call02Icon,

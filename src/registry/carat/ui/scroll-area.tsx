@@ -36,7 +36,8 @@ function ScrollArea({
         ref={viewportRef}
         data-slot="scroll-area-viewport"
         className={cn(
-          "min-h-0 w-full flex-1 rounded-[inherit] -outline-offset-2 outline-ring focus-visible:outline-2",
+          // Relative, so what is absolute inside is clipped and scrolls too.
+          "relative min-h-0 w-full flex-1 rounded-[inherit] -outline-offset-2 outline-ring focus-visible:outline-2",
           // A table would grow with a long line, which then is never cut off.
           orientation === "vertical" && "[&>div]:block!",
           viewportClassName

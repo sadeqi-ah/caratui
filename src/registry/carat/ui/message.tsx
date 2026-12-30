@@ -121,7 +121,9 @@ function MessageList({
           if (event.deltaY < 0 && event.currentTarget.scrollTop > 0)
             isStuck.current = false
         }}
-        className="min-h-0 w-full flex-1 overscroll-contain rounded-lg -outline-offset-2 outline-ring focus-visible:outline-2 [&>div]:flex! [&>div]:min-h-full [&>div]:flex-col"
+        // Hidden texts are absolute. Without relative they would not scroll, and
+        // make the page taller.
+        className="relative min-h-0 w-full flex-1 overscroll-contain rounded-lg -outline-offset-2 outline-ring focus-visible:outline-2 [&>div]:flex! [&>div]:min-h-full [&>div]:flex-col"
         {...props}
       >
         <div

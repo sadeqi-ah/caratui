@@ -4,42 +4,36 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import {
+  formatSeconds,
+  getSourceKey,
+  useMedia,
+  usePlayed,
+  type MediaSource,
+} from "@/registry/carat/lib/media"
 import { ChatTime } from "@/registry/carat/ui/chat-bubble"
 import { Reveal } from "@/registry/carat/ui/reveal"
 import { TextSwap } from "@/registry/carat/ui/text-swap"
 
 const speeds = [1, 1.5, 2]
 
-// Only one plays at a time.
-let playing: HTMLAudioElement | null = null
+// A calm line, for a sound without a wave.
+const evenPeaks = Array.from({ length: 30 }, () => 0)
 
-/** 21 becomes "0:21". */
-const formatSeconds = (seconds: number) => {
-  const whole = Math.max(0, Math.round(seconds))
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`
-}
-
-/** A sound in a ChatBubble. The wave fills while it plays, and can be dragged. */
-function VoiceMessage({
-  className,
-  src,
-  duration,
-  peaks,
-  unheard = false,
-  time,
-  status,
-  formatTime = formatSeconds,
-  onPlay,
-  labels = {},
-  ...props
-}: Omit<React.ComponentProps<"div">, "children" | "onPlay"> &
+type VoiceMessageProps = Omit<
+  React.ComponentProps<"div">,
+  "children" | "onPlay"
+> &
   Pick<React.ComponentProps<typeof ChatTime>, "time" | "status"> & {
-    /** The address of the sound, or a function that gets it at the first play. */
-    src: string | (() => string | Promise<string>)
-    /** In seconds. */
-    duration: number
+    /**
+     * The address of the sound, or a function that gets it at the first play,
+     * as an address or as a Blob.
+     */
+    src: MediaSource
+    /** In seconds. Without it the number is there once the sound has loaded. */
+    duration?: number
     /** How loud it is along the way, from 0 to 1. About 30 of them. */
-    peaks: number[]
+    peaks?: number[]
     /** Shows a dot until people have played it. */
     unheard?: boolean
     /** How the seconds are written. */
@@ -53,72 +47,35 @@ function VoiceMessage({
       unheard?: string
       failed?: string
     }
-  }) {
-  const audioRef = React.useRef<HTMLAudioElement>(null)
-  const waveRef = React.useRef<HTMLDivElement>(null)
-  const [isPlaying, setPlaying] = React.useState(false)
-  const [position, setPosition] = React.useState(0)
+  }
+
+/** A sound in a ChatBubble. The wave fills while it plays, and can be dragged. */
+function VoiceMessage(props: VoiceMessageProps) {
+  return <Voice key={getSourceKey(props.src)} {...props} />
+}
+
+function Voice({
+  className,
+  src,
+  duration: said,
+  peaks = evenPeaks,
+  unheard = false,
+  time,
+  status,
+  formatTime = formatSeconds,
+  onPlay,
+  labels = {},
+  ...props
+}: VoiceMessageProps) {
   const [speed, setSpeed] = React.useState(1)
-  const [hasFailed, setFailed] = React.useState(false)
+  const { mediaRef, state, position, duration, toggle, seek, handlers } =
+    useMedia<HTMLAudioElement>(src, { duration: said, onPlay })
+  const isPlaying = state === "playing"
+  // Pressing it again while it loads means people no longer want it.
+  const isOn = isPlaying || state === "loading"
+  const waveRef = usePlayed<HTMLDivElement>(mediaRef, isPlaying, duration)
 
-  // Between the few times a second that the browser says where it is.
-  React.useEffect(() => {
-    if (!isPlaying) return
-    let frame = 0
-    const draw = () => {
-      const audio = audioRef.current
-      if (audio)
-        waveRef.current?.style.setProperty(
-          "--played",
-          `${Math.min(100, (audio.currentTime / duration) * 100)}%`
-        )
-      frame = requestAnimationFrame(draw)
-    }
-    draw()
-    return () => cancelAnimationFrame(frame)
-  }, [isPlaying, duration])
-
-  // It stops when it leaves the page.
-  React.useEffect(() => {
-    const audio = audioRef.current
-    return () => {
-      audio?.pause()
-      if (playing === audio) playing = null
-    }
-  }, [])
-
-  const load = async (audio: HTMLAudioElement) => {
-    if (audio.src) return
-    audio.src = typeof src === "string" ? src : await src()
-  }
-
-  const toggle = async () => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (!audio.paused) return audio.pause()
-    try {
-      setFailed(false)
-      await load(audio)
-      if (playing !== audio) playing?.pause()
-      playing = audio
-      audio.currentTime = position
-      audio.playbackRate = speed
-      await audio.play()
-      onPlay?.()
-    } catch (error) {
-      // Another one that starts at the same moment is no mistake.
-      if (error instanceof DOMException && error.name === "AbortError") return
-      audio.removeAttribute("src")
-      setFailed(true)
-    }
-  }
-
-  const seek = (seconds: number) => {
-    setPosition(seconds)
-    if (audioRef.current?.src) audioRef.current.currentTime = seconds
-  }
-
-  const played = Math.min(100, (position / duration) * 100)
+  const played = duration ? Math.min(1, position / duration) : 0
   const bars = (className: string) => (
     <span
       aria-hidden
@@ -145,28 +102,22 @@ function VoiceMessage({
       {...props}
     >
       <audio
-        ref={audioRef}
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onTimeUpdate={(event) => {
-          if (!event.currentTarget.paused)
-            setPosition(event.currentTarget.currentTime)
-        }}
-        onEnded={() => {
-          setPlaying(false)
-          setPosition(0)
+        ref={mediaRef}
+        {...handlers}
+        // Loading a sound sets its speed back.
+        onLoadedMetadata={(event) => {
+          event.currentTarget.playbackRate = speed
+          handlers.onLoadedMetadata(event)
         }}
       />
       <button
         type="button"
-        aria-label={
-          isPlaying ? (labels.pause ?? "Pause") : (labels.play ?? "Play")
-        }
+        aria-busy={state === "loading" || undefined}
+        aria-label={isOn ? (labels.pause ?? "Pause") : (labels.play ?? "Play")}
         onClick={toggle}
         className="relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground outline-offset-2 outline-ring transition-[background-color,scale] duration-150 *:col-start-1 *:row-start-1 hover:bg-[var(--primary-hover,color-mix(in_oklab,var(--primary)_88%,black))] focus-visible:outline-2 motion-safe:active:scale-93 [&_svg]:size-[18px] [&_svg_path]:fill-current"
       >
-        <span aria-hidden className={swapClasses(!isPlaying)}>
+        <span aria-hidden className={swapClasses(!isOn)}>
           <IconPlaceholder
             hugeicons="PlayIcon"
             lucide="PlayIcon"
@@ -175,7 +126,7 @@ function VoiceMessage({
             remixicon="RiPlayFill"
           />
         </span>
-        <span aria-hidden className={swapClasses(isPlaying)}>
+        <span aria-hidden className={swapClasses(isOn)}>
           <IconPlaceholder
             hugeicons="PauseIcon"
             lucide="PauseIcon"
@@ -190,26 +141,27 @@ function VoiceMessage({
           ref={waveRef}
           // Sound goes from left to right in every language.
           dir="ltr"
-          style={{ "--played": `${played}%` } as React.CSSProperties}
+          style={{ "--played": played } as React.CSSProperties}
           className="relative h-6 w-37 max-w-full rounded-md outline-offset-2 outline-ring has-focus-visible:outline-2"
         >
           {bars("opacity-35")}
-          {bars("[clip-path:inset(0_calc(100%-var(--played))_0_0)]")}
+          {bars("[clip-path:inset(0_calc(100%-var(--played)*100%)_0_0)]")}
           <input
             type="range"
             min={0}
-            max={duration}
+            max={duration ?? 0}
             step="any"
-            value={Math.min(position, duration)}
+            disabled={!duration}
+            value={Math.min(position, duration ?? 0)}
             aria-label={labels.position ?? "Position"}
             aria-valuetext={formatTime(position)}
             onChange={(event) => seek(event.target.valueAsNumber)}
             // "any" gives the keys a step of one, which is right for seconds.
-            className="absolute inset-0 size-full cursor-pointer touch-pan-y opacity-0"
+            className="absolute inset-0 size-full cursor-pointer touch-pan-y opacity-0 disabled:cursor-default"
           />
         </div>
         <div className="flex h-5 min-w-0 items-center gap-1.5 text-xs/4 font-semibold text-muted-foreground tabular-nums">
-          {hasFailed ? (
+          {state === "failed" ? (
             <span
               role="alert"
               className="text-[color:var(--danger,var(--destructive))]"
@@ -217,9 +169,11 @@ function VoiceMessage({
               {labels.failed ?? "It cannot be played"}
             </span>
           ) : (
-            <span>
-              {formatTime(isPlaying || position > 0 ? position : duration)}
-            </span>
+            (isPlaying || position > 0 || duration) && (
+              <span>
+                {formatTime(isPlaying || position > 0 ? position : duration!)}
+              </span>
+            )
           )}
           {unheard && (
             <span className="size-1.5 rounded-full bg-primary">
@@ -235,7 +189,7 @@ function VoiceMessage({
               onClick={() => {
                 const next = speeds[(speeds.indexOf(speed) + 1) % speeds.length]
                 setSpeed(next)
-                if (audioRef.current) audioRef.current.playbackRate = next
+                if (mediaRef.current) mediaRef.current.playbackRate = next
               }}
               className="relative cursor-pointer rounded-full bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] px-1.5 py-0.5 text-[color:var(--primary-tint-foreground,var(--primary))] -outline-offset-2 outline-ring focus-visible:outline-2"
             >
@@ -255,4 +209,4 @@ const swapClasses = (isShown: boolean) =>
     !isShown && "scale-50 opacity-0"
   )
 
-export { VoiceMessage }
+export { VoiceMessage, type VoiceMessageProps }

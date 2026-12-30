@@ -230,7 +230,7 @@ function TopNavLinks({
               <AccordionPrimitive.Root type="single" collapsible asChild>
                 <nav
                   aria-label={menuLabel}
-                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-4 pb-6"
+                  className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-4 pb-6"
                 >
                   <ul className="flex flex-col gap-0.5">{children}</ul>
                 </nav>

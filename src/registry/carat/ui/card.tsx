@@ -98,12 +98,22 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 
 // Full-width buttons that may shrink share a row equally, and still keep their
 // height when the footer is turned into a column.
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+function CardFooter({
+  className,
+  fit = false,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** Buttons keep their own width, which small ones need to look right. */
+  fit?: boolean
+}) {
   return (
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 px-(--card-space) [&>:is(button,a)]:w-full [&>:is(button,a)]:min-w-0 [&>:is(button,a)]:shrink",
+        "flex items-center gap-2 px-(--card-space)",
+        fit
+          ? "flex-wrap"
+          : "[&>:is(button,a)]:w-full [&>:is(button,a)]:min-w-0 [&>:is(button,a)]:shrink",
         className
       )}
       {...props}

@@ -83,7 +83,7 @@ function ResizablePanel({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="resizable-panel"
-      className={cn("min-h-0 min-w-0 flex-1 overflow-auto", className)}
+      className={cn("relative min-h-0 min-w-0 flex-1 overflow-auto", className)}
       {...props}
     />
   )

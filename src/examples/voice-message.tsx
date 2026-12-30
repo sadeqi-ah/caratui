@@ -39,6 +39,12 @@ export default function VoiceMessageExample() {
           />
         </ChatBubble>
       </ChatMessage>
+      <ChatMessage from="them" label="Sara">
+        <ChatBubble>
+          {/* When nobody knows its length and its wave. */}
+          <VoiceMessage src={makeSound} time="18:14" />
+        </ChatBubble>
+      </ChatMessage>
     </div>
   )
 }
@@ -59,7 +65,7 @@ async function makeSound() {
     tone.stop(start + 0.6)
   })
   const samples = (await context.startRendering()).getChannelData(0)
-  return URL.createObjectURL(toWav(samples, rate))
+  return toWav(samples, rate)
 }
 
 function toWav(samples: Float32Array, rate: number) {

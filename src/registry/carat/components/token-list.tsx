@@ -233,7 +233,7 @@ function TokenListContent({
       data-slot="token-list-content"
       tabIndex={-1}
       className={cn(
-        "flex min-h-0 flex-1 scroll-py-4 flex-col gap-2 overflow-y-auto overscroll-contain pt-4 [scrollbar-width:none] outline-hidden *:shrink-0",
+        "relative flex min-h-0 flex-1 scroll-py-4 flex-col gap-2 overflow-y-auto overscroll-contain pt-4 [scrollbar-width:none] outline-hidden *:shrink-0",
         "in-data-[slot=dialog-content]:px-4 in-data-[slot=dialog-content]:pb-[max(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)),1rem)]",
         className
       )}

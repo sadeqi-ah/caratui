@@ -94,7 +94,7 @@ function AlertDialogHeader({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "flex min-h-0 flex-col items-center gap-2 overflow-y-auto overscroll-contain text-center *:shrink-0",
+        "relative flex min-h-0 flex-col items-center gap-2 overflow-y-auto overscroll-contain text-center *:shrink-0",
         className
       )}
       {...props}

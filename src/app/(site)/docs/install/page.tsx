@@ -47,6 +47,10 @@ const problems = [
     text: "Install the package from step 3.",
   },
   {
+    title: "The CSS has lines such as --chart-1: var(--chart-1)",
+    text: "shadcn writes them for values that are not plain colors, and they do no harm: the real value is in `:root`. If `bg-primary-tint` does nothing, `--color-primary-tint: var(--primary-tint)` is missing next to them. Do step 4 again.",
+  },
+  {
     title: "shadcn does not know @carat",
     text: "The `registries` lines are missing from `components.json`, or you are in another folder. Do step 2.",
   },

@@ -275,12 +275,46 @@ function ChatQuote({
   )
 }
 
+// Keeps 4 pixels to the edge of the bubble.
+const mediaClasses = [
+  "relative -mx-2.5 block w-60 max-w-[calc(100%+1.25rem)] min-w-[calc(100%+1.25rem)] overflow-hidden rounded-2xl bg-secondary outline-offset-2 outline-ring first:-mt-1 last:-mb-1 focus-visible:outline-2 [button&]:cursor-pointer",
+  // Inside a corner of the bubble that is less round.
+  "in-data-[from=me]:last:rounded-ee-[4px] in-data-[from=them]:last:rounded-es-[4px]",
+  "in-data-joined:in-data-[from=me]:first:rounded-se-[4px] in-data-joined:in-data-[from=them]:first:rounded-ss-[4px]",
+]
+
+const mediaTimeClasses =
+  "absolute end-2 bottom-2 rounded-full bg-black/50 px-2 py-0.5 text-white [&_[data-slot=chat-status]]:text-white!"
+
+/**
+ * The place of a picture or a video. Without a size it starts as 4 to 3, and
+ * moves to the shape of the file once that is known. What is very tall or very
+ * wide is cut off at its edges.
+ */
+function useMediaShape(width?: number, height?: number) {
+  const [found, setFound] = React.useState<number>()
+  const isGiven = Boolean(width && height)
+
+  return {
+    style: {
+      aspectRatio: isGiven ? `${width} / ${height}` : `${found ?? 4 / 3} / 1`,
+    },
+    className: cn(
+      !isGiven && "duration-300 ease-out motion-safe:transition-[aspect-ratio]"
+    ),
+    measure: (width: number, height: number) => {
+      if (width && height) setFound(Math.min(3, Math.max(0.6, width / height)))
+    },
+  }
+}
+
 /**
  * A picture. It keeps 4 pixels to the edge of the bubble. Put a ChatText under
  * it for a caption, or give it the time itself.
  */
 function ChatPhoto({
   className,
+  style,
   src,
   alt,
   width,
@@ -294,42 +328,41 @@ function ChatPhoto({
     src: string
     /** What it shows, for people who cannot see it. */
     alt: string
-    /** Of the picture, so its place is kept until it is there. */
-    width: number
-    height: number
+    /**
+     * Of the picture, so its place is kept until it is there. Without them the
+     * place changes its shape once it has loaded.
+     */
+    width?: number
+    height?: number
   }) {
   const Comp = (onClick ? "button" : "div") as "button"
+  const shape = useMediaShape(width, height)
+  const measure = (image: HTMLImageElement | null) => {
+    if (image?.complete) shape.measure(image.naturalWidth, image.naturalHeight)
+  }
 
   return (
     <Comp
       data-slot="chat-photo"
       type={onClick ? "button" : undefined}
       onClick={onClick}
-      style={{ aspectRatio: `${width} / ${height}` }}
-      className={cn(
-        "relative -mx-2.5 block w-60 max-w-[calc(100%+1.25rem)] min-w-[calc(100%+1.25rem)] overflow-hidden rounded-2xl bg-secondary outline-offset-2 outline-ring first:-mt-1 last:-mb-1 focus-visible:outline-2 [button&]:cursor-pointer",
-        // Inside a corner of the bubble that is less round.
-        "in-data-[from=me]:last:rounded-ee-[4px] in-data-[from=them]:last:rounded-es-[4px]",
-        "in-data-joined:in-data-[from=me]:first:rounded-se-[4px] in-data-joined:in-data-[from=them]:first:rounded-ss-[4px]",
-        className
-      )}
+      style={{ ...shape.style, ...style }}
+      className={cn(mediaClasses, shape.className, className)}
       {...props}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        // It may have loaded before React was there to hear it.
+        ref={measure}
+        onLoad={(event) => measure(event.currentTarget)}
         src={src}
         alt={alt}
         width={width}
         height={height}
         draggable={false}
-        className="size-full object-cover"
+        className="absolute inset-0 size-full object-cover"
       />
       {time && (
-        <ChatTime
-          time={time}
-          status={status}
-          className="absolute end-2 bottom-2 rounded-full bg-black/50 px-2 py-0.5 text-white [&_[data-slot=chat-status]]:text-white!"
-        />
+        <ChatTime time={time} status={status} className={mediaTimeClasses} />
       )}
     </Comp>
   )
@@ -425,4 +458,7 @@ export {
   ChatStatus,
   ChatText,
   ChatTime,
+  mediaClasses,
+  mediaTimeClasses,
+  useMediaShape,
 }

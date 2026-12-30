@@ -17,6 +17,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#F3F4F5",
           "foreground": "#2C333E",
@@ -139,6 +143,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#F2F2F6",
           "foreground": "#10161F",
@@ -261,6 +269,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#EEF2F7",
           "foreground": "#0F1419",
@@ -1260,14 +1272,36 @@
       ]
     },
     {
+      "name": "date-parts",
+      "type": "registry:ui",
+      "title": "Date parts",
+      "description": "The field, the window and the presets that the date pickers share.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/dialog", "@carat/input", "@carat/popover"],
+      "files": [
+        { "path": "src/registry/carat/ui/date-parts.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
       "description": "A field that opens a calendar, in a sheet on phones.",
-      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/dialog", "@carat/input", "@carat/popover"],
+      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/date-parts", "@carat/popover"],
       "files": [
         { "path": "src/registry/carat/ui/date-picker.tsx", "type": "registry:ui" },
         { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "date-time-picker",
+      "type": "registry:ui",
+      "title": "Date and time picker",
+      "description": "A field for a day and a time, down to the minute.",
+      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/date-parts", "@carat/input", "@carat/popover"],
+      "files": [
+        { "path": "src/registry/carat/ui/date-time-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" },
+        { "path": "src/registry/carat/lib/digits.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -1285,10 +1319,12 @@
       "type": "registry:ui",
       "title": "Data table",
       "description": "Rows to search, filter, sort, pick and export, as a table or as a list on phones.",
-      "registryDependencies": ["utils", "@carat/button", "@carat/card", "@carat/checkbox", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/input-group", "@carat/pagination", "@carat/popover", "@carat/skeleton", "@carat/table", "@carat/toggle-group"],
+      "registryDependencies": ["utils", "@carat/button", "@carat/calendar", "@carat/card", "@carat/checkbox", "@carat/date-parts", "@carat/date-picker", "@carat/dialog", "@carat/dropdown-menu", "@carat/empty", "@carat/input-group", "@carat/pagination", "@carat/popover", "@carat/skeleton", "@carat/table", "@carat/toggle-group"],
       "files": [
         { "path": "src/registry/carat/ui/data-table.tsx", "type": "registry:ui" },
-        { "path": "src/registry/carat/lib/csv.ts", "type": "registry:lib" }
+        { "path": "src/registry/carat/ui/data-table-filters.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/csv.ts", "type": "registry:lib" },
+        { "path": "src/registry/carat/lib/dates.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -2011,7 +2047,32 @@
       "categories": ["messaging"],
       "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/reveal", "@carat/text-swap"],
       "files": [
-        { "path": "src/registry/carat/ui/voice-message.tsx", "type": "registry:ui" }
+        { "path": "src/registry/carat/ui/voice-message.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "chat-video",
+      "type": "registry:ui",
+      "title": "Chat video",
+      "description": "A video in a chat: in a bubble, as a round video message, or as a silent loop.",
+      "categories": ["messaging"],
+      "registryDependencies": ["utils", "@carat/chat-bubble", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/chat-video.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "media-viewer",
+      "type": "registry:ui",
+      "title": "Media viewer",
+      "description": "Pictures and videos over the whole screen, to zoom, swipe and save.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["utils", "@carat/dialog", "@carat/spinner"],
+      "files": [
+        { "path": "src/registry/carat/ui/media-viewer.tsx", "type": "registry:ui" },
+        { "path": "src/registry/carat/lib/media.ts", "type": "registry:lib" }
       ]
     },
     {

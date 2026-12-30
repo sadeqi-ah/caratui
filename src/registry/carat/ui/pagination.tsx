@@ -174,4 +174,112 @@ function Pagination({
   )
 }
 
-export { Pagination }
+/**
+ * Previous, next and the number of this page. For lists that do not know how
+ * many pages there are, because the server only says what comes next.
+ */
+function Pager({
+  className,
+  page,
+  hasPrevious = page > 1,
+  hasNext,
+  onPageChange,
+  getHref,
+  loading = false,
+  locale = "en-US",
+  previousLabel = "Previous page",
+  nextLabel = "Next page",
+  formatPage = (page) =>
+    `Page ${new Intl.NumberFormat(locale).format(page)}`,
+  ...props
+}: Omit<React.ComponentProps<"nav">, "children"> & {
+  /** From 1. */
+  page: number
+  hasPrevious?: boolean
+  hasNext: boolean
+  onPageChange?: (page: number) => void
+  getHref?: (page: number) => string
+  /** Presses wait while a page is on its way, since only then its neighbors are known. */
+  loading?: boolean
+  /** The language of the number. */
+  locale?: string
+  previousLabel?: string
+  nextLabel?: string
+  formatPage?: (page: number) => string
+}) {
+  // It stays a button that can have the focus when it is off, or the keyboard
+  // would lose its place on the last page.
+  const arrow = (
+    to: number,
+    isOn: boolean,
+    label: string,
+    icon: React.ReactNode
+  ) => {
+    const isLink = getHref && isOn
+    const Comp = (isLink ? "a" : "button") as "button"
+    return (
+      <Button asChild size="icon-sm" variant="secondary" className="size-9">
+        <Comp
+          {...(isLink ? { href: getHref(to) } : { type: "button" })}
+          aria-label={label}
+          aria-disabled={!isOn || undefined}
+          onClick={(event) => {
+            if (!isOn || loading) return event.preventDefault()
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return
+            if (!onPageChange) return
+            event.preventDefault()
+            onPageChange(to)
+          }}
+        >
+          {icon}
+        </Comp>
+      </Button>
+    )
+  }
+
+  return (
+    <nav
+      data-slot="pager"
+      aria-label="Pagination"
+      className={cn(
+        "flex items-center gap-3 text-[15px]/5 font-bold tabular-nums",
+        className
+      )}
+      {...props}
+    >
+      <span role="status" className="me-auto">
+        {formatPage(page)}
+      </span>
+      {arrow(
+        page - 1,
+        hasPrevious,
+        previousLabel,
+        <IconPlaceholder
+          hugeicons="ArrowLeft01Icon"
+          lucide="ChevronLeftIcon"
+          tabler="IconChevronLeft"
+          phosphor="CaretLeftIcon"
+          remixicon="RiArrowLeftSLine"
+          aria-hidden
+          className="rtl:-scale-x-100"
+        />
+      )}
+      {arrow(
+        page + 1,
+        hasNext,
+        nextLabel,
+        <IconPlaceholder
+          hugeicons="ArrowRight01Icon"
+          lucide="ChevronRightIcon"
+          tabler="IconChevronRight"
+          phosphor="CaretRightIcon"
+          remixicon="RiArrowRightSLine"
+          aria-hidden
+          className="rtl:-scale-x-100"
+        />
+      )}
+    </nav>
+  )
+}
+
+export { Pager, Pagination }

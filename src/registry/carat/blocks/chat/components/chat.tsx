@@ -249,7 +249,7 @@ export function Chat({
     >
       <aside
         aria-label="Chats"
-        className="flex w-62 shrink-0 flex-col gap-2 overflow-y-auto p-3 pt-4 max-md:hidden"
+        className="relative flex w-62 shrink-0 flex-col gap-2 overflow-y-auto p-3 pt-4 max-md:hidden"
       >
         <div className="flex items-center justify-between ps-3">
           <h2 className="text-[17px]/5.5 font-bold">Chats</h2>
@@ -544,7 +544,7 @@ function Thought({ thought }: { thought: NonNullable<Answer["thought"]> }) {
 /** Nobody starts with an empty page. */
 function NewChat({ onAsk }: { onAsk: (question: string) => void }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="m-auto flex w-full max-w-100 flex-col items-center gap-5 px-4 py-6">
         <div className="flex flex-col items-center gap-1.5 text-center">
           <span
