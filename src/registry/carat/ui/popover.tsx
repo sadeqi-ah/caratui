@@ -77,7 +77,7 @@ function PopoverContent({
         className={cn(
           menuWindowClasses,
           popoverColors,
-          "flex max-h-(--radix-popover-content-available-height) w-70 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) flex-col gap-4 overflow-y-auto overscroll-contain p-4",
+          "relative flex max-h-(--radix-popover-content-available-height) w-70 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) flex-col gap-4 overflow-y-auto overscroll-contain p-4",
           className
         )}
         {...props}

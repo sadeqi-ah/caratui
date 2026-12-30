@@ -140,7 +140,13 @@ export const content: Record<string, Content> = {
       'Use `variant="line"` for tabs without the bar.',
     ],
   },
-  card: { large: true, height: 360 },
+  card: {
+    large: true,
+    height: 360,
+    notes: [
+      "The buttons in a `CardFooter` share its width. With `fit` they keep their own, which suits small ones.",
+    ],
+  },
   item: {
     large: true,
     notes: [

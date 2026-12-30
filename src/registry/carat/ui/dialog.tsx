@@ -387,7 +387,7 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dialog-body"
       className={cn(
-        "flex min-h-0 grow flex-col gap-4 overflow-y-auto overscroll-contain px-4 *:shrink-0 [&:not(:has(+[data-slot=dialog-footer]))]:pb-4",
+        "relative flex min-h-0 grow flex-col gap-4 overflow-y-auto overscroll-contain px-4 *:shrink-0 [&:not(:has(+[data-slot=dialog-footer]))]:pb-4",
         className
       )}
       {...props}

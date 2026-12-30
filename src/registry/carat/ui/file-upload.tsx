@@ -333,7 +333,6 @@ function FileUploadItem({
           )}
         >
           {src ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={src} alt="" className="size-full object-cover" />
           ) : isImage ? (
             <IconPlaceholder

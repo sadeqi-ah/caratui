@@ -17,6 +17,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#F3F4F5",
           "foreground": "#2C333E",
@@ -139,6 +143,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#F2F2F6",
           "foreground": "#10161F",
@@ -261,6 +269,10 @@
         }
       },
       "cssVars": {
+        "theme": {
+          "color-primary-tint": "var(--primary-tint)",
+          "color-chart-1": "var(--chart-1)"
+        },
         "light": {
           "background": "#EEF2F7",
           "foreground": "#0F1419",

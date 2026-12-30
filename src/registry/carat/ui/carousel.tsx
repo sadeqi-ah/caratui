@@ -158,7 +158,7 @@ function CarouselContent({
         scrollTo(index + ((event.key === "ArrowRight") !== isRtl ? 1 : -1))
       }}
       className={cn(
-        "flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain rounded-[var(--radius-card,24px)] outline-offset-2 outline-ring focus-visible:outline-2 [&::-webkit-scrollbar]:hidden",
+        "relative flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain rounded-[var(--radius-card,24px)] outline-offset-2 outline-ring focus-visible:outline-2 [&::-webkit-scrollbar]:hidden",
         className
       )}
     >

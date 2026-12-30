@@ -40,7 +40,6 @@ function Attachment({
         className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] text-[color:var(--primary-tint-foreground,var(--primary))] [&_svg]:size-[18px]"
       >
         {src ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={src} alt="" className="size-full object-cover" />
         ) : (
           (icon ?? (

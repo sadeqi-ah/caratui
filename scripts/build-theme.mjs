@@ -28,6 +28,19 @@ const mapped = Object.fromEntries(
     .map((name) => [`color-${name}`, `var(--${name})`])
 )
 
+// The CLI only makes utilities of values that look like a color to it, and
+// color-mix() and var() do not. A theme has to name those under "theme".
+for (const { name, type, cssVars } of items) {
+  if (type !== "registry:theme") continue
+  for (const [key, value] of Object.entries(cssVars.light))
+    if (
+      isColor(key) &&
+      !/^(#|rgb|hsl|oklch)/.test(value) &&
+      cssVars.theme?.[`color-${key}`] !== `var(--${key})`
+    )
+      throw new Error(`${name} needs color-${key} in cssVars.theme`)
+}
+
 await writeFile(
   "src/app/theme.css",
   [

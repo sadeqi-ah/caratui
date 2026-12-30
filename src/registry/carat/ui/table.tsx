@@ -50,7 +50,8 @@ function TableRow({
   return (
     <tr
       data-slot="table-row"
-      data-selected={selected ? "" : undefined}
+      // Not an empty text: the data-selected variant of shadcn wants "true".
+      data-selected={selected || undefined}
       aria-selected={selected || undefined}
       className={cn(
         "data-selected:*:bg-[var(--primary-tint,color-mix(in_srgb,var(--primary)_20%,transparent))] *:first:rounded-s-[var(--radius-row,18px)] *:last:rounded-e-[var(--radius-row,18px)]",
